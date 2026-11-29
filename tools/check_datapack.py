@@ -97,6 +97,11 @@ def check_pack():
             except json.JSONDecodeError as e:
                 problems.append(f'{rel}: broken JSON: {e}')
                 continue
+        if '/tags/' in '/' + rel:
+            for v in data['values']:
+                if not resolve(v, rel.split('/tags/')[1].rsplit('/', 1)[0]):
+                    problems.append(f'{rel}: {v} does not exist')
+            continue
         if '/worldgen/density_function/' in '/' + rel:
             check_density(rel, data)
         elif '/worldgen/noise_settings/' in '/' + rel:

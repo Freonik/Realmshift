@@ -18,6 +18,8 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.block.Biome;
+import org.bukkit.util.BiomeSearchResult;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -261,7 +263,8 @@ public final class Realmshift extends JavaPlugin {
         if (running != null) {
             return running;
         }
-        CompletableFuture<Location> search = finder.find(world).thenApply(found -> {
+        int[] centre = searchCentre(realm, world);
+        CompletableFuture<Location> search = finder.find(world, centre[0], centre[1]).thenApply(found -> {
             Location spot = found != null ? found : SpotFinder.platform(world);
             saveSpawn(realm, spot);
             getLogger().info("Arrival point of " + realm.id() + " set to " + spot.getBlockX() + " " + spot.getBlockY()
@@ -273,6 +276,29 @@ public final class Realmshift extends JavaPlugin {
             search.whenComplete((spot, error) -> searching.remove(realm.id()));
         }
         return search;
+    }
+
+    /** The biomes of the classic Far Lands (the first zone); everything else in the Farlands has biomes of its own. */
+    private static final List<Biome> CLASSIC_FARLANDS = List.of(Biome.SNOWY_PLAINS, Biome.SNOWY_TAIGA, Biome.PLAINS,
+            Biome.TAIGA, Biome.FOREST, Biome.DARK_FOREST, Biome.SAVANNA, Biome.BIRCH_FOREST, Biome.DESERT,
+            Biome.BADLANDS, Biome.JUNGLE);
+
+    /**
+     * Where the search for an arrival point starts, as a chunk. The Farlands' first zone is around 0,0 on 26.3, but
+     * on 26.2 the zones are regions, so there the nearest classic Far Lands are looked up by their biomes.
+     */
+    private int[] searchCentre(Realm realm, World world) {
+        if (!realm.id().equals("farlands")) {
+            return new int[]{0, 0};
+        }
+        BiomeSearchResult found = world.locateNearestBiome(new Location(world, 0, 80, 0), 16000,
+                CLASSIC_FARLANDS.toArray(new Biome[0]));
+        if (found == null) {
+            return new int[]{0, 0};
+        }
+        Location l = found.getLocation();
+        getLogger().info("Nearest classic Far Lands at " + l.getBlockX() + " " + l.getBlockZ());
+        return new int[]{l.getBlockX() >> 4, l.getBlockZ() >> 4};
     }
 
     private Location storedSpawn(Realm realm, World world) {

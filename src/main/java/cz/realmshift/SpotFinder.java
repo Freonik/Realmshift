@@ -15,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * Finds a safe place to arrive in a realm: solid ground, two free blocks above it, no lava or water. Looks
- * around the world's centre in a widening spiral and generates the chunks it needs on the way (asynchronously,
+ * around a starting point (usually the world's centre) in a widening spiral and generates the chunks it needs on the way (asynchronously,
  * one chunk at a time, so the server never freezes). Worlds with a roof (the Underworld) are searched from the
  * bottom up, the others on their surface.
  */
@@ -37,9 +37,13 @@ final class SpotFinder {
         this.plugin = plugin;
     }
 
-    /** Completes with a safe location, or with null when there is none within reach. */
-    CompletableFuture<Location> find(World world) {
+    /** Completes with a safe location near the chunk cx, cz, or with null when there is none within reach. */
+    CompletableFuture<Location> find(World world, int centreChunkX, int centreChunkZ) {
         List<int[]> chunks = spiral();
+        for (int[] c : chunks) {
+            c[0] += centreChunkX;
+            c[1] += centreChunkZ;
+        }
         CompletableFuture<Location> result = new CompletableFuture<>();
         tryNext(world, chunks, 0, result);
         return result;

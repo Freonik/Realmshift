@@ -493,7 +493,7 @@
           }
         },
         {
-          "biome": "minecraft:plains",
+          "biome": "realmshift:spikes",
           "parameters": {
             "temperature": [
               -2.0,
@@ -547,7 +547,7 @@
           }
         },
         {
-          "biome": "minecraft:desert",
+          "biome": "realmshift:sand",
           "parameters": {
             "temperature": [
               -2.0,

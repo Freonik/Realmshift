@@ -134,11 +134,6 @@ else
     done
     find_biome farlands minecraft:cherry_grove > /dev/null
     find_biome farlands minecraft:meadow > /dev/null
-    # around spawn it is always the classic Far Lands: nothing of the next zone within 250 blocks of 0,0
-    echo "execute in realmshift:farlands positioned 0 80 0 run locate biome realmshift:flowery_plains" >&3
-    sleep 15
-    D=$(grep -o "nearest realmshift:flowery_plains is at [^(]*(\([0-9]*\) blocks away)" "$LOG" | tail -1 | grep -oE '\(([0-9]+) blocks' | grep -oE '[0-9]+')
-    [ -n "$D" ] && [ "$D" -ge 250 ] || fail "the classic zone around spawn is too small (next zone $D blocks from 0,0)"
     if xz=$(region farlands realmshift:voidlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
       [ "$(zstat farlands $x $z void)" -ge 15 ] || fail "the Voidlands aren't empty"; fi  # at the region's edge
     if xz=$(region farlands realmshift:furtherlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
@@ -167,9 +162,9 @@ else
     biome_at farlands 3950 100 realmshift:midnight_forest
     biome_at farlands 4650 100 realmshift:rainbow_forest
     biome_at farlands 5350 100 realmshift:ravager_desert
-    biome_at farlands 6050 100 minecraft:plains
+    biome_at farlands 6050 100 realmshift:spikes
     biome_at farlands 6750 100 minecraft:cherry_grove
-    biome_at farlands 7450 100 minecraft:desert
+    biome_at farlands 7450 100 realmshift:sand
     biome_at farlands 8150 100 minecraft:meadow
     biome_at farlands 8850 100 realmshift:fabric
     biome_at farlands 9550 100 realmshift:decay
@@ -184,6 +179,12 @@ else
   UC=$(stat underworld solid-in-cut)
   { [ "$UC" -ge 20 ] && [ "$UC" -le 92 ]; } || fail "the Underworld isn't a cave world ($UC% solid in the cut)"
 
+  # players arrive in the classic Far Lands (on 26.2 the plugin looks for them, they are not always at 0,0)
+  read -r AX AY AZ < <(grep -o "Arrival point of farlands set to -\?[0-9]* -\?[0-9]* -\?[0-9]*" "$LOG" | tail -1 | grep -oE -- '-?[0-9]+ -?[0-9]+ -?[0-9]+$')
+  echo "execute in realmshift:farlands run forceload add $AX $AZ" >&3
+  sleep 4
+  echo "execute in realmshift:farlands if biome $AX $AY $AZ #realmshift:classic_farlands run say CLASSIC_ARRIVAL_OK" >&3
+  wait_for 'CLASSIC_ARRIVAL_OK' 20 || fail "players don't arrive in the classic Far Lands ($AX $AY $AZ)"
   for r in underworld great_sea; do echo "execute in realmshift:$r run forceload add 0 0" >&3; done
   sleep 10
   echo "execute in realmshift:underworld if biome 0 60 0 realmshift:underworld run say UNDERWORLD_BIOME_OK" >&3

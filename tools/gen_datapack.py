@@ -13,8 +13,8 @@ the Farlands' walls, ...).
 
 26.2 and 26.3 write worldgen differently (26.3 renamed most density functions and fields, moved surface rules
 into their own registry and mob spawns into environment attributes). The building blocks below write whichever
-format the version needs. 26.2 also has no way to measure the distance from 0,0, so there the Farlands' and the
-Spokelands' zones are huge regions chosen by a very slow noise instead of rings around the centre.
+format the version needs. 26.2 also has no way to measure the distance from 0,0, so there the Farlands'
+zones are huge regions chosen by a very slow noise instead of rings around the centre.
 """
 import copy
 import glob
@@ -324,9 +324,8 @@ def zone_input(realm):
     """What decides the zone, as a named function (so terrain and biomes read the same, cached).
 
     26.3: the distance from 0,0 in blocks - the zones are rings. 26.2 can't measure distance, so there it is a
-    very slow noise - the zones are regions, always in the same order next to each other. The end_islands
-    function (100 - distance/2, flat beyond 400 blocks) pulls the noise down around 0,0, so the spawn is always
-    in the first zone, the classic Far Lands."""
+    very slow noise - the zones are regions, always in the same order next to each other (the plugin sends
+    players to the nearest classic Far Lands, found by their biomes)."""
     path = 'zone_input'
     if df_file(realm, path) not in files:
         if new_format():
@@ -334,11 +333,7 @@ def zone_input(realm):
                 'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
                 'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [0, 0, 0]}}})
         else:
-            slow = noise(new_noise(realm, 'zones', -13, (1.0, 0.5)), 1.0, 0.0)
-            # end_islands: 0.5625 at the centre, -0.84 from 400 blocks on (islands far out can lift it a bit)
-            # 1 at the centre, 0 from 400 blocks on: subtracting 3x that keeps the first zone around spawn
-            centre = clamp01(mul(add({'type': 'minecraft:end_islands'}, 0.84), 1 / 1.4))
-            put(df_file(realm, path), cache_2d(sub(slow, mul(centre, 3.0))))
+            put(df_file(realm, path), cache_2d(noise(new_noise(realm, 'zones', -13, (1.0, 0.5)), 1.0, 0.0)))
     return df(realm, path)
 
 
@@ -557,6 +552,8 @@ def zone_biomes():
     put(f'data/{NS}/worldgen/biome/ravager_desert.json', biome_copy(
         'desert', sky='#e8c07a', fog='#d9b06a',
         extra_monsters=[('minecraft:ravager', 1, 1, 12), ('minecraft:pillager', 1, 3, 20)]))
+    put(f'data/{NS}/worldgen/biome/spikes.json', biome_copy('plains'))
+    put(f'data/{NS}/worldgen/biome/sand.json', biome_copy('desert', sky='#f3dca0'))
     put(f'data/{NS}/worldgen/biome/fabric.json', biome_copy(
         'plains', sky='#000000', fog='#000000', music=silent, no_features=True,
         particles=('minecraft:ash', 0.03)))
@@ -570,8 +567,9 @@ def zone_biomes():
         effects={'grass_color': '#3c3550', 'foliage_color': '#322b46'}))
 
 
-ZONE_BIOME = {'spikes': 'minecraft:plains', 'floating': 'minecraft:cherry_grove', 'sand': 'minecraft:desert',
-              'chunks': 'minecraft:meadow'}
+ZONE_BIOME = {'floating': 'minecraft:cherry_grove', 'chunks': 'minecraft:meadow'}
+CLASSIC_BIOMES = ['snowy_plains', 'snowy_taiga', 'plains', 'taiga', 'forest', 'dark_forest', 'savanna',
+                  'birch_forest', 'desert', 'badlands', 'jungle']
 
 
 def farlands():
@@ -610,7 +608,12 @@ def farlands():
         on_biome('rainbow_forest', cond(on_floor(), seq(*stripes))),
         on_biome('ravager_desert', seq(cond(on_floor(), block('minecraft:sand')),
                                        cond(under_floor(), block('minecraft:sandstone')))),
+        on_biome('sand', seq(cond(on_floor(), block('minecraft:sand')),
+                             cond(under_floor(), block('minecraft:sandstone')))),
         overworld_rule()))
+    # the classic zone's biomes as a tag (the plugin and the test use them to find the classic Far Lands)
+    put(f'data/{NS}/tags/worldgen/biome/classic_farlands.json',
+        {'values': [f'minecraft:{b}' for b in CLASSIC_BIOMES]})
     put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
 
     zone_biomes()
@@ -813,7 +816,7 @@ def feature_order():
 def sort_features(order):
     """Sorts the features of every biome of ours by the shared order (no duplicates)."""
     for path, data in files.items():
-        if '/worldgen/biome/' not in path:
+        if not path.startswith(f'data/{NS}/worldgen/biome/'):
             continue
         for i, step in enumerate(data['features']):
             unique = list(dict.fromkeys(step))
