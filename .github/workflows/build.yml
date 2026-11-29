@@ -1,0 +1,74 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Vanilla 26.3 data
+        run: git clone -q --depth 1 --branch 26.3-data-json https://github.com/misode/mcmeta target/vanilla
+
+      - name: The datapack is generated from the current generator
+        run: |
+          python3 tools/gen_datapack.py target/vanilla
+          git status --porcelain src/main/resources/datapack
+          if [ -n "$(git status --porcelain src/main/resources/datapack)" ]; then
+            echo "::error::src/main/resources/datapack is out of date: run tools/gen_datapack.py and commit"
+            exit 1
+          fi
+
+      - name: Every id in the datapack exists
+        run: python3 tools/check_datapack.py target/vanilla
+
+      - name: Build plugin
+        run: mvn -B clean package 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+        shell: bash
+
+      - name: Show why the build failed
+        if: failure()
+        shell: bash
+        run: |
+          grep -E '^\[ERROR\]' build.log | head -30 | while IFS= read -r line; do echo "::error::${line//%/%25}"; done
+          true
+
+      - name: Real Paper server with every realm generated
+        run: bash .github/smoke-test.sh
+
+      - name: Upload previews and console
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: target/previews
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Realmshift
+          path: target/Realmshift.jar
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -m1 -oP '(?<=<version>)[^<]+' pom.xml)
+          TAG="v${VERSION}-build.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" target/Realmshift.jar \
+            --title "Realmshift ${VERSION} (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Realmshift ${VERSION} for Paper 26.3 (Java 25). Put Realmshift.jar into plugins/ and restart. Built from ${GITHUB_SHA::7}." \
+            --target "$GITHUB_SHA" --latest

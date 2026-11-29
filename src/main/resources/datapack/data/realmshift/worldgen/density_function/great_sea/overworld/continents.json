@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:noise",
+        "noise": "realmshift:great_sea/continentalness",
+        "shift_x": "realmshift:great_sea/shift_x",
+        "shift_z": "realmshift:great_sea/shift_z",
+        "xz_scale": 0.25,
+        "y_scale": 0.0
+      },
+      "right": 0.6
+    },
+    "right": -0.45
+  }
+}

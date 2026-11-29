@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:quarter_negative",
+        "input": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:add",
+            "left": "realmshift:farlands/overworld/depth",
+            "right": {
+              "type": "minecraft:cache",
+              "input": {
+                "type": "minecraft:mul",
+                "left": "realmshift:farlands/overworld/jaggedness",
+                "right": {
+                  "type": "minecraft:half_negative",
+                  "input": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:farlands/jagged",
+                    "xz_scale": 1500.0,
+                    "y_scale": 0.0
+                  }
+                }
+              }
+            }
+          },
+          "right": "realmshift:farlands/overworld/factor"
+        }
+      },
+      "right": 4.0
+    },
+    "right": "realmshift:farlands/overworld/base_3d_noise"
+  }
+}

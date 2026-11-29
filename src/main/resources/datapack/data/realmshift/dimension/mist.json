@@ -1,0 +1,11 @@
+{
+  "type": "realmshift:mist",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "realmshift:mist",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "realmshift:the_mist"
+    }
+  }
+}

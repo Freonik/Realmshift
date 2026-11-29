@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Checks that every id the Realmshift datapack refers to exists (in the pack or in vanilla 26.3).
+
+Usage: python3 tools/check_datapack.py <vanilla-data-dir>
+Exits with 1 and lists the problems if something is missing.
+"""
+import glob
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PACK = os.path.join(ROOT, 'src', 'main', 'resources', 'datapack')
+problems = []
+
+
+def exists(base, ident, folder):
+    ns, path = ident.split(':', 1)
+    return os.path.isfile(os.path.join(base, 'data', ns, folder, path + '.json'))
+
+
+def resolve(ident, folder):
+    """Is the id defined in the pack or in vanilla, in that registry folder?"""
+    if ':' not in ident:
+        ident = 'minecraft:' + ident
+    return exists(PACK, ident, folder) or exists(VANILLA, ident, folder)
+
+
+def refs(o, key=None):
+    """(key, string) pairs of all strings in the JSON, with the key they sit under."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from refs(v, k)
+    elif isinstance(o, list):
+        for v in o:
+            yield from refs(v, key)
+    elif isinstance(o, str):
+        yield key, o
+
+
+def check_density(file, data):
+    # all strings in a density function or a noise router are other functions, except the noise names
+    for key, s in refs(data):
+        if key == 'type' or ':' not in s:
+            continue
+        if key == 'noise':
+            if not resolve(s, 'worldgen/noise'):
+                problems.append(f'{file}: noise {s} does not exist')
+        elif not resolve(s, 'worldgen/density_function'):
+            problems.append(f'{file}: density function {s} does not exist')
+
+
+def main():
+    global VANILLA
+    VANILLA = sys.argv[1]
+    data_dir = os.path.join(PACK, 'data')
+    for f in sorted(glob.glob(os.path.join(data_dir, '**', '*.json'), recursive=True)):
+        rel = os.path.relpath(f, data_dir)
+        with open(f) as h:
+            try:
+                data = json.load(h)
+            except json.JSONDecodeError as e:
+                problems.append(f'{rel}: broken JSON: {e}')
+                continue
+        if '/worldgen/density_function/' in '/' + rel:
+            check_density(rel, data)
+        elif '/worldgen/noise_settings/' in '/' + rel:
+            check_density(rel, data['noise_router'])
+            for entry in data.get('debug_functions', []):
+                check_density(rel, entry['function'])
+            check_density(rel, data.get('aquifers', {}))
+            for target in data.get('spawn_target', []):
+                for k in target:
+                    if not resolve(k, 'worldgen/density_function'):
+                        problems.append(f'{rel}: spawn target {k} does not exist')
+            if not resolve(data['material_rule'], 'worldgen/material_rule'):
+                problems.append(f'{rel}: material rule {data["material_rule"]} does not exist')
+            if data['noise']['height'] % 16 or data['noise']['min_y'] % 16:
+                problems.append(f'{rel}: height and min_y must be multiples of 16')
+        elif '/worldgen/biome/' in '/' + rel:
+            for step in data['features']:
+                for feat in step:
+                    if not resolve(feat, 'worldgen/placed_feature'):
+                        problems.append(f'{rel}: placed feature {feat} does not exist')
+            for carver in data.get('carvers', []):
+                if not resolve(carver, 'worldgen/carver'):
+                    problems.append(f'{rel}: carver {carver} does not exist')
+        elif '/worldgen/material_rule/' in '/' + rel:
+            for key, s in refs(data):
+                if key is None and ':' in s and not (resolve(s, 'worldgen/material_rule') or resolve(s, 'worldgen/material_condition')):
+                    problems.append(f'{rel}: material rule/condition {s} does not exist')
+                if key == 'noise' and not resolve(s, 'worldgen/noise'):
+                    problems.append(f'{rel}: noise {s} does not exist')
+        elif '/dimension/' in '/' + rel:
+            if not resolve(data['type'], 'dimension_type'):
+                problems.append(f'{rel}: dimension type {data["type"]} does not exist')
+            gen = data['generator']
+            if not resolve(gen['settings'], 'worldgen/noise_settings'):
+                problems.append(f'{rel}: noise settings {gen["settings"]} do not exist')
+            src = gen['biome_source']
+            if 'biome' in src and not resolve(src['biome'], 'worldgen/biome'):
+                problems.append(f'{rel}: biome {src["biome"]} does not exist')
+            if 'preset' in src and not resolve(src['preset'], 'worldgen/multi_noise_biome_source_parameter_list'):
+                problems.append(f'{rel}: biome preset {src["preset"]} does not exist')
+        elif '/dimension_type/' in '/' + rel:
+            t = data
+            if t['height'] % 16 or t['min_y'] % 16 or t['logical_height'] > t['height']:
+                problems.append(f'{rel}: bad height/min_y/logical_height')
+        # no file of ours may still point at a vanilla overworld terrain function (it would share its terrain)
+        if '/worldgen/' in '/' + rel and 'material_rule' not in rel:
+            for key, s in refs(data):
+                if s.startswith('minecraft:overworld/') or s.startswith('minecraft:overworld_amplified/'):
+                    problems.append(f'{rel}: still uses the vanilla {s}')
+    # the realms the plugin knows must all be in the pack
+    for realm in ('farlands', 'great_sea', 'amplified', 'mist', 'underworld'):
+        if not os.path.isfile(os.path.join(data_dir, 'realmshift', 'dimension', realm + '.json')):
+            problems.append(f'realm {realm} has no dimension')
+    if problems:
+        print('\n'.join(problems))
+        sys.exit(1)
+    print('datapack OK')
+
+
+if __name__ == '__main__':
+    main()

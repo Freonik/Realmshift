@@ -1,0 +1,168 @@
+{
+  "aquifers": {
+    "barrier": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:mist/aquifer_barrier",
+      "xz_scale": 1.0,
+      "y_scale": 0.5
+    },
+    "exclusion": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:sub",
+        "left": -0.225,
+        "right": "realmshift:mist/overworld/erosion"
+      },
+      "right": {
+        "type": "minecraft:max",
+        "left": {
+          "type": "minecraft:sub",
+          "left": "realmshift:mist/overworld/depth",
+          "right": 0.9
+        },
+        "right": 0.0
+      }
+    },
+    "fluid_level_floodedness": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:mist/aquifer_fluid_level_floodedness",
+      "xz_scale": 1.0,
+      "y_scale": 0.67
+    },
+    "fluid_level_spread": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:mist/aquifer_fluid_level_spread",
+      "xz_scale": 1.0,
+      "y_scale": 0.7142857142857143
+    },
+    "lava": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:mist/aquifer_lava",
+      "xz_scale": 1.0,
+      "y_scale": 1.0
+    },
+    "surface_level": "realmshift:mist/overworld/preliminary_surface_level"
+  },
+  "debug_functions": [
+    {
+      "function": "realmshift:mist/overworld/final_density",
+      "label": "N"
+    },
+    {
+      "function": "realmshift:mist/overworld/temperature",
+      "label": "T"
+    },
+    {
+      "function": "realmshift:mist/overworld/vegetation",
+      "label": "V"
+    },
+    {
+      "function": "realmshift:mist/overworld/continents",
+      "label": "C"
+    },
+    {
+      "function": "realmshift:mist/overworld/erosion",
+      "label": "E"
+    },
+    {
+      "function": "realmshift:mist/overworld/depth",
+      "label": "D"
+    },
+    {
+      "function": "realmshift:mist/overworld/ridges",
+      "label": "W"
+    },
+    {
+      "function": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:abs",
+            "input": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:abs",
+                "input": "realmshift:mist/overworld/ridges"
+              },
+              "right": -0.6666667
+            }
+          },
+          "right": -0.33333334
+        },
+        "right": -3.0
+      },
+      "label": "PV"
+    },
+    {
+      "function": "realmshift:mist/overworld/preliminary_surface_level",
+      "label": "PS"
+    }
+  ],
+  "default_block": "minecraft:stone",
+  "default_fluid": "minecraft:water",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "noise": {
+    "height": 384,
+    "min_y": -64
+  },
+  "noise_router": {
+    "chunk_surface_level": "realmshift:mist/overworld/chunk_surface_level",
+    "continents": "realmshift:mist/overworld/continents",
+    "depth": "realmshift:mist/overworld/depth",
+    "erosion": "realmshift:mist/overworld/erosion",
+    "final_density": "realmshift:mist/overworld/final_density",
+    "ridges": "realmshift:mist/overworld/ridges",
+    "temperature": "realmshift:mist/overworld/temperature",
+    "vegetation": "realmshift:mist/overworld/vegetation"
+  },
+  "sea_level": 63,
+  "spawn_target": [
+    {
+      "realmshift:mist/overworld/continents": [
+        -0.11,
+        1.0
+      ],
+      "realmshift:mist/overworld/erosion": [
+        -1.0,
+        1.0
+      ],
+      "realmshift:mist/overworld/ridges": [
+        -1.0,
+        -0.16
+      ],
+      "realmshift:mist/overworld/temperature": [
+        -1.0,
+        1.0
+      ],
+      "realmshift:mist/overworld/vegetation": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "realmshift:mist/overworld/continents": [
+        -0.11,
+        1.0
+      ],
+      "realmshift:mist/overworld/erosion": [
+        -1.0,
+        1.0
+      ],
+      "realmshift:mist/overworld/ridges": [
+        0.16,
+        1.0
+      ],
+      "realmshift:mist/overworld/temperature": [
+        -1.0,
+        1.0
+      ],
+      "realmshift:mist/overworld/vegetation": [
+        -1.0,
+        1.0
+      ]
+    }
+  ],
+  "material_rule": "minecraft:overworld"
+}

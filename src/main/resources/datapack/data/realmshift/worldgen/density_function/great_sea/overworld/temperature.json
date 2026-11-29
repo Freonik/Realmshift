@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:noise",
+  "noise": "realmshift:great_sea/temperature",
+  "shift_x": "realmshift:great_sea/shift_x",
+  "shift_z": "realmshift:great_sea/shift_z",
+  "xz_scale": 0.25,
+  "y_scale": 0.0
+}

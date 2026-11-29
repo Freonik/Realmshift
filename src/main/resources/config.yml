@@ -1,0 +1,54 @@
+# Realmshift - the realms as their own dimensions.
+#
+# Players travel with /realm <name> and come back with /realm back.
+# The first trip to a realm finds a safe place to arrive and keeps it (plugins/Realmshift/spawns.yml).
+# Admins can move it with /realmshift setspawn <realm> while standing in that realm.
+#
+# Permissions: realmshift.use (everyone), realmshift.realm.<id> (everyone, per realm),
+#              realmshift.bypass-cooldown and realmshift.admin (operators)
+
+# seconds between two trips of the same player
+cooldown-seconds: 10
+
+realms:
+  farlands:
+    enabled: true
+    name: "<#e0a85a>The Farlands"
+  great_sea:
+    enabled: true
+    name: "<#3d9cff>The Great Sea"
+  amplified:
+    enabled: true
+    name: "<#7ccf5e>The Amplified"
+  mist:
+    enabled: true
+    name: "<#b4b4b4>The Mist"
+  underworld:
+    enabled: true
+    name: "<#a26ee0>The Underworld"
+
+# MiniMessage format. An empty message is not sent.
+messages:
+  prefix: "<dark_gray>[<#8f7cff>Realmshift<dark_gray>] <gray>"
+  list-header: "Realms you can travel to:"
+  list-entry: " <dark_gray>-</dark_gray> <click:run_command:'/realm <id>'><hover:show_text:'Travel there'><realm></hover></click> <dark_gray>/realm <id>"
+  list-entry-missing: " <dark_gray>-</dark_gray> <realm> <red>(not loaded)"
+  searching: "Looking for a safe place to arrive in <realm><gray>..."
+  arrived: "Welcome to <realm><gray>. <dark_gray>/realm back</dark_gray> takes you home."
+  returned: "Back home."
+  already-there: "You are already in <realm><gray>."
+  not-in-realm: "You are not in a realm."
+  realm-closed: "<realm> <red>is closed."
+  realm-missing: "<realm> <red>is not loaded. Tell an admin."
+  unknown-realm: "<red>There is no realm called <id>."
+  cooldown: "<red>Wait <seconds>s before travelling again."
+  players-only: "<red>Only players can travel."
+  reloaded: "Config reloaded."
+  spawn-set: "Arrival point of <realm> <gray>set here."
+  spawn-reset: "Arrival point of <realm> <gray>reset, the next trip finds a new one."
+  setspawn-wrong-world: "<red>Stand in <realm> <red>to set its arrival point."
+  sent: "Sent <count> player(s) to <realm><gray>."
+  arrival: "Players arrive in <realm> <gray>at <pos>."
+  preview-started: "Rendering <realm> <gray>(radius <radius>), generating chunks..."
+  preview-done: "Preview of <realm> <gray>written to <file>"
+  preview-failed: "<red>The preview of <realm> <red>failed, see the console."

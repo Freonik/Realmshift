@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "realmshift:farlands/erosion",
+    "shift_x": "realmshift:farlands/shift_x",
+    "shift_z": "realmshift:farlands/shift_z",
+    "xz_scale": 0.25,
+    "y_scale": 0.0
+  }
+}
