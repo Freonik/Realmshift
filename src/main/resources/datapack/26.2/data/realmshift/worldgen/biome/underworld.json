@@ -8,17 +8,14 @@
       }
     },
     "minecraft:visual/fog_color": "#1d1024",
-    "minecraft:visual/ambient_particles": {
-      "argument": [
-        {
-          "particle": {
-            "type": "minecraft:ash"
-          },
-          "probability": 0.02
-        }
-      ],
-      "modifier": "append"
-    }
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.02
+      }
+    ]
   },
   "carvers": [
     "minecraft:cave",

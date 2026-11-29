@@ -352,6 +352,12 @@ def entry(biome, w=None, temperature=(-2.0, 2.0), humidity=(-2.0, 2.0), continen
         'offset': 0.0}}
 
 
+def particles_attr(particle, probability):
+    """Ambient particles: 26.3 adds them to the dimension's with a modifier, 26.2 just lists them."""
+    entry_ = [{'particle': {'type': particle}, 'probability': probability}]
+    return {'argument': entry_, 'modifier': 'append'} if new_format() else entry_
+
+
 def add_monsters(biome, monsters):
     """monsters: (entity, min, max, weight)."""
     if new_format():
@@ -391,8 +397,7 @@ def biome_copy(vanilla, sky=None, fog=None, effects=None, particles=None, music=
     if fog:
         a['minecraft:visual/fog_color'] = fog
     if particles:
-        a['minecraft:visual/ambient_particles'] = {'argument': [{'particle': {'type': particles[0]},
-                                                                 'probability': particles[1]}], 'modifier': 'append'}
+        a['minecraft:visual/ambient_particles'] = particles_attr(particles[0], particles[1])
     if music is not None:
         a['minecraft:audio/background_music'] = music
     if effects:
@@ -612,8 +617,7 @@ def underworld():
     a['minecraft:audio/background_music'] = {'default': {'max_delay': 24000, 'min_delay': 12000,
                                                          'sound': 'minecraft:music.overworld.deep_dark'}}
     a['minecraft:visual/fog_color'] = '#1d1024'
-    a['minecraft:visual/ambient_particles'] = {
-        'argument': [{'particle': {'type': 'minecraft:ash'}, 'probability': 0.02}], 'modifier': 'append'}
+    a['minecraft:visual/ambient_particles'] = particles_attr('minecraft:ash', 0.02)
     biome['carvers'] = ['minecraft:cave', 'minecraft:cave_extra_underground']
     biome['downfall'] = 0.0
     biome['effects'] = {'water_color': '#3f2a52'}

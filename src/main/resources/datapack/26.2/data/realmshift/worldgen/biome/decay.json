@@ -2,17 +2,14 @@
   "attributes": {
     "minecraft:visual/sky_color": "#8e8a80",
     "minecraft:visual/fog_color": "#8a8378",
-    "minecraft:visual/ambient_particles": {
-      "argument": [
-        {
-          "particle": {
-            "type": "minecraft:white_ash"
-          },
-          "probability": 0.01
-        }
-      ],
-      "modifier": "append"
-    }
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.01
+      }
+    ]
   },
   "carvers": [
     "minecraft:cave",
