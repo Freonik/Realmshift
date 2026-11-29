@@ -38,12 +38,12 @@ final class Ambience {
     private void darkness() {
         for (World world : Bukkit.getWorlds()) {
             if (Realm.isRealm(world)) {
-                darkness(world);
+                darknessIn(world);
             }
         }
     }
 
-    private void darkness(World world) {
+    private void darknessIn(World world) {
         for (Player p : world.getPlayers()) {
             NamespacedKey biome = world.getBiome(p.getLocation().getBlockX(), p.getLocation().getBlockY(),
                     p.getLocation().getBlockZ()).getKey();
