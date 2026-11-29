@@ -97,9 +97,12 @@ final class SpotFinder {
         return null;
     }
 
+    /** Nobody wants to arrive on top of a Farlands wall or a mountain peak. */
+    private static final int MAX_SURFACE_Y = 160;
+
     private static Location searchSurface(World world, int x, int z) {
         int y = world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
-        if (y <= world.getMinHeight() || y >= world.getMaxHeight() - 3) {
+        if (y <= world.getMinHeight() || y >= Math.min(world.getMaxHeight() - 3, MAX_SURFACE_Y)) {
             return null;
         }
         return isSafe(world, x, y, z) ? arrival(world, x, y, z) : null;

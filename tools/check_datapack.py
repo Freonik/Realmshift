@@ -85,6 +85,9 @@ def main():
             for carver in data.get('carvers', []):
                 if not resolve(carver, 'worldgen/carver'):
                     problems.append(f'{rel}: carver {carver} does not exist')
+        elif '/worldgen/placed_feature/' in '/' + rel:
+            if not resolve(data['feature'], 'worldgen/feature'):
+                problems.append(f'{rel}: feature {data["feature"]} does not exist')
         elif '/worldgen/material_rule/' in '/' + rel:
             for key, s in refs(data):
                 if key is None and ':' in s and not (resolve(s, 'worldgen/material_rule') or resolve(s, 'worldgen/material_condition')):

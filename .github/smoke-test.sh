@@ -83,9 +83,12 @@ else
   [ "$(stat amplified max)" -ge 170 ] || fail "the Amplified isn't amplified (max $(stat amplified max))"
   [ "$(stat mist land)" -ge 50 ] || fail "the Mist is mostly water ($(stat mist land)% land)"
   [ "$(stat underworld max)" -le 255 ] || fail "the Underworld floor is above its roof"
+  if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi
   UC=$(stat underworld solid-in-cut)
   { [ "$UC" -ge 20 ] && [ "$UC" -le 92 ]; } || fail "the Underworld isn't a cave world ($UC% solid in the cut)"
 
+  for r in mist underworld great_sea; do echo "execute in realmshift:$r run forceload add 0 0" >&3; done
+  sleep 10
   echo "execute in realmshift:mist if biome 0 80 0 realmshift:the_mist run say MIST_BIOME_OK" >&3
   wait_for 'MIST_BIOME_OK' 20 || fail "the Mist biome isn't there"
   echo "execute in realmshift:underworld if biome 0 60 0 realmshift:underworld run say UNDERWORLD_BIOME_OK" >&3

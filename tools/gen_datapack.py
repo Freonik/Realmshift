@@ -139,6 +139,7 @@ def farlands():
     y 300, cut through by horizontal gaps, like the broken terrain at the edge of the old worlds."""
     r = 'farlands'
     s = rewire('overworld', r)
+    reshape_continents(r, 0.8, 0.2)  # mostly land between the walls
     put(f'data/{NS}/worldgen/noise/{r}/walls.json', noise_def(-8, [1.0, 0.6, 0.3]))
     put(f'data/{NS}/worldgen/noise/{r}/region.json', noise_def(-10, [1.0, 0.5]))
     put(f'data/{NS}/worldgen/noise/{r}/gaps.json', noise_def(-5, [1.0, 0.5, 0.25]))
@@ -187,6 +188,7 @@ def amplified():
     """The Amplified: vanilla's amplified terrain - mountains that reach the build limit, deep valleys."""
     r = 'amplified'
     s = rewire('amplified', r)
+    reshape_continents(r, 0.75, 0.25)  # the mountains are the point: oceans only where the deepest ones were
     put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
     put(f'data/{NS}/dimension/{r}.json', {
         'type': 'minecraft:overworld',
@@ -284,7 +286,21 @@ def underworld():
                 'type': 'minecraft:block', 'result_state': 'minecraft:blackstone'}},
         ]})
 
-    deep = vload('worldgen', 'biome', 'deep_dark.json')
+    # features: no surface vegetation (it would land on the bedrock roof), sculk kept inside the world
+    def capped_copy(name):
+        placed = vload('worldgen', 'placed_feature', name + '.json')
+        for p in placed['placement']:
+            if p['type'] == 'minecraft:height_range':
+                p['height']['max_inclusive'] = {'below_top': 6}
+        put(f'data/{NS}/worldgen/placed_feature/{r}/{name}.json', placed)
+        return f'{NS}:{r}/{name}'
+    ores = ['minecraft:ore_tuff', 'minecraft:ore_coal_upper', 'minecraft:ore_coal_lower', 'minecraft:ore_iron_upper',
+            'minecraft:ore_iron_middle', 'minecraft:ore_iron_small', 'minecraft:ore_gold', 'minecraft:ore_gold_lower',
+            'minecraft:ore_redstone', 'minecraft:ore_redstone_lower', 'minecraft:ore_diamond',
+            'minecraft:ore_diamond_medium', 'minecraft:ore_diamond_large', 'minecraft:ore_diamond_buried',
+            'minecraft:ore_lapis', 'minecraft:ore_lapis_buried', 'minecraft:ore_copper']
+    features = [[], [], ['minecraft:amethyst_geode'], ['minecraft:monster_room'], [], [], ores,
+                [capped_copy('sculk_vein'), capped_copy('sculk_patch_deep_dark')], [], ['minecraft:glow_lichen'], []]
     plains = vload('worldgen', 'biome', 'plains.json')
     monsters = copy.deepcopy(plains['attributes']['minecraft:gameplay/natural_mob_spawns'])
     monsters['argument']['spawns_by_category'] = {
@@ -303,7 +319,7 @@ def underworld():
         'carvers': ['minecraft:cave', 'minecraft:cave_extra_underground'],
         'downfall': 0.0,
         'effects': {'water_color': '#3f2a52'},
-        'features': deep['features'],
+        'features': features,
         'has_precipitation': False,
         'temperature': 0.9,
     })

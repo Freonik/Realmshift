@@ -56,6 +56,17 @@ jobs:
           name: previews
           path: target/previews
 
+      - name: Previews to the ci-previews branch (readable without downloading artifacts)
+        if: always()
+        shell: bash
+        run: |
+          [ -d target/previews ] || exit 0
+          cd target/previews
+          git init -q -b ci-previews
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Previews of ${GITHUB_SHA::7} (run ${GITHUB_RUN_NUMBER})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" ci-previews
+
       - name: Upload plugin
         uses: actions/upload-artifact@v4
         with:
