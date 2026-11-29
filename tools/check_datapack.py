@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Checks that every id the Realmshift datapack refers to exists (in the pack or in vanilla 26.3).
+"""Checks that every id the Realmshift datapacks refer to exists (in the pack or in that version's vanilla data),
+and that no dimension has a feature order cycle (Minecraft refuses to load one).
 
-Usage: python3 tools/check_datapack.py <vanilla-data-dir>
-Exits with 1 and lists the problems if something is missing.
+Usage: python3 tools/check_datapack.py <vanilla-data-dir> [<vanilla-data-dir> ...]
+  One vanilla checkout per version (26.3, 26.2); each is checked against src/main/resources/datapack/<version>.
+Exits with 1 and lists the problems if something is wrong.
 """
 import glob
 import json
@@ -10,7 +12,10 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PACK = os.path.join(ROOT, 'src', 'main', 'resources', 'datapack')
+PACK_ROOT = os.path.join(ROOT, 'src', 'main', 'resources', 'datapack')
+PACK = None
+VANILLA = None
+OLD = False  # 26.2 format
 problems = []
 
 
@@ -40,10 +45,23 @@ def refs(o, key=None):
 
 def check_density(file, data):
     # all strings in a density function or a noise router are other functions, except the noise names
+    # (in 26.2 also the 'argument' of shift_a / shift_b, which names a noise)
+    shift_noises = set()
+
+    def find_shifts(o):
+        if isinstance(o, dict):
+            if o.get('type') in ('minecraft:shift_a', 'minecraft:shift_b', 'minecraft:shift') and isinstance(o.get('argument'), str):
+                shift_noises.add(o['argument'])
+            for v in o.values():
+                find_shifts(v)
+        elif isinstance(o, list):
+            for v in o:
+                find_shifts(v)
+    find_shifts(data)
     for key, s in refs(data):
         if key == 'type' or ':' not in s:
             continue
-        if key == 'noise':
+        if key == 'noise' or (key == 'argument' and s in shift_noises):
             if not resolve(s, 'worldgen/noise'):
                 problems.append(f'{file}: noise {s} does not exist')
         elif not resolve(s, 'worldgen/density_function'):
@@ -51,8 +69,25 @@ def check_density(file, data):
 
 
 def main():
-    global VANILLA
-    VANILLA = sys.argv[1]
+    global VANILLA, PACK, OLD
+    for vanilla in sys.argv[1:]:
+        with open(os.path.join(vanilla, 'version.json')) as f:
+            version = '.'.join(json.load(f)['id'].split('.')[:2])
+        VANILLA = vanilla
+        PACK = os.path.join(PACK_ROOT, version)
+        OLD = version == '26.2'
+        before = len(problems)
+        check_pack()
+        if len(problems) == before:
+            print(f'{version}: datapack OK')
+        else:
+            problems.insert(before, f'--- {version}')
+    if problems:
+        print('\n'.join(problems))
+        sys.exit(1)
+
+
+def check_pack():
     data_dir = os.path.join(PACK, 'data')
     for f in sorted(glob.glob(os.path.join(data_dir, '**', '*.json'), recursive=True)):
         rel = os.path.relpath(f, data_dir)
@@ -69,12 +104,18 @@ def main():
             for entry in data.get('debug_functions', []):
                 check_density(rel, entry['function'])
             check_density(rel, data.get('aquifers', {}))
+            if OLD and 'surface_rule' not in data:
+                problems.append(f'{rel}: no surface_rule')
             for target in data.get('spawn_target', []):
                 for k in target:
-                    if not resolve(k, 'worldgen/density_function'):
+                    if ':' in k and not resolve(k, 'worldgen/density_function'):  # 26.2 names climate parameters
                         problems.append(f'{rel}: spawn target {k} does not exist')
-            if not resolve(data['material_rule'], 'worldgen/material_rule'):
+            if not OLD and not resolve(data['material_rule'], 'worldgen/material_rule'):
                 problems.append(f'{rel}: material rule {data["material_rule"]} does not exist')
+            if OLD:
+                for key, s2 in refs(data['surface_rule']):
+                    if key == 'biome_is' and not resolve(s2, 'worldgen/biome'):
+                        problems.append(f'{rel}: biome {s2} does not exist')
             if data['noise']['height'] % 16 or data['noise']['min_y'] % 16:
                 problems.append(f'{rel}: height and min_y must be multiples of 16')
         elif '/worldgen/biome/' in '/' + rel:
@@ -83,10 +124,10 @@ def main():
                     if not resolve(feat, 'worldgen/placed_feature'):
                         problems.append(f'{rel}: placed feature {feat} does not exist')
             for carver in data.get('carvers', []):
-                if not resolve(carver, 'worldgen/carver'):
+                if not resolve(carver, 'worldgen/configured_carver' if OLD else 'worldgen/carver'):
                     problems.append(f'{rel}: carver {carver} does not exist')
         elif '/worldgen/placed_feature/' in '/' + rel:
-            if not resolve(data['feature'], 'worldgen/feature'):
+            if not resolve(data['feature'], 'worldgen/configured_feature' if OLD else 'worldgen/feature'):
                 problems.append(f'{rel}: feature {data["feature"]} does not exist')
         elif '/worldgen/material_rule/' in '/' + rel:
             for key, s in refs(data):
@@ -156,10 +197,7 @@ def main():
     for realm in ('farlands', 'great_sea', 'amplified', 'mist', 'underworld', 'spokelands'):
         if not os.path.isfile(os.path.join(data_dir, 'realmshift', 'dimension', realm + '.json')):
             problems.append(f'realm {realm} has no dimension')
-    if problems:
-        print('\n'.join(problems))
-        sys.exit(1)
-    print('datapack OK')
+
 
 
 if __name__ == '__main__':

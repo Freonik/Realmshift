@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
-"""Generates the Realmshift datapack (src/main/resources/datapack) from the vanilla 26.3 data.
+"""Generates the Realmshift datapacks (src/main/resources/datapack/<version>) from the vanilla data.
 
-Usage: python3 tools/gen_datapack.py <vanilla-data-dir>
-  <vanilla-data-dir> is a checkout of misode/mcmeta at the tag 26.3-data-json (the folder that holds data/).
+Usage: python3 tools/gen_datapack.py <vanilla-data-dir> [<vanilla-data-dir> ...]
+  Each <vanilla-data-dir> is a checkout of misode/mcmeta at a tag like 26.3-data-json or 26.2-data-json (the folder
+  that holds data/ and version.json). One datapack is written per version; the plugin picks the one that matches
+  the server.
 
 Every realm gets its own copy of the vanilla terrain functions under its own names. Minecraft seeds each noise
 from its name, so a realm built on the overworld's terrain still gets terrain of its own, not a copy of the
 main world. On top of that copy each realm changes what makes it different (the Great Sea's lowered continents,
 the Farlands' walls, ...).
+
+26.2 and 26.3 write worldgen differently (26.3 renamed most density functions and fields, moved surface rules
+into their own registry and mob spawns into environment attributes). The building blocks below write whichever
+format the version needs. 26.2 also has no way to measure the distance from 0,0, so there the Farlands' and the
+Spokelands' zones are huge regions chosen by a very slow noise instead of rings around the centre.
 """
 import copy
+import glob
+import heapq
 import json
 import os
 import shutil
@@ -17,11 +26,16 @@ import sys
 
 NS = 'realmshift'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'datapack')
-PACK_FORMAT = 121  # 26.3
+OUT_ROOT = os.path.join(ROOT, 'src', 'main', 'resources', 'datapack')
 
-VANILLA = None     # data/minecraft of the vanilla data
+VANILLA = None     # data/minecraft of the vanilla data of the version being generated
+V = None           # '26.3' or '26.2'
+PACK = None        # (major, minor) data pack format of that version
 files = {}         # path in the pack -> JSON
+
+
+def new_format():
+    return V != '26.2'
 
 
 def vload(*parts):
@@ -37,6 +51,157 @@ def put(path, data):
     files[path] = data
 
 
+# ---------------------------------------------------------------- density functions, in the version's format
+
+def op2(kind, a, b):
+    if new_format():
+        return {'type': f'minecraft:{kind}', 'left': a, 'right': b}
+    return {'type': f'minecraft:{kind}', 'argument1': a, 'argument2': b}
+
+
+def mx(*fs):
+    out = fs[0]
+    for f in fs[1:]:
+        out = op2('max', out, f)
+    return out
+
+
+def mn(*fs):
+    out = fs[0]
+    for f in fs[1:]:
+        out = op2('min', out, f)
+    return out
+
+
+def add(a, b):
+    return op2('add', a, b)
+
+
+def mul(a, b):
+    return op2('mul', a, b)
+
+
+def sub(a, b):
+    if new_format():
+        return op2('sub', a, b)
+    # 26.2 has no subtraction
+    return add(a, -b if isinstance(b, (int, float)) else mul(b, -1.0))
+
+
+def absf(x):
+    return {'type': 'minecraft:abs', 'input' if new_format() else 'argument': x}
+
+
+def interp(f):
+    if new_format():
+        return {'type': 'minecraft:interpolated', 'cell_size_xz': 4, 'cell_size_y': 8, 'input': f}
+    return {'type': 'minecraft:interpolated', 'argument': f}
+
+
+def gradient(y0, v0, y1, v1):
+    if new_format():
+        return {'type': 'minecraft:gradient', 'axis': 'y', 'from_coordinate': y0, 'from_value': v0,
+                'to_coordinate': y1, 'to_value': v1}
+    return {'type': 'minecraft:y_clamped_gradient', 'from_y': y0, 'from_value': v0, 'to_y': y1, 'to_value': v1}
+
+
+def noise(ident, xz, y):
+    return {'type': 'minecraft:noise', 'noise': ident, 'xz_scale': xz, 'y_scale': y}
+
+
+def cache_2d(f):
+    if new_format():
+        return {'type': 'minecraft:cache', 'input': f}
+    return {'type': 'minecraft:flat_cache', 'argument': f}
+
+
+def with_beardifier(f):
+    """26.3 smooths the terrain around structures with an explicit function; 26.2 does it by itself."""
+    return add(f, {'type': 'minecraft:beardifier'}) if new_format() else f
+
+
+def noise_def(base_octave, amplitudes, base_amplitude=1.0):
+    if new_format():
+        return {'amplitude_modifiers': amplitudes, 'base_amplitude': base_amplitude,
+                'base_octave': base_octave, 'octave_count': len(amplitudes)}
+    return {'amplitudes': amplitudes, 'firstOctave': base_octave}
+
+
+# ---------------------------------------------------------------- surface (material) rules
+
+def block(state):
+    return {'type': 'minecraft:block', 'result_state': state if new_format() else {'Name': state}}
+
+
+def cond(condition, rule):
+    return {'type': 'minecraft:condition', 'if_true': condition, 'then_run': rule}
+
+
+def seq(*rules):
+    return {'type': 'minecraft:sequence', 'sequence': list(rules)}
+
+
+def stone_depth(surface, add_surface_depth):
+    if new_format():
+        return {('floor', False): 'minecraft:on_floor', ('floor', True): 'minecraft:under_floor',
+                ('ceiling', False): 'minecraft:on_ceiling'}[(surface, add_surface_depth)]
+    return {'type': 'minecraft:stone_depth', 'add_surface_depth': add_surface_depth, 'offset': 0,
+            'secondary_depth_range': 0, 'surface_type': surface}
+
+
+def on_floor():
+    return stone_depth('floor', False)
+
+
+def under_floor():
+    return stone_depth('floor', True)
+
+
+def on_ceiling():
+    return stone_depth('ceiling', False)
+
+
+def bedrock_floor():
+    if new_format():
+        return 'minecraft:bedrock_floor'
+    return vload('worldgen', 'noise_settings', 'nether.json')['surface_rule']['sequence'][0]
+
+
+def bedrock_roof():
+    if new_format():
+        return 'minecraft:bedrock_roof'
+    return vload('worldgen', 'noise_settings', 'nether.json')['surface_rule']['sequence'][1]
+
+
+def overworld_rule():
+    if new_format():
+        return 'minecraft:overworld'
+    return vload('worldgen', 'noise_settings', 'overworld.json')['surface_rule']
+
+
+def set_surface(settings, realm, rule):
+    """26.3: the rule goes to its own file; 26.2: inline in the noise settings."""
+    if new_format():
+        put(f'data/{NS}/worldgen/material_rule/{realm}.json', rule)
+        settings['material_rule'] = f'{NS}:{realm}'
+    else:
+        settings['surface_rule'] = rule
+
+
+def surface_noise(lo, hi):
+    return {'type': 'minecraft:noise_threshold', 'noise': 'minecraft:surface', 'min_threshold': lo,
+            'max_threshold': hi}
+
+
+def no_aquifers(settings):
+    if new_format():
+        settings.pop('aquifers')
+    else:
+        settings['aquifers_enabled'] = False
+
+
+# ---------------------------------------------------------------- copying vanilla terrain
+
 def df_path(ident):
     """'minecraft:overworld/depth' -> the vanilla file of that density function, or None."""
     if not isinstance(ident, str) or not ident.startswith('minecraft:'):
@@ -49,7 +214,7 @@ def rewire(settings_name, realm):
     """A copy of a vanilla noise settings file whose density functions and noises are all the realm's own.
 
     Returns the settings JSON. Every density function it reaches is copied to realmshift:<realm>/<path>,
-    every noise to realmshift:<realm>/<name>. Material rules stay vanilla (they only decide the blocks)."""
+    every noise to realmshift:<realm>/<name>. Surface rules stay vanilla (they only decide the blocks)."""
     seen = set()
 
     def rename_df(ident):
@@ -81,12 +246,13 @@ def rewire(settings_name, realm):
         if p in seen:
             return
         seen.add(p)
-        put(f'data/{NS}/worldgen/density_function/{realm}/{p}.json', walk(vload('worldgen', 'density_function', p + '.json')))
+        put(df_file(realm, p), walk(vload('worldgen', 'density_function', p + '.json')))
 
     settings = vload('worldgen', 'noise_settings', settings_name + '.json')
-    material = settings.pop('material_rule')
+    key = 'material_rule' if 'material_rule' in settings else 'surface_rule'
+    rule = settings.pop(key)
     out = walk(settings)
-    out['material_rule'] = material
+    out[key] = rule
     return out
 
 
@@ -108,29 +274,18 @@ def reshape(realm, function, scale, shift):
     """function := function * scale + shift, for one of the realm's copied terrain functions."""
     f = df_file(realm, function)
     original = files[f]
-    assert original['type'] == 'minecraft:cache', original
-    files[f] = {
-        'type': 'minecraft:cache',
-        'input': {
-            'type': 'minecraft:add',
-            'left': {'type': 'minecraft:mul', 'left': original['input'], 'right': scale},
-            'right': shift,
-        },
-    }
+    inner = 'input' if new_format() else 'argument'
+    assert original['type'] in ('minecraft:cache', 'minecraft:flat_cache'), original
+    files[f] = {'type': original['type'], inner: add(mul(original[inner], scale), shift)}
 
 
-def noise_def(base_octave, amplitudes, base_amplitude=1.0):
-    return {'amplitude_modifiers': amplitudes, 'base_amplitude': base_amplitude,
-            'base_octave': base_octave, 'octave_count': len(amplitudes)}
-
-
-def gradient(y0, v0, y1, v1):
-    return {'type': 'minecraft:gradient', 'axis': 'y', 'from_coordinate': y0, 'from_value': v0,
-            'to_coordinate': y1, 'to_value': v1}
-
-
-def noise(ident, xz, y):
-    return {'type': 'minecraft:noise', 'noise': ident, 'xz_scale': xz, 'y_scale': y}
+def final_density_of(realm, settings):
+    """The realm's copy of the overworld terrain, without the structure smoothing (added once at the end)."""
+    if new_format():
+        f = files[df_file(realm, 'overworld/final_density')]
+        assert f['type'] == 'minecraft:add' and f['right'] == {'type': 'minecraft:beardifier'}, f
+        return f['left']
+    return settings['noise_router']['final_density']
 
 
 def overworld_type():
@@ -138,36 +293,6 @@ def overworld_type():
 
 
 # ---------------------------------------------------------------- terrain building blocks
-
-def mx(*fs):
-    out = fs[0]
-    for f in fs[1:]:
-        out = {'type': 'minecraft:max', 'left': out, 'right': f}
-    return out
-
-
-def mn(*fs):
-    out = fs[0]
-    for f in fs[1:]:
-        out = {'type': 'minecraft:min', 'left': out, 'right': f}
-    return out
-
-
-def sub(a, b):
-    return {'type': 'minecraft:sub', 'left': a, 'right': b}
-
-
-def mul(a, b):
-    return {'type': 'minecraft:mul', 'left': a, 'right': b}
-
-
-def add(a, b):
-    return {'type': 'minecraft:add', 'left': a, 'right': b}
-
-
-def interp(f):
-    return {'type': 'minecraft:interpolated', 'cell_size_xz': 4, 'cell_size_y': 8, 'input': f}
-
 
 def y_value():
     """The block's own y."""
@@ -191,22 +316,31 @@ def heightmap(realm, name, base, amp, octave=-7):
     return add(gradient(-64, (base + 64) * k, 320, (base - 320) * k), mul(noise(n, 1.0, 0.0), amp * k))
 
 
-def distance_2d():
-    """Distance from 0,0 in blocks, ignoring the height."""
-    return {'type': 'minecraft:cache', 'input': {
-        'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
-        'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [0, 0, 0]}}}
+def zone_input(realm):
+    """26.3: the distance from 0,0 in blocks (rings). 26.2: a very slow noise (regions)."""
+    if new_format():
+        return {'type': 'minecraft:cache', 'input': {
+            'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
+            'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [0, 0, 0]}}}
+    return cache_2d(noise(new_noise(realm, 'zones', -11, (1.0, 0.5)), 1.0, 0.0))
 
 
-def zone_select(thresholds, functions):
-    """One function per ring around 0,0: functions[0] inside thresholds[0], functions[1] up to thresholds[1], ..."""
-    assert len(functions) == len(thresholds) + 1
-    return {'type': 'minecraft:interval_select', 'input': distance_2d(), 'thresholds': thresholds,
-            'functions': functions}
+def zone_thresholds(rings, count):
+    if new_format():
+        return rings
+    # regions: split the slow noise's usual range evenly between the zones
+    return [round(-0.6 + 1.2 * (i + 1) / count, 4) for i in range(count - 1)]
+
+
+def zone_select(realm, rings, functions):
+    """One function per zone: functions[0] in the first ring (or region), functions[1] in the next, ..."""
+    assert len(functions) == len(rings) + 1
+    return {'type': 'minecraft:interval_select', 'input': zone_input(realm),
+            'thresholds': zone_thresholds(rings, len(functions)), 'functions': functions}
 
 
 def zone_value(k):
-    """The value the biome source sees for ring k (through the router's weirdness slot)."""
+    """The value the biome source sees for zone k (through the router's weirdness slot)."""
     return round(-0.9 + 0.2 * k, 4)
 
 
@@ -216,6 +350,35 @@ def entry(biome, w=None, temperature=(-2.0, 2.0), humidity=(-2.0, 2.0), continen
         'temperature': list(temperature), 'humidity': list(humidity), 'continentalness': list(continentalness),
         'erosion': list(erosion), 'weirdness': [w, w] if w is not None else [-2.0, 2.0], 'depth': 0.0,
         'offset': 0.0}}
+
+
+def add_monsters(biome, monsters):
+    """monsters: (entity, min, max, weight)."""
+    if new_format():
+        a = biome['attributes']
+        spawns = a.setdefault('minecraft:gameplay/natural_mob_spawns',
+                              {'argument': {'spawn_costs': {}, 'spawns_by_category': {}}, 'modifier': 'overlay'})
+        lst = spawns['argument']['spawns_by_category'].setdefault('monster', [])
+        for e, lo, hi, w in monsters:
+            count = lo if lo == hi else {'type': 'minecraft:uniform', 'min_inclusive': lo, 'max_inclusive': hi}
+            lst.append({'type': e, 'count': count, 'weight': w})
+    else:
+        lst = biome.setdefault('spawners', {}).setdefault('monster', [])
+        for e, lo, hi, w in monsters:
+            lst.append({'type': e, 'maxCount': hi, 'minCount': lo, 'weight': w})
+
+
+def only_monsters_and_bats(biome):
+    """Keeps a biome's monsters (and bats), drops the animals."""
+    if new_format():
+        cats = biome['attributes']['minecraft:gameplay/natural_mob_spawns']['argument']['spawns_by_category']
+        for k in list(cats):
+            if k not in ('monster', 'ambient'):
+                del cats[k]
+    else:
+        for k in list(biome['spawners']):
+            if k not in ('monster', 'ambient'):
+                biome['spawners'][k] = []
 
 
 def biome_copy(vanilla, sky=None, fog=None, effects=None, particles=None, music=None, extra_vegetation=(),
@@ -240,23 +403,18 @@ def biome_copy(vanilla, sky=None, fog=None, effects=None, particles=None, music=
     for f in extra_vegetation:
         b['features'][9].append(f)
     if extra_monsters:
-        spawns = a.setdefault('minecraft:gameplay/natural_mob_spawns',
-                              {'argument': {'spawn_costs': {}, 'spawns_by_category': {}}, 'modifier': 'overlay'})
-        spawns['argument']['spawns_by_category'].setdefault('monster', []).extend(extra_monsters)
+        add_monsters(b, extra_monsters)
     return b
-
-
-def without_beardifier(realm):
-    """The realm's copy of the overworld terrain, without the structure smoothing (added once at the end)."""
-    f = files[df_file(realm, 'overworld/final_density')]
-    assert f['type'] == 'minecraft:add' and f['right'] == {'type': 'minecraft:beardifier'}, f
-    return f['left']
 
 
 def dimension(realm, settings, biome_source, type_id='minecraft:overworld'):
     put(f'data/{NS}/dimension/{realm}.json', {
         'type': type_id,
         'generator': {'type': 'minecraft:noise', 'settings': settings, 'biome_source': biome_source}})
+
+
+def multi_noise_overworld():
+    return {'type': 'minecraft:multi_noise', 'preset': 'minecraft:overworld'}
 
 
 # ---------------------------------------------------------------- the realms
@@ -271,8 +429,7 @@ def walls(r):
     region = new_noise(r, 'region', -10, (1.0, 0.5))
     gaps_n = new_noise(r, 'gaps', -5)
     pillars = new_noise(r, 'pillars', -4, (1.0, 0.4))
-    ridge = mx(sub(0.05, {'type': 'minecraft:abs', 'input': noise(walls_a, 1.0, 0.0)}),
-               sub(0.04, {'type': 'minecraft:abs', 'input': noise(walls_b, 1.0, 0.0)}))
+    ridge = mx(sub(0.05, absf(noise(walls_a, 1.0, 0.0))), sub(0.04, absf(noise(walls_b, 1.0, 0.0))))
     gated = {'type': 'minecraft:range_choice', 'input': noise(region, 1.0, 0.0),
              'min_inclusive': -0.15, 'max_exclusive': 1000000.0, 'when_in_range': ridge, 'when_out_of_range': -1.0}
     shape = mx(gated, sub(noise(pillars, 1.0, 0.0), 0.5))
@@ -282,16 +439,16 @@ def walls(r):
 
 
 def farlands():
-    """The Farlands, in rings that get stranger the further you go from the centre:
+    """The Farlands, in zones that get stranger the further you go from the centre:
     0-1500 the classic walls, then Spikes, Floating (cherry), Sand, Chunks, Decay, Furtherlands and the Void."""
     r = 'farlands'
     s = rewire('overworld', r)
     reshape_continents(r, 0.6, 0.35)
-    s['sea_level'] = -64  # no sea level: the void rings stay empty below y 63 instead of filling with water
-    s.pop('aquifers')  # and no underground water levels either (they would flood the canyons and the void)
+    s['sea_level'] = -64  # no sea level: the void zones stay empty below y 63 instead of filling with water
+    no_aquifers(s)        # and no underground water levels either (they would flood the canyons and the void)
     w = walls(r)
 
-    normal = mx(without_beardifier(r), w)
+    normal = mx(final_density_of(r, s), w)
 
     spike_n = new_noise(r, 'spikes', -4, (1.0, 0.5))
     spikes = interp(mx(heightmap(r, 'spikes_ground', 68, 6),
@@ -319,11 +476,11 @@ def farlands():
     void_n = new_noise(r, 'void_islands', -6)
     void = interp(mn(sub(noise(void_n, 1.0, 2.0), 0.62), band(60, 180, 20)))
 
-    put(df_file(r, 'terrain'), zone_select(FARLANDS_RINGS,
+    put(df_file(r, 'terrain'), zone_select(r, FARLANDS_RINGS,
                                            [normal, spikes, floating, sand, chunks, decay, further, void]))
-    s['noise_router']['final_density'] = add(df(r, 'terrain'), {'type': 'minecraft:beardifier'})
-    put(df_file(r, 'ring'), zone_select(FARLANDS_RINGS, [zone_value(k) for k in range(8)]))
-    s['noise_router']['ridges'] = df(r, 'ring')  # the biome source reads the ring through the weirdness slot
+    s['noise_router']['final_density'] = with_beardifier(df(r, 'terrain'))
+    put(df_file(r, 'ring'), zone_select(r, FARLANDS_RINGS, [zone_value(k) for k in range(8)]))
+    s['noise_router']['ridges'] = df(r, 'ring')  # the biome source reads the zone through the weirdness slot
     put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
 
     put(f'data/{NS}/worldgen/biome/decay.json', biome_copy(
@@ -334,7 +491,7 @@ def farlands():
     put(f'data/{NS}/worldgen/biome/voidlands.json', biome_copy(
         'plains', sky='#05040a', fog='#0b0912', particles=('minecraft:reverse_portal', 0.004),
         effects={'grass_color': '#3c3550', 'foliage_color': '#322b46'}))
-    # the first ring keeps the vanilla variety: a grid of temperature x humidity
+    # the first zone keeps the vanilla variety: a grid of temperature x humidity
     biomes = []
     v0 = zone_value(0)
     grid = [((-2.0, -0.45), [((-2.0, 0.0), 'minecraft:snowy_plains'), ((0.0, 2.0), 'minecraft:snowy_taiga')]),
@@ -353,104 +510,6 @@ def farlands():
     dimension(r, f'{NS}:{r}', {'type': 'minecraft:multi_noise', 'biomes': biomes})
 
 
-SPOKELANDS_RINGS = [1200, 2200, 3200, 4200, 5200, 6200]
-SPOKELANDS_BIOMES = ['flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'fabric', 'rainbow_forest',
-                     'ravager_desert']
-
-
-def spokelands():
-    """The Spokelands, in bands from the centre: the Flowery Plains, the Red Plains, the Wavy Lands, the Midnight
-    Forest, the Fabric, the Rainbow Forest and the Ravager Desert."""
-    r = 'spokelands'
-    s = rewire('overworld', r)
-    s['sea_level'] = -64
-    s.pop('aquifers')
-
-    flowery = heightmap(r, 'flowery_ground', 72, 5)
-    red = heightmap(r, 'red_ground', 70, 8)
-    ribbons = []
-    for k in range(4):
-        n = new_noise(r, f'wave_{k}', -5, (1.0, 0.3))
-        height = add(mul(noise(n, 1.0, 0.0), 28.0), 90.0 + 38 * k)
-        ribbons.append(mul(sub(3.0, {'type': 'minecraft:abs', 'input': sub(y_value(), height)}), 0.05))
-    wavy = mx(heightmap(r, 'wavy_ground', 48, 4), *ribbons)
-    midnight = heightmap(r, 'midnight_ground', 76, 14, -6)
-    fa = new_noise(r, 'fiber_a', -5, (1.0,))
-    fb = new_noise(r, 'fiber_b', -5, (1.0,))
-    fibers = mn(sub(0.14, add({'type': 'minecraft:abs', 'input': noise(fa, 1.0, 1.0)},
-                              {'type': 'minecraft:abs', 'input': noise(fb, 1.0, 1.0)})), band(45, 240, 15))
-    fabric = interp(mx(heightmap(r, 'fabric_floor', 34, 2), fibers))
-    rainbow = heightmap(r, 'rainbow_ground', 74, 12, -6)
-    ravager = heightmap(r, 'ravager_dunes', 66, 7, -6)
-
-    put(df_file(r, 'terrain'), zone_select(SPOKELANDS_RINGS,
-                                           [flowery, red, wavy, midnight, fabric, rainbow, ravager]))
-    s['noise_router']['final_density'] = add(df(r, 'terrain'), {'type': 'minecraft:beardifier'})
-    put(df_file(r, 'ring'), zone_select(SPOKELANDS_RINGS, [zone_value(k) for k in range(7)]))
-    s['noise_router']['ridges'] = df(r, 'ring')
-    s['material_rule'] = f'{NS}:{r}'
-    put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
-
-    def on_biome(biome, rule):
-        return {'type': 'minecraft:condition', 'if_true': {'type': 'minecraft:biome', 'biome_is': f'{NS}:{biome}'},
-                'then_run': rule}
-
-    def block(b):
-        return {'type': 'minecraft:block', 'result_state': b}
-
-    def cond(c, rule):
-        return {'type': 'minecraft:condition', 'if_true': c, 'then_run': rule}
-
-    def surface_noise(lo, hi):
-        return {'type': 'minecraft:noise_threshold', 'noise': 'minecraft:surface', 'min_threshold': lo,
-                'max_threshold': hi}
-
-    # rainbow stripes on the forest floor, with grass between them so the trees still grow
-    colours = ['red', 'orange', 'yellow', 'lime', 'light_blue', 'blue', 'purple']
-    stripes = []
-    lo = -0.9
-    for c in colours:
-        stripes.append(cond(surface_noise(lo, lo + 0.12), block(f'minecraft:{c}_concrete')))
-        lo += 0.26
-    put(f'data/{NS}/worldgen/material_rule/{r}.json', {'type': 'minecraft:sequence', 'sequence': [
-        'minecraft:bedrock_floor',
-        on_biome('fabric', block('minecraft:black_concrete')),
-        on_biome('red_plains', {'type': 'minecraft:sequence', 'sequence': [
-            cond('minecraft:on_floor', block('minecraft:crimson_nylium')),
-            cond('minecraft:under_floor', block('minecraft:netherrack'))]}),
-        on_biome('rainbow_forest', cond('minecraft:on_floor', {'type': 'minecraft:sequence', 'sequence': stripes})),
-        on_biome('ravager_desert', {'type': 'minecraft:sequence', 'sequence': [
-            cond('minecraft:on_floor', block('minecraft:sand')),
-            cond('minecraft:under_floor', block('minecraft:sandstone'))]}),
-        'minecraft:overworld',
-    ]})
-
-    silent = {}
-    put(f'data/{NS}/worldgen/biome/flowery_plains.json', biome_copy(
-        'sunflower_plains', sky='#8fd0ff', effects={'grass_color': '#7ad45a', 'foliage_color': '#6bc24a'},
-        extra_vegetation=['minecraft:flower_flower_forest', 'minecraft:flower_meadow', 'minecraft:forest_flowers']))
-    put(f'data/{NS}/worldgen/biome/red_plains.json', biome_copy(
-        'plains', sky='#c9645a', fog='#b0473f', particles=('minecraft:crimson_spore', 0.02),
-        effects={'grass_color': '#b33a2e', 'foliage_color': '#a3302a', 'water_color': '#a8322b'},
-        extra_vegetation=['minecraft:crimson_fungi', 'minecraft:crimson_forest_vegetation']))
-    put(f'data/{NS}/worldgen/biome/wavy_lands.json', biome_copy(
-        'plains', sky='#86c5ff', effects={'grass_color': '#5fd36a', 'foliage_color': '#4fc05a'}))
-    put(f'data/{NS}/worldgen/biome/midnight_forest.json', biome_copy(
-        'dark_forest', sky='#000000', fog='#000000', music=silent))
-    put(f'data/{NS}/worldgen/biome/fabric.json', biome_copy(
-        'plains', sky='#000000', fog='#000000', music=silent, no_features=True,
-        particles=('minecraft:ash', 0.03)))
-    put(f'data/{NS}/worldgen/biome/rainbow_forest.json', biome_copy(
-        'flower_forest', sky='#a6e8ff', effects={'grass_color': '#5cff7a', 'foliage_color': '#ff5ad1'}))
-    put(f'data/{NS}/worldgen/biome/ravager_desert.json', biome_copy(
-        'desert', sky='#e8c07a', fog='#d9b06a',
-        extra_monsters=[{'type': 'minecraft:ravager', 'count': 1, 'weight': 12},
-                        {'type': 'minecraft:pillager', 'count': {'type': 'minecraft:uniform', 'min_inclusive': 1,
-                                                                 'max_inclusive': 3}, 'weight': 20}]))
-    dimension(r, f'{NS}:{r}', {'type': 'minecraft:multi_noise', 'biomes': [
-        entry(f'{NS}:{b}', zone_value(k)) for k, b in enumerate(SPOKELANDS_BIOMES)]})
-
-
 def great_sea():
     """The Great Sea: an endless ocean. The continents are pushed under water, only their highest parts stay
     above it as islands and archipelagos; most of the sea is deep ocean with monuments and shipwrecks."""
@@ -458,10 +517,7 @@ def great_sea():
     s = rewire('overworld', r)
     reshape_continents(r, 0.6, -0.45)
     put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
-    put(f'data/{NS}/dimension/{r}.json', {
-        'type': 'minecraft:overworld',
-        'generator': {'type': 'minecraft:noise', 'settings': f'{NS}:{r}',
-                      'biome_source': {'type': 'minecraft:multi_noise', 'preset': 'minecraft:overworld'}}})
+    dimension(r, f'{NS}:{r}', multi_noise_overworld())
 
 
 def amplified():
@@ -471,15 +527,12 @@ def amplified():
     reshape_continents(r, 0.5, 0.45)  # the mountains are the point: no oceans, only lakes and rivers
     reshape(r, 'overworld/erosion', 0.6, -0.35)  # low erosion = mountains; flat lowlands become rare
     put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
-    put(f'data/{NS}/dimension/{r}.json', {
-        'type': 'minecraft:overworld',
-        'generator': {'type': 'minecraft:noise', 'settings': f'{NS}:{r}',
-                      'biome_source': {'type': 'minecraft:multi_noise', 'preset': 'minecraft:overworld'}}})
+    dimension(r, f'{NS}:{r}', multi_noise_overworld())
 
 
 def mist():
     """The Mist: frozen land under a fog so thick you see 36 blocks. Only snowy biomes - snowy plains and taiga,
-    ice spikes, groves, frozen peaks and frozen seas - and it never stops snowing (the plugin keeps the storm)."""
+    ice spikes, groves, frozen peaks and frozen seas - and it never stops snowing (the plugin makes it snow)."""
     r = 'mist'
     s = rewire('overworld', r)
     reshape_continents(r, 0.7, 0.25)  # mostly land, a few frozen seas
@@ -508,59 +561,35 @@ def underworld():
     """The Underworld: a closed world of huge deepslate caverns under a bedrock roof. Lava seas, sculk on the
     floors, no sky and no daylight - wherever there is no torch, monsters spawn."""
     r = 'underworld'
-    nether = vload('worldgen', 'noise_settings', 'nether.json')
-    shape = {'type': 'minecraft:old_blended_noise', 'smear_scale_multiplier': 8.0, 'xz_factor': 90.0,
-             'xz_scale': 0.3, 'y_factor': 70.0, 'y_scale': 0.375}
-    put(df_file(r, 'base_3d_noise'), shape)
-    density = {
-        'type': 'minecraft:add',
-        'left': {'type': 'minecraft:squeeze', 'input': {
-            'type': 'minecraft:interpolated', 'cell_size_xz': 4, 'cell_size_y': 8, 'input': {
-                'type': 'minecraft:mul',
-                'left': {'type': 'minecraft:blend_density', 'input': {
-                    'type': 'minecraft:lerp', 'alpha': gradient(-8, 0.0, 40, 1.0), 'first': 2.5,
-                    'second': {'type': 'minecraft:lerp', 'alpha': gradient(200, 1.0, 256, 0.0), 'first': 0.9375,
-                               'second': df(r, 'base_3d_noise')}}},
-                'right': 0.64}}},
-        'right': {'type': 'minecraft:beardifier'}}
-    put(df_file(r, 'final_density'), density)
+    put(df_file(r, 'base_3d_noise'), {'type': 'minecraft:old_blended_noise', 'smear_scale_multiplier': 8.0,
+                                      'xz_factor': 90.0, 'xz_scale': 0.3, 'y_factor': 70.0, 'y_scale': 0.375})
+    # caverns, a solid floor fading in below y 40 and a solid roof above y 216
+    caves = mx(df(r, 'base_3d_noise'), gradient(0, 2.5, 40, -1.5), gradient(216, -1.5, 256, 2.5))
+    put(df_file(r, 'final_density'), with_beardifier(interp(caves)))
     put(f'data/{NS}/worldgen/noise/{r}/temperature.json', vload('worldgen', 'noise', 'nether', 'temperature.json'))
     put(f'data/{NS}/worldgen/noise/{r}/vegetation.json', vload('worldgen', 'noise', 'nether', 'vegetation.json'))
-    router = dict(nether['noise_router'])
-    router['final_density'] = df(r, 'final_density')
-    router['temperature'] = noise(f'{NS}:{r}/temperature', 0.25, 0.0)
-    router['vegetation'] = noise(f'{NS}:{r}/vegetation', 0.25, 0.0)
-    put(f'data/{NS}/worldgen/noise_settings/{r}.json', {
-        'debug_functions': [{'function': df(r, 'final_density'), 'label': 'N'}],
-        'default_block': 'minecraft:deepslate',
-        'default_fluid': 'minecraft:lava',
-        'disable_mob_generation': False,
-        'legacy_random_source': False,
-        'material_rule': f'{NS}:{r}',
-        'noise': {'height': 256, 'min_y': 0},
-        'noise_router': router,
-        'sea_level': 24,
-        'spawn_target': [],
-    })
-    put(f'data/{NS}/worldgen/material_rule/{r}.json', {
-        'type': 'minecraft:sequence',
-        'sequence': [
-            'minecraft:bedrock_floor',
-            'minecraft:bedrock_roof',
-            {'type': 'minecraft:condition', 'if_true': 'minecraft:on_floor', 'then_run': {
-                'type': 'minecraft:sequence', 'sequence': [
-                    {'type': 'minecraft:condition',
-                     'if_true': {'type': 'minecraft:noise_threshold', 'noise': 'minecraft:surface',
-                                 'min_threshold': 0.25, 'max_threshold': 1.7976931348623157e308},
-                     'then_run': {'type': 'minecraft:block', 'result_state': 'minecraft:sculk'}},
-                    {'type': 'minecraft:condition',
-                     'if_true': {'type': 'minecraft:noise_threshold', 'noise': 'minecraft:surface',
-                                 'min_threshold': -1.7976931348623157e308, 'max_threshold': -0.3},
-                     'then_run': {'type': 'minecraft:block', 'result_state': 'minecraft:tuff'}},
-                ]}},
-            {'type': 'minecraft:condition', 'if_true': 'minecraft:on_ceiling', 'then_run': {
-                'type': 'minecraft:block', 'result_state': 'minecraft:blackstone'}},
-        ]})
+    s = vload('worldgen', 'noise_settings', 'nether.json')
+    s.pop('material_rule', None)
+    s.pop('surface_rule', None)
+    s['noise_router']['final_density'] = df(r, 'final_density')
+    s['noise_router']['temperature'] = noise(f'{NS}:{r}/temperature', 0.25, 0.0)
+    s['noise_router']['vegetation'] = noise(f'{NS}:{r}/vegetation', 0.25, 0.0)
+    if 'debug_functions' in s:
+        s['debug_functions'] = [{'function': df(r, 'final_density'), 'label': 'N'}]
+    s['default_block'] = 'minecraft:deepslate' if new_format() else {'Name': 'minecraft:deepslate'}
+    s['default_fluid'] = 'minecraft:lava' if new_format() else {'Name': 'minecraft:lava', 'Properties': {'level': '0'}}
+    s['legacy_random_source'] = False
+    s['noise']['height'] = 256
+    s['noise']['min_y'] = 0
+    s['sea_level'] = 24
+    s['spawn_target'] = []
+    set_surface(s, r, seq(
+        bedrock_floor(),
+        bedrock_roof(),
+        cond(on_floor(), seq(cond(surface_noise(0.25, 1.7976931348623157e308), block('minecraft:sculk')),
+                             cond(surface_noise(-1.7976931348623157e308, -0.3), block('minecraft:tuff')))),
+        cond(on_ceiling(), block('minecraft:blackstone'))))
+    put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
 
     # features: no surface vegetation (it would land on the bedrock roof), sculk kept inside the world
     def capped_copy(name):
@@ -575,30 +604,25 @@ def underworld():
             'minecraft:ore_redstone', 'minecraft:ore_redstone_lower', 'minecraft:ore_diamond',
             'minecraft:ore_diamond_medium', 'minecraft:ore_diamond_large', 'minecraft:ore_diamond_buried',
             'minecraft:ore_lapis', 'minecraft:ore_lapis_buried', 'minecraft:ore_copper']
-    features = [[], [], ['minecraft:amethyst_geode'], ['minecraft:monster_room'], [], [], ores,
-                [capped_copy('sculk_vein'), capped_copy('sculk_patch_deep_dark')], [], ['minecraft:glow_lichen'], []]
-    plains = vload('worldgen', 'biome', 'plains.json')
-    monsters = copy.deepcopy(plains['attributes']['minecraft:gameplay/natural_mob_spawns'])
-    monsters['argument']['spawns_by_category'] = {
-        'monster': plains['attributes']['minecraft:gameplay/natural_mob_spawns']['argument']['spawns_by_category']['monster']
-        + [{'type': 'minecraft:wither_skeleton', 'count': 2, 'weight': 15}],
-        'ambient': [{'type': 'minecraft:bat', 'count': 8, 'weight': 10}]}
-    put(f'data/{NS}/worldgen/biome/underworld.json', {
-        'attributes': {
-            'minecraft:audio/background_music': {'default': {'max_delay': 24000, 'min_delay': 12000,
-                                                             'sound': 'minecraft:music.overworld.deep_dark'}},
-            'minecraft:gameplay/natural_mob_spawns': monsters,
-            'minecraft:visual/fog_color': '#1d1024',
-            'minecraft:visual/ambient_particles': {
-                'argument': [{'particle': {'type': 'minecraft:ash'}, 'probability': 0.02}], 'modifier': 'append'},
-        },
-        'carvers': ['minecraft:cave', 'minecraft:cave_extra_underground'],
-        'downfall': 0.0,
-        'effects': {'water_color': '#3f2a52'},
-        'features': features,
-        'has_precipitation': False,
-        'temperature': 0.9,
-    })
+    biome = copy.deepcopy(vload('worldgen', 'biome', 'plains.json'))
+    only_monsters_and_bats(biome)
+    add_monsters(biome, [('minecraft:wither_skeleton', 2, 2, 15)])
+    a = biome['attributes']
+    a.pop('minecraft:visual/sky_color', None)
+    a['minecraft:audio/background_music'] = {'default': {'max_delay': 24000, 'min_delay': 12000,
+                                                         'sound': 'minecraft:music.overworld.deep_dark'}}
+    a['minecraft:visual/fog_color'] = '#1d1024'
+    a['minecraft:visual/ambient_particles'] = {
+        'argument': [{'particle': {'type': 'minecraft:ash'}, 'probability': 0.02}], 'modifier': 'append'}
+    biome['carvers'] = ['minecraft:cave', 'minecraft:cave_extra_underground']
+    biome['downfall'] = 0.0
+    biome['effects'] = {'water_color': '#3f2a52'}
+    biome['features'] = [[], [], ['minecraft:amethyst_geode'], ['minecraft:monster_room'], [], [], ores,
+                         [capped_copy('sculk_vein'), capped_copy('sculk_patch_deep_dark')], [],
+                         ['minecraft:glow_lichen'], []]
+    biome['has_precipitation'] = False
+    biome['temperature'] = 0.9
+    put(f'data/{NS}/worldgen/biome/underworld.json', biome)
 
     t = vload('dimension_type', 'the_nether.json')
     t['coordinate_scale'] = 1.0
@@ -618,28 +642,105 @@ def underworld():
     a['minecraft:visual/fog_end_distance'] = 80.0
     a['minecraft:visual/ambient_light_color'] = '#1a1420'
     put(f'data/{NS}/dimension_type/{r}.json', t)
-    put(f'data/{NS}/dimension/{r}.json', {
-        'type': f'{NS}:{r}',
-        'generator': {'type': 'minecraft:noise', 'settings': f'{NS}:{r}',
-                      'biome_source': {'type': 'minecraft:fixed', 'biome': f'{NS}:underworld'}}})
+    dimension(r, f'{NS}:{r}', {'type': 'minecraft:fixed', 'biome': f'{NS}:underworld'}, type_id=f'{NS}:{r}')
 
+
+SPOKELANDS_RINGS = [1200, 2200, 3200, 4200, 5200, 6200]
+SPOKELANDS_BIOMES = ['flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'fabric', 'rainbow_forest',
+                     'ravager_desert']
+
+
+def spokelands():
+    """The Spokelands, in zones from the centre: the Flowery Plains, the Red Plains, the Wavy Lands, the Midnight
+    Forest, the Fabric, the Rainbow Forest and the Ravager Desert."""
+    r = 'spokelands'
+    s = rewire('overworld', r)
+    s['sea_level'] = -64
+    no_aquifers(s)
+
+    flowery = heightmap(r, 'flowery_ground', 72, 5)
+    red = heightmap(r, 'red_ground', 70, 8)
+    ribbons = []
+    for k in range(4):
+        n = new_noise(r, f'wave_{k}', -5, (1.0, 0.3))
+        height = add(mul(noise(n, 1.0, 0.0), 28.0), 90.0 + 38 * k)
+        ribbons.append(mul(sub(3.0, absf(sub(y_value(), height))), 0.05))
+    wavy = mx(heightmap(r, 'wavy_ground', 48, 4), *ribbons)
+    midnight = heightmap(r, 'midnight_ground', 76, 14, -6)
+    fa = new_noise(r, 'fiber_a', -5, (1.0,))
+    fb = new_noise(r, 'fiber_b', -5, (1.0,))
+    fibers = mn(sub(0.14, add(absf(noise(fa, 1.0, 1.0)), absf(noise(fb, 1.0, 1.0)))), band(45, 240, 15))
+    fabric = interp(mx(heightmap(r, 'fabric_floor', 34, 2), fibers))
+    rainbow = heightmap(r, 'rainbow_ground', 74, 12, -6)
+    ravager = heightmap(r, 'ravager_dunes', 66, 7, -6)
+
+    put(df_file(r, 'terrain'), zone_select(r, SPOKELANDS_RINGS,
+                                           [flowery, red, wavy, midnight, fabric, rainbow, ravager]))
+    s['noise_router']['final_density'] = with_beardifier(df(r, 'terrain'))
+    put(df_file(r, 'ring'), zone_select(r, SPOKELANDS_RINGS, [zone_value(k) for k in range(7)]))
+    s['noise_router']['ridges'] = df(r, 'ring')
+
+    def on_biome(biome, rule):
+        return cond({'type': 'minecraft:biome', 'biome_is': f'{NS}:{biome}'}, rule)
+
+    # rainbow stripes on the forest floor, with grass between them so the trees still grow
+    stripes = []
+    lo = -0.9
+    for c in ['red', 'orange', 'yellow', 'lime', 'light_blue', 'blue', 'purple']:
+        stripes.append(cond(surface_noise(lo, lo + 0.12), block(f'minecraft:{c}_concrete')))
+        lo += 0.26
+    s.pop('material_rule', None)
+    s.pop('surface_rule', None)
+    set_surface(s, r, seq(
+        bedrock_floor(),
+        on_biome('fabric', block('minecraft:black_concrete')),
+        on_biome('red_plains', seq(cond(on_floor(), block('minecraft:crimson_nylium')),
+                                   cond(under_floor(), block('minecraft:netherrack')))),
+        on_biome('rainbow_forest', cond(on_floor(), seq(*stripes))),
+        on_biome('ravager_desert', seq(cond(on_floor(), block('minecraft:sand')),
+                                       cond(under_floor(), block('minecraft:sandstone')))),
+        overworld_rule()))
+    put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
+
+    silent = {}
+    put(f'data/{NS}/worldgen/biome/flowery_plains.json', biome_copy(
+        'sunflower_plains', sky='#8fd0ff', effects={'grass_color': '#7ad45a', 'foliage_color': '#6bc24a'},
+        extra_vegetation=['minecraft:flower_flower_forest', 'minecraft:flower_meadow', 'minecraft:forest_flowers']))
+    put(f'data/{NS}/worldgen/biome/red_plains.json', biome_copy(
+        'plains', sky='#c9645a', fog='#b0473f', particles=('minecraft:crimson_spore', 0.02),
+        effects={'grass_color': '#b33a2e', 'foliage_color': '#a3302a', 'water_color': '#a8322b'},
+        extra_vegetation=['minecraft:crimson_fungi', 'minecraft:crimson_forest_vegetation']))
+    put(f'data/{NS}/worldgen/biome/wavy_lands.json', biome_copy(
+        'plains', sky='#86c5ff', effects={'grass_color': '#5fd36a', 'foliage_color': '#4fc05a'}))
+    put(f'data/{NS}/worldgen/biome/midnight_forest.json', biome_copy(
+        'dark_forest', sky='#000000', fog='#000000', music=silent))
+    put(f'data/{NS}/worldgen/biome/fabric.json', biome_copy(
+        'plains', sky='#000000', fog='#000000', music=silent, no_features=True,
+        particles=('minecraft:ash', 0.03)))
+    put(f'data/{NS}/worldgen/biome/rainbow_forest.json', biome_copy(
+        'flower_forest', sky='#a6e8ff', effects={'grass_color': '#5cff7a', 'foliage_color': '#ff5ad1'}))
+    put(f'data/{NS}/worldgen/biome/ravager_desert.json', biome_copy(
+        'desert', sky='#e8c07a', fog='#d9b06a',
+        extra_monsters=[('minecraft:ravager', 1, 1, 12), ('minecraft:pillager', 1, 3, 20)]))
+    dimension(r, f'{NS}:{r}', {'type': 'minecraft:multi_noise', 'biomes': [
+        entry(f'{NS}:{b}', zone_value(k)) for k, b in enumerate(SPOKELANDS_BIOMES)]})
+
+
+# ---------------------------------------------------------------- feature order
 
 def feature_order():
     """One order of all features that every vanilla overworld biome (and the crimson forest) agrees with.
     Minecraft refuses a dimension whose biomes list the same features in different orders, so the biomes we
     make get their features sorted by this."""
-    import glob
     edges = {}
     first_seen = {}
-    names = sorted(glob.glob(os.path.join(VANILLA, 'worldgen', 'biome', '*.json')))
-    for path in names:
+    tags = vload('tags', 'worldgen', 'biome', 'is_overworld.json')['values']
+    for path in sorted(glob.glob(os.path.join(VANILLA, 'worldgen', 'biome', '*.json'))):
         b = os.path.basename(path)[:-5]
-        biome = vload('worldgen', 'biome', b + '.json')
-        tags = vload('tags', 'worldgen', 'biome', 'is_overworld.json')['values'] if vexists(
-            'tags', 'worldgen', 'biome', 'is_overworld.json') else []
         if b != 'crimson_forest' and f'minecraft:{b}' not in tags and not b.endswith('ocean') and b not in (
                 'river', 'frozen_river', 'beach', 'snowy_beach', 'stony_shore', 'mushroom_fields'):
             continue
+        biome = vload('worldgen', 'biome', b + '.json')
         flat = [(i, f) for i, step in enumerate(biome['features']) for f in step]
         for n in flat:
             first_seen.setdefault(n, len(first_seen))
@@ -650,7 +751,6 @@ def feature_order():
     for a in edges:
         for c in edges[a]:
             indegree[c] += 1
-    import heapq
     ready = [(first_seen[n], n) for n, d in indegree.items() if d == 0]
     heapq.heapify(ready)
     order = {}
@@ -675,25 +775,40 @@ def sort_features(order):
             data['features'][i] = sorted(unique, key=lambda f: order.get((i, f), 10 ** 6 + unique.index(f)))
 
 
-def main():
-    global VANILLA
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    VANILLA = os.path.join(sys.argv[1], 'data', 'minecraft')
+# ---------------------------------------------------------------- main
+
+def generate(vanilla_dir):
+    global VANILLA, V, PACK, files
+    with open(os.path.join(vanilla_dir, 'version.json')) as f:
+        info = json.load(f)
+    V = '.'.join(info['id'].split('.')[:2])
+    PACK = (info['data_pack_version'], info.get('data_pack_version_minor', 0))
+    VANILLA = os.path.join(vanilla_dir, 'data', 'minecraft')
+    files = {}
     for realm in (farlands, great_sea, amplified, mist, underworld, spokelands):
         realm()
     sort_features(feature_order())
-    put('pack.mcmeta', {'pack': {'description': 'Realmshift: the realms', 'pack_format': PACK_FORMAT,
-                                 'min_format': [PACK_FORMAT, 0], 'max_format': [PACK_FORMAT, 0]}})
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
+    put('pack.mcmeta', {'pack': {'description': f'Realmshift: the realms ({V})', 'pack_format': PACK[0],
+                                 'min_format': [PACK[0], PACK[1]], 'max_format': [PACK[0], PACK[1]]}})
+    out = os.path.join(OUT_ROOT, V)
+    if os.path.isdir(out):
+        shutil.rmtree(out)
     for path, data in sorted(files.items()):
-        target = os.path.join(OUT, path)
+        target = os.path.join(out, path)
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, 'w') as f:
             json.dump(data, f, indent=2)
             f.write('\n')
-    print(f'{len(files)} files written to {os.path.relpath(OUT, ROOT)}')
+    print(f'{V}: {len(files)} files written to {os.path.relpath(out, ROOT)}')
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    if os.path.isdir(OUT_ROOT):
+        shutil.rmtree(OUT_ROOT)
+    for d in sys.argv[1:]:
+        generate(d)
 
 
 if __name__ == '__main__':

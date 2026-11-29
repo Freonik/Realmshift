@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Starts a real Paper server with the freshly built Realmshift.jar, generates a piece of every realm, checks the
-# terrain numbers and leaves the rendered previews in target/previews. Used by the GitHub Actions build.
+# terrain numbers and leaves the rendered previews in target/previews/<version>. Used by the GitHub Actions build,
+# once per supported Minecraft version (MC_VERSION). On 26.3 the Farlands and Spokelands zones are rings around
+# the centre (checked at fixed distances); on 26.2 they are regions, found with /locate biome.
 set -euo pipefail
 
 MC_VERSION="${MC_VERSION:-26.3}"
 JAR="$PWD/target/Realmshift.jar"
-DIR="$PWD/target/smoke"
+DIR="$PWD/target/smoke-$MC_VERSION"
 LOG="$DIR/console.log"
 
 rm -rf "$DIR"
@@ -47,7 +49,8 @@ wait_for() {   # wait_for <pattern> <seconds>
 }
 
 FAILED=0
-fail() { echo "::error::$1"; FAILED=1; }
+# (to stderr and into a file, so a failure inside $(...) counts too)
+fail() { echo "::error::$1" >&2; FAILED=1; touch "$DIR/failed"; }
 
 # stat <realm> <name> -> the number after "<name> " in that realm's preview line
 stat() { grep -o "Preview of $1 written: .*" "$LOG" | tail -1 | grep -oE "$2 -?[0-9]+" | grep -oE -- '-?[0-9]+$'; }
@@ -65,6 +68,27 @@ biome_at() {
   echo "execute in realmshift:$1 if biome $2 $3 0 $4 run say BIOME_OK_$1_$2" >&3
   wait_for "BIOME_OK_$1_$2" 20 || fail "no $4 in $1 at $2 $3 0"
 }
+# find <realm> <biome> -> "x z" of the nearest such biome (empty when there is none), also checked
+find_biome() {
+  echo "execute in realmshift:$1 run locate biome $2" >&3
+  if wait_for "nearest $2 is at" 120; then
+    grep -o "nearest $2 is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/'
+  else
+    fail "no $2 in $1 (locate found nothing)"
+  fi
+}
+# region <realm> <biome> -> preview around the nearest such biome; prints its x (rstat key) or nothing
+region() {
+  local xz x z
+  xz=$(find_biome "$1" "$2")
+  [ -n "$xz" ] || return 0
+  read -r x z <<< "$xz"
+  echo "realmshift preview $1 48 $x $z" >&3
+  wait_for "Preview of $1 at $x $z written" 600 || fail "the preview of $1 at $x $z wasn't written"
+  echo "$x $z"
+}
+# zstat <realm> <x> <z> <name>
+zstat() { grep -o "Preview of $1 at $2 $3 written: .*" "$LOG" | tail -1 | grep -oE "$4 -?[0-9]+" | grep -oE -- '-?[0-9]+$'; }
 
 REALMS="farlands great_sea amplified mist underworld spokelands"
 
@@ -93,13 +117,34 @@ else
   # what each realm must look like
   [ "$(stat great_sea water)" -ge 55 ] || fail "the Great Sea isn't mostly sea ($(stat great_sea water)% water)"
   [ "$(stat great_sea land)" -ge 1 ] || fail "the Great Sea has no islands"
-  [ "$(stat farlands max)" -ge 230 ] || fail "the Farlands walls don't rise high (max $(stat farlands max))"
+  if [ "$MC_VERSION" != "26.2" ]; then
+    [ "$(stat farlands max)" -ge 230 ] || fail "the Farlands walls don't rise high (max $(stat farlands max))"
+  fi
   [ "$(stat amplified max)" -ge 200 ] || fail "the Amplified isn't amplified (max $(stat amplified max))"
   [ "$(stat amplified avg)" -ge 95 ] || fail "the Amplified is mostly lowland (average height $(stat amplified avg))"
   [ "$(stat amplified water)" -le 25 ] || fail "the Amplified is mostly water ($(stat amplified water)%)"
   [ "$(stat farlands land)" -ge 60 ] || fail "the Farlands are mostly water ($(stat farlands land)% land)"
   [ "$(stat mist land)" -ge 50 ] || fail "the Mist is mostly water ($(stat mist land)% land)"
   [ "$(stat mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(stat mist snow)% snow and ice)"
+  if [ "$MC_VERSION" = "26.2" ]; then
+    # zones are regions: find each one that has a biome of its own, render it, check what it must look like
+    for b in realmshift:decay realmshift:furtherlands realmshift:voidlands minecraft:cherry_grove minecraft:meadow; do
+      find_biome farlands $b > /dev/null
+    done
+    for b in flowery_plains red_plains wavy_lands midnight_forest fabric rainbow_forest ravager_desert; do
+      find_biome spokelands realmshift:$b > /dev/null
+    done
+    if xz=$(region farlands realmshift:voidlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
+      [ "$(zstat farlands $x $z void)" -ge 40 ] || fail "the Voidlands aren't empty"; fi
+    if xz=$(region farlands realmshift:furtherlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
+      [ "$(zstat farlands $x $z max)" -ge 120 ] || fail "the Furtherlands have no columns"; fi
+    if xz=$(region farlands minecraft:cherry_grove) && [ -n "$xz" ]; then read -r x z <<< "$xz"
+      [ "$(zstat farlands $x $z max)" -ge 130 ] || fail "no floating islands"; fi
+    if xz=$(region spokelands realmshift:wavy_lands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
+      [ "$(zstat spokelands $x $z max)" -ge 130 ] || fail "the Wavy Lands have no waves"; fi
+    region spokelands realmshift:red_plains > /dev/null
+    region spokelands realmshift:fabric > /dev/null
+  else
   [ "$(stat spokelands land)" -ge 90 ] || fail "the Flowery Plains aren't land ($(stat spokelands land)%)"
 
   # the Farlands rings, from the centre outwards
@@ -128,6 +173,7 @@ else
   biome_at spokelands 4700 80 realmshift:fabric
   biome_at spokelands 5700 80 realmshift:rainbow_forest
   biome_at spokelands 7000 80 realmshift:ravager_desert
+  fi
   [ "$(stat underworld max)" -le 255 ] || fail "the Underworld floor is above its roof"
   if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi
   UC=$(stat underworld solid-in-cut)
@@ -156,12 +202,13 @@ if grep -niE 'Errors in currently selected datapacks|Failed to (load|parse).*rea
   fail "The datapack has errors"
 fi
 
-mkdir -p ../previews
-cp plugins/Realmshift/previews/*.png ../previews/ 2>/dev/null || true
-cp "$LOG" ../previews/console.log
+mkdir -p "../previews/$MC_VERSION"
+cp plugins/Realmshift/previews/*.png "../previews/$MC_VERSION/" 2>/dev/null || true
+cp "$LOG" "../previews/$MC_VERSION/console.log"
 
 echo "----- Realmshift lines -----"
 grep -n 'Realmshift\|realmshift' "$LOG" | head -80 || true
+[ -f "$DIR/failed" ] && FAILED=1
 if [ "$FAILED" -ne 0 ]; then
   echo "----- full console (last 300 lines) -----"
   tail -300 "$LOG"

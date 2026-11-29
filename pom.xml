@@ -6,7 +6,7 @@
 
     <groupId>cz.realmshift</groupId>
     <artifactId>realmshift</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
     <packaging>jar</packaging>
     <name>Realmshift</name>
 
@@ -26,7 +26,8 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>[26.3.build,26.4)</version>
+            <!-- the oldest API the plugin supports: what it uses exists in 26.2 and 26.3 -->
+            <version>[26.2.build,26.3)</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:shifted_noise",
+    "noise": "realmshift:spokelands/erosion",
+    "shift_x": "realmshift:spokelands/shift_x",
+    "shift_y": 0.0,
+    "shift_z": "realmshift:spokelands/shift_z",
+    "xz_scale": 0.25,
+    "y_scale": 0.0
+  }
+}

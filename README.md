@@ -1,10 +1,10 @@
 # Realmshift
 
-A Paper 26.3 plugin that adds six realms to a server, each one a dimension of its own. Players don't need to install anything.
+A Paper plugin (26.2 and 26.3) that adds six realms to a server, each one a dimension of its own. Players don't need to install anything.
 
 | Realm | What it is |
 |---|---|
-| **The Farlands** | Rings that get stranger the further you go: the classic walls (to 1500 blocks from the centre), then Spikes, floating cherry islands, Sand Farlands, Chunks, Decay, the Furtherlands and the Void (from 7500) |
+| **The Farlands** | Zones that get stranger the further you go (on 26.2 they are big regions instead of rings): the classic walls (to 1500 blocks from the centre), then Spikes, floating cherry islands, Sand Farlands, Chunks, Decay, the Furtherlands and the Void (from 7500) |
 | **The Great Sea** | An endless ocean with islands and archipelagos, deep oceans, monuments and shipwrecks |
 | **The Amplified** | Mountains up to the build limit and deep valleys |
 | **The Mist** | Frozen land under a fog so thick you see 36 blocks, with snowy biomes only, and it always snows |

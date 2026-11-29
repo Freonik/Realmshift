@@ -1,0 +1,401 @@
+{
+  "type": "minecraft:interval_select",
+  "input": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:spokelands/zones",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    }
+  },
+  "thresholds": [
+    -0.4286,
+    -0.2571,
+    -0.0857,
+    0.0857,
+    0.2571,
+    0.4286
+  ],
+  "functions": [
+    {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": -64,
+        "from_value": 2.72,
+        "to_y": 320,
+        "to_value": -4.96
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:noise",
+          "noise": "realmshift:spokelands/flowery_ground",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "argument2": 0.1
+      }
+    },
+    {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": -64,
+        "from_value": 2.68,
+        "to_y": 320,
+        "to_value": -5.0
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:noise",
+          "noise": "realmshift:spokelands/red_ground",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "argument2": 0.16
+      }
+    },
+    {
+      "type": "minecraft:max",
+      "argument1": {
+        "type": "minecraft:max",
+        "argument1": {
+          "type": "minecraft:max",
+          "argument1": {
+            "type": "minecraft:max",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:y_clamped_gradient",
+                "from_y": -64,
+                "from_value": 2.24,
+                "to_y": 320,
+                "to_value": -5.44
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:noise",
+                  "noise": "realmshift:spokelands/wavy_ground",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "argument2": 0.08
+              }
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:add",
+                "argument1": 3.0,
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": {
+                    "type": "minecraft:abs",
+                    "argument": {
+                      "type": "minecraft:add",
+                      "argument1": {
+                        "type": "minecraft:y_clamped_gradient",
+                        "from_y": -64,
+                        "from_value": -64.0,
+                        "to_y": 320,
+                        "to_value": 320.0
+                      },
+                      "argument2": {
+                        "type": "minecraft:mul",
+                        "argument1": {
+                          "type": "minecraft:add",
+                          "argument1": {
+                            "type": "minecraft:mul",
+                            "argument1": {
+                              "type": "minecraft:noise",
+                              "noise": "realmshift:spokelands/wave_0",
+                              "xz_scale": 1.0,
+                              "y_scale": 0.0
+                            },
+                            "argument2": 28.0
+                          },
+                          "argument2": 90.0
+                        },
+                        "argument2": -1.0
+                      }
+                    }
+                  },
+                  "argument2": -1.0
+                }
+              },
+              "argument2": 0.05
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": 3.0,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:abs",
+                  "argument": {
+                    "type": "minecraft:add",
+                    "argument1": {
+                      "type": "minecraft:y_clamped_gradient",
+                      "from_y": -64,
+                      "from_value": -64.0,
+                      "to_y": 320,
+                      "to_value": 320.0
+                    },
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": {
+                        "type": "minecraft:add",
+                        "argument1": {
+                          "type": "minecraft:mul",
+                          "argument1": {
+                            "type": "minecraft:noise",
+                            "noise": "realmshift:spokelands/wave_1",
+                            "xz_scale": 1.0,
+                            "y_scale": 0.0
+                          },
+                          "argument2": 28.0
+                        },
+                        "argument2": 128.0
+                      },
+                      "argument2": -1.0
+                    }
+                  }
+                },
+                "argument2": -1.0
+              }
+            },
+            "argument2": 0.05
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": 3.0,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:abs",
+                "argument": {
+                  "type": "minecraft:add",
+                  "argument1": {
+                    "type": "minecraft:y_clamped_gradient",
+                    "from_y": -64,
+                    "from_value": -64.0,
+                    "to_y": 320,
+                    "to_value": 320.0
+                  },
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": {
+                      "type": "minecraft:add",
+                      "argument1": {
+                        "type": "minecraft:mul",
+                        "argument1": {
+                          "type": "minecraft:noise",
+                          "noise": "realmshift:spokelands/wave_2",
+                          "xz_scale": 1.0,
+                          "y_scale": 0.0
+                        },
+                        "argument2": 28.0
+                      },
+                      "argument2": 166.0
+                    },
+                    "argument2": -1.0
+                  }
+                }
+              },
+              "argument2": -1.0
+            }
+          },
+          "argument2": 0.05
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": 3.0,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:abs",
+              "argument": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:y_clamped_gradient",
+                  "from_y": -64,
+                  "from_value": -64.0,
+                  "to_y": 320,
+                  "to_value": 320.0
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": {
+                    "type": "minecraft:add",
+                    "argument1": {
+                      "type": "minecraft:mul",
+                      "argument1": {
+                        "type": "minecraft:noise",
+                        "noise": "realmshift:spokelands/wave_3",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      },
+                      "argument2": 28.0
+                    },
+                    "argument2": 204.0
+                  },
+                  "argument2": -1.0
+                }
+              }
+            },
+            "argument2": -1.0
+          }
+        },
+        "argument2": 0.05
+      }
+    },
+    {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": -64,
+        "from_value": 2.8000000000000003,
+        "to_y": 320,
+        "to_value": -4.88
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:noise",
+          "noise": "realmshift:spokelands/midnight_ground",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "argument2": 0.28
+      }
+    },
+    {
+      "type": "minecraft:interpolated",
+      "argument": {
+        "type": "minecraft:max",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": -64,
+            "from_value": 1.96,
+            "to_y": 320,
+            "to_value": -5.72
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:spokelands/fabric_floor",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "argument2": 0.04
+          }
+        },
+        "argument2": {
+          "type": "minecraft:min",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": 0.14,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:abs",
+                  "argument": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:spokelands/fiber_a",
+                    "xz_scale": 1.0,
+                    "y_scale": 1.0
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:abs",
+                  "argument": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:spokelands/fiber_b",
+                    "xz_scale": 1.0,
+                    "y_scale": 1.0
+                  }
+                }
+              },
+              "argument2": -1.0
+            }
+          },
+          "argument2": {
+            "type": "minecraft:min",
+            "argument1": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 30,
+              "from_value": -1.0,
+              "to_y": 45,
+              "to_value": 0.5
+            },
+            "argument2": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 240,
+              "from_value": 0.5,
+              "to_y": 255,
+              "to_value": -1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": -64,
+        "from_value": 2.7600000000000002,
+        "to_y": 320,
+        "to_value": -4.92
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:noise",
+          "noise": "realmshift:spokelands/rainbow_ground",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "argument2": 0.24
+      }
+    },
+    {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": -64,
+        "from_value": 2.6,
+        "to_y": 320,
+        "to_value": -5.08
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:noise",
+          "noise": "realmshift:spokelands/ravager_dunes",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "argument2": 0.14
+      }
+    }
+  ]
+}

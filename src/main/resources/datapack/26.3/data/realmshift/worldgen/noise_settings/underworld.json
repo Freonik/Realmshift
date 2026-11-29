@@ -1,0 +1,39 @@
+{
+  "debug_functions": [
+    {
+      "function": "realmshift:underworld/final_density",
+      "label": "N"
+    }
+  ],
+  "default_block": "minecraft:deepslate",
+  "default_fluid": "minecraft:lava",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "noise": {
+    "height": 256,
+    "min_y": 0
+  },
+  "noise_router": {
+    "chunk_surface_level": 0.0,
+    "continents": 0.0,
+    "depth": 0.0,
+    "erosion": 0.0,
+    "final_density": "realmshift:underworld/final_density",
+    "ridges": 0.0,
+    "temperature": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:underworld/temperature",
+      "xz_scale": 0.25,
+      "y_scale": 0.0
+    },
+    "vegetation": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:underworld/vegetation",
+      "xz_scale": 0.25,
+      "y_scale": 0.0
+    }
+  },
+  "sea_level": 24,
+  "spawn_target": [],
+  "material_rule": "realmshift:underworld"
+}

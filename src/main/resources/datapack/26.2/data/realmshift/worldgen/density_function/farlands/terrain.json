@@ -1,0 +1,538 @@
+{
+  "type": "minecraft:interval_select",
+  "input": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:farlands/zones",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    }
+  },
+  "thresholds": [
+    -0.45,
+    -0.3,
+    -0.15,
+    0.0,
+    0.15,
+    0.3,
+    0.45
+  ],
+  "functions": [
+    {
+      "type": "minecraft:max",
+      "argument1": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:squeeze",
+          "argument": {
+            "type": "minecraft:interpolated",
+            "argument": {
+              "type": "minecraft:mul",
+              "argument1": 0.64,
+              "argument2": {
+                "type": "minecraft:blend_density",
+                "argument": {
+                  "type": "minecraft:add",
+                  "argument1": 0.1171875,
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": {
+                      "type": "minecraft:y_clamped_gradient",
+                      "from_value": 0.0,
+                      "from_y": -64,
+                      "to_value": 1.0,
+                      "to_y": -40
+                    },
+                    "argument2": {
+                      "type": "minecraft:add",
+                      "argument1": -0.1171875,
+                      "argument2": {
+                        "type": "minecraft:add",
+                        "argument1": -0.078125,
+                        "argument2": {
+                          "type": "minecraft:mul",
+                          "argument1": {
+                            "type": "minecraft:y_clamped_gradient",
+                            "from_value": 1.0,
+                            "from_y": 240,
+                            "to_value": 0.0,
+                            "to_y": 256
+                          },
+                          "argument2": {
+                            "type": "minecraft:add",
+                            "argument1": 0.078125,
+                            "argument2": {
+                              "type": "minecraft:range_choice",
+                              "input": {
+                                "type": "minecraft:cache_once",
+                                "argument": "realmshift:farlands/overworld/sloped_cheese"
+                              },
+                              "max_exclusive": 1.5625,
+                              "min_inclusive": -1000000.0,
+                              "when_in_range": {
+                                "type": "minecraft:min",
+                                "argument1": {
+                                  "type": "minecraft:cache_once",
+                                  "argument": "realmshift:farlands/overworld/sloped_cheese"
+                                },
+                                "argument2": {
+                                  "type": "minecraft:mul",
+                                  "argument1": 5.0,
+                                  "argument2": "realmshift:farlands/overworld/caves/entrances"
+                                }
+                              },
+                              "when_out_of_range": {
+                                "type": "minecraft:max",
+                                "argument1": {
+                                  "type": "minecraft:min",
+                                  "argument1": {
+                                    "type": "minecraft:min",
+                                    "argument1": {
+                                      "type": "minecraft:add",
+                                      "argument1": {
+                                        "type": "minecraft:mul",
+                                        "argument1": 4.0,
+                                        "argument2": {
+                                          "type": "minecraft:square",
+                                          "argument": {
+                                            "type": "minecraft:noise",
+                                            "noise": "realmshift:farlands/cave_layer",
+                                            "xz_scale": 1.0,
+                                            "y_scale": 8.0
+                                          }
+                                        }
+                                      },
+                                      "argument2": {
+                                        "type": "minecraft:add",
+                                        "argument1": {
+                                          "type": "minecraft:clamp",
+                                          "input": {
+                                            "type": "minecraft:add",
+                                            "argument1": 0.27,
+                                            "argument2": {
+                                              "type": "minecraft:noise",
+                                              "noise": "realmshift:farlands/cave_cheese",
+                                              "xz_scale": 1.0,
+                                              "y_scale": 0.6666666666666666
+                                            }
+                                          },
+                                          "max": 1.0,
+                                          "min": -1.0
+                                        },
+                                        "argument2": {
+                                          "type": "minecraft:clamp",
+                                          "input": {
+                                            "type": "minecraft:add",
+                                            "argument1": 1.5,
+                                            "argument2": {
+                                              "type": "minecraft:mul",
+                                              "argument1": -0.64,
+                                              "argument2": {
+                                                "type": "minecraft:cache_once",
+                                                "argument": "realmshift:farlands/overworld/sloped_cheese"
+                                              }
+                                            }
+                                          },
+                                          "max": 0.5,
+                                          "min": 0.0
+                                        }
+                                      }
+                                    },
+                                    "argument2": "realmshift:farlands/overworld/caves/entrances"
+                                  },
+                                  "argument2": {
+                                    "type": "minecraft:add",
+                                    "argument1": "realmshift:farlands/overworld/caves/spaghetti_2d",
+                                    "argument2": "realmshift:farlands/overworld/caves/spaghetti_roughness_function"
+                                  }
+                                },
+                                "argument2": {
+                                  "type": "minecraft:range_choice",
+                                  "input": "realmshift:farlands/overworld/caves/pillars",
+                                  "max_exclusive": 0.03,
+                                  "min_inclusive": -1000000.0,
+                                  "when_in_range": -1000000.0,
+                                  "when_out_of_range": "realmshift:farlands/overworld/caves/pillars"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "argument2": "realmshift:farlands/overworld/caves/noodle"
+      },
+      "argument2": "realmshift:farlands/walls"
+    },
+    {
+      "type": "minecraft:interpolated",
+      "argument": {
+        "type": "minecraft:max",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": -64,
+            "from_value": 2.64,
+            "to_y": 320,
+            "to_value": -5.04
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/spikes_ground",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "argument2": 0.12
+          }
+        },
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:noise",
+            "noise": "realmshift:farlands/spikes",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 68,
+              "from_value": 0.28,
+              "to_y": 300,
+              "to_value": 0.95
+            },
+            "argument2": -1.0
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:interpolated",
+      "argument": {
+        "type": "minecraft:max",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": -64,
+            "from_value": 2.48,
+            "to_y": 320,
+            "to_value": -5.2
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/floating_ground",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "argument2": 0.2
+          }
+        },
+        "argument2": {
+          "type": "minecraft:min",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/islands",
+              "xz_scale": 1.0,
+              "y_scale": 2.5
+            },
+            "argument2": -0.3
+          },
+          "argument2": {
+            "type": "minecraft:min",
+            "argument1": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 95,
+              "from_value": -1.0,
+              "to_y": 120,
+              "to_value": 0.5
+            },
+            "argument2": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 220,
+              "from_value": 0.5,
+              "to_y": 245,
+              "to_value": -1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:max",
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_y": -64,
+          "from_value": 2.6,
+          "to_y": 320,
+          "to_value": -5.08
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:noise",
+            "noise": "realmshift:farlands/sand_ground",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "argument2": 0.24
+        }
+      },
+      "argument2": "realmshift:farlands/walls"
+    },
+    {
+      "type": "minecraft:max",
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_y": -64,
+          "from_value": 1.76,
+          "to_y": 320,
+          "to_value": -5.92
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:noise",
+            "noise": "realmshift:farlands/chunk_floor",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "argument2": 0.08
+        }
+      },
+      "argument2": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": -64,
+            "from_value": 3.48,
+            "to_y": 320,
+            "to_value": -4.2
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/chunk_heights",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "argument2": 1.2
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/chunk_columns",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "argument2": 0.1
+          },
+          "argument2": 3.0
+        }
+      }
+    },
+    {
+      "type": "minecraft:interpolated",
+      "argument": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": -64,
+            "from_value": 3.08,
+            "to_y": 320,
+            "to_value": -4.6000000000000005
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/decay_ground",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "argument2": 0.6
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:max",
+              "argument1": 0.0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:noise",
+                  "noise": "realmshift:farlands/decay_holes",
+                  "xz_scale": 1.0,
+                  "y_scale": 1.0
+                },
+                "argument2": 0.1
+              }
+            },
+            "argument2": 3.0
+          },
+          "argument2": -1.0
+        }
+      }
+    },
+    {
+      "type": "minecraft:interpolated",
+      "argument": {
+        "type": "minecraft:max",
+        "argument1": {
+          "type": "minecraft:max",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": -64,
+              "from_value": 1.44,
+              "to_y": 320,
+              "to_value": -6.24
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:noise",
+                "noise": "realmshift:farlands/further_floor",
+                "xz_scale": 1.0,
+                "y_scale": 0.0
+              },
+              "argument2": 0.12
+            }
+          },
+          "argument2": {
+            "type": "minecraft:min",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:y_clamped_gradient",
+                "from_y": -64,
+                "from_value": 4.28,
+                "to_y": 320,
+                "to_value": -3.4
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": {
+                  "type": "minecraft:noise",
+                  "noise": "realmshift:farlands/further_heights",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "argument2": 1.4000000000000001
+              }
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:noise",
+                  "noise": "realmshift:farlands/further_columns",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "argument2": -0.15
+              },
+              "argument2": 3.0
+            }
+          }
+        },
+        "argument2": {
+          "type": "minecraft:min",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/further_islands",
+              "xz_scale": 1.0,
+              "y_scale": 1.5
+            },
+            "argument2": -0.55
+          },
+          "argument2": {
+            "type": "minecraft:min",
+            "argument1": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 110,
+              "from_value": -1.0,
+              "to_y": 130,
+              "to_value": 0.5
+            },
+            "argument2": {
+              "type": "minecraft:y_clamped_gradient",
+              "from_y": 250,
+              "from_value": 0.5,
+              "to_y": 270,
+              "to_value": -1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:interpolated",
+      "argument": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:noise",
+            "noise": "realmshift:farlands/void_islands",
+            "xz_scale": 1.0,
+            "y_scale": 2.0
+          },
+          "argument2": -0.62
+        },
+        "argument2": {
+          "type": "minecraft:min",
+          "argument1": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": 40,
+            "from_value": -1.0,
+            "to_y": 60,
+            "to_value": 0.5
+          },
+          "argument2": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": 180,
+            "from_value": 0.5,
+            "to_y": 200,
+            "to_value": -1.0
+          }
+        }
+      }
+    }
+  ]
+}
