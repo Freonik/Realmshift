@@ -199,9 +199,9 @@
             "type": "minecraft:gradient",
             "axis": "y",
             "from_coordinate": 68,
-            "from_value": 0.45,
-            "to_coordinate": 285,
-            "to_value": 1.05
+            "from_value": 0.28,
+            "to_coordinate": 300,
+            "to_value": 0.95
           }
         }
       }
@@ -243,7 +243,7 @@
               "xz_scale": 1.0,
               "y_scale": 2.5
             },
-            "right": 0.4
+            "right": 0.3
           },
           "right": {
             "type": "minecraft:min",
@@ -348,7 +348,7 @@
               "xz_scale": 1.0,
               "y_scale": 0.0
             },
-            "right": 0.05
+            "right": -0.1
           },
           "right": 3.0
         }
@@ -394,10 +394,10 @@
                 "xz_scale": 1.0,
                 "y_scale": 1.0
               },
-              "right": 0.05
+              "right": -0.1
             }
           },
-          "right": 0.8
+          "right": 3.0
         }
       }
     },
@@ -463,7 +463,7 @@
                   "xz_scale": 1.0,
                   "y_scale": 0.0
                 },
-                "right": 0.35
+                "right": 0.15
               },
               "right": 3.0
             }

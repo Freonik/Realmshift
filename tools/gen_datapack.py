@@ -288,31 +288,32 @@ def farlands():
     s = rewire('overworld', r)
     reshape_continents(r, 0.6, 0.35)
     s['sea_level'] = -64  # no sea level: the void rings stay empty below y 63 instead of filling with water
+    s.pop('aquifers')  # and no underground water levels either (they would flood the canyons and the void)
     w = walls(r)
 
     normal = mx(without_beardifier(r), w)
 
     spike_n = new_noise(r, 'spikes', -4, (1.0, 0.5))
     spikes = interp(mx(heightmap(r, 'spikes_ground', 68, 6),
-                       sub(noise(spike_n, 1.0, 0.0), gradient(68, 0.45, 285, 1.05))))
+                       sub(noise(spike_n, 1.0, 0.0), gradient(68, 0.28, 300, 0.95))))
 
     isl_n = new_noise(r, 'islands', -6)
     floating = interp(mx(heightmap(r, 'floating_ground', 60, 10),
-                         mn(sub(noise(isl_n, 1.0, 2.5), 0.4), band(120, 220, 25))))
+                         mn(sub(noise(isl_n, 1.0, 2.5), 0.3), band(120, 220, 25))))
 
     sand = mx(heightmap(r, 'sand_ground', 66, 12, -6), w)
 
     col_n = new_noise(r, 'chunk_columns', -4, (1.0,))
     chunks = mx(heightmap(r, 'chunk_floor', 24, 4),
-                mn(heightmap(r, 'chunk_heights', 110, 60, -6), mul(sub(noise(col_n, 1.0, 0.0), 0.05), 3.0)))
+                mn(heightmap(r, 'chunk_heights', 110, 60, -6), mul(sub(noise(col_n, 1.0, 0.0), -0.1), 3.0)))
 
     holes_n = new_noise(r, 'decay_holes', -5, (1.0, 0.6, 0.3))
-    decay = interp(sub(heightmap(r, 'decay_ground', 90, 30), mul(mx(0.0, sub(noise(holes_n, 1.0, 1.0), 0.05)), 0.8)))
+    decay = interp(sub(heightmap(r, 'decay_ground', 90, 30), mul(mx(0.0, sub(noise(holes_n, 1.0, 1.0), -0.1)), 3.0)))
 
     fcol_n = new_noise(r, 'further_columns', -5, (1.0, 0.5))
     fisl_n = new_noise(r, 'further_islands', -5)
     further = interp(mx(heightmap(r, 'further_floor', 8, 6),
-                        mn(heightmap(r, 'further_heights', 150, 70, -6), mul(sub(noise(fcol_n, 1.0, 0.0), 0.35), 3.0)),
+                        mn(heightmap(r, 'further_heights', 150, 70, -6), mul(sub(noise(fcol_n, 1.0, 0.0), 0.15), 3.0)),
                         mn(sub(noise(fisl_n, 1.0, 1.5), 0.55), band(130, 250, 20))))
 
     void_n = new_noise(r, 'void_islands', -6)
@@ -363,19 +364,20 @@ def spokelands():
     r = 'spokelands'
     s = rewire('overworld', r)
     s['sea_level'] = -64
+    s.pop('aquifers')
 
     flowery = heightmap(r, 'flowery_ground', 72, 5)
     red = heightmap(r, 'red_ground', 70, 8)
     ribbons = []
     for k in range(4):
-        n = new_noise(r, f'wave_{k}', -6, (1.0, 0.3))
-        height = add(mul(noise(n, 1.0, 0.0), 14.0), 85.0 + 32 * k)
-        ribbons.append(mul(sub(2.0, {'type': 'minecraft:abs', 'input': sub(y_value(), height)}), 0.05))
-    wavy = interp(mx(heightmap(r, 'wavy_ground', 48, 4), *ribbons))
+        n = new_noise(r, f'wave_{k}', -5, (1.0, 0.3))
+        height = add(mul(noise(n, 1.0, 0.0), 28.0), 90.0 + 38 * k)
+        ribbons.append(mul(sub(3.0, {'type': 'minecraft:abs', 'input': sub(y_value(), height)}), 0.05))
+    wavy = mx(heightmap(r, 'wavy_ground', 48, 4), *ribbons)
     midnight = heightmap(r, 'midnight_ground', 76, 14, -6)
     fa = new_noise(r, 'fiber_a', -5, (1.0,))
     fb = new_noise(r, 'fiber_b', -5, (1.0,))
-    fibers = mn(sub(0.05, add({'type': 'minecraft:abs', 'input': noise(fa, 1.0, 1.0)},
+    fibers = mn(sub(0.14, add({'type': 'minecraft:abs', 'input': noise(fa, 1.0, 1.0)},
                               {'type': 'minecraft:abs', 'input': noise(fb, 1.0, 1.0)})), band(45, 240, 15))
     fabric = interp(mx(heightmap(r, 'fabric_floor', 34, 2), fibers))
     rainbow = heightmap(r, 'rainbow_ground', 74, 12, -6)

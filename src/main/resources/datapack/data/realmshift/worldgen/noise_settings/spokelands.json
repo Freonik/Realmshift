@@ -1,48 +1,4 @@
 {
-  "aquifers": {
-    "barrier": {
-      "type": "minecraft:noise",
-      "noise": "realmshift:spokelands/aquifer_barrier",
-      "xz_scale": 1.0,
-      "y_scale": 0.5
-    },
-    "exclusion": {
-      "type": "minecraft:min",
-      "left": {
-        "type": "minecraft:sub",
-        "left": -0.225,
-        "right": "realmshift:spokelands/overworld/erosion"
-      },
-      "right": {
-        "type": "minecraft:max",
-        "left": {
-          "type": "minecraft:sub",
-          "left": "realmshift:spokelands/overworld/depth",
-          "right": 0.9
-        },
-        "right": 0.0
-      }
-    },
-    "fluid_level_floodedness": {
-      "type": "minecraft:noise",
-      "noise": "realmshift:spokelands/aquifer_fluid_level_floodedness",
-      "xz_scale": 1.0,
-      "y_scale": 0.67
-    },
-    "fluid_level_spread": {
-      "type": "minecraft:noise",
-      "noise": "realmshift:spokelands/aquifer_fluid_level_spread",
-      "xz_scale": 1.0,
-      "y_scale": 0.7142857142857143
-    },
-    "lava": {
-      "type": "minecraft:noise",
-      "noise": "realmshift:spokelands/aquifer_lava",
-      "xz_scale": 1.0,
-      "y_scale": 1.0
-    },
-    "surface_level": "realmshift:spokelands/overworld/preliminary_surface_level"
-  },
   "debug_functions": [
     {
       "function": "realmshift:spokelands/overworld/final_density",
