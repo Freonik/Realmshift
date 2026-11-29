@@ -19,15 +19,31 @@
           "min_inclusive": -0.15,
           "max_exclusive": 1000000.0,
           "when_in_range": {
-            "type": "minecraft:sub",
-            "left": 0.16,
+            "type": "minecraft:max",
+            "left": {
+              "type": "minecraft:sub",
+              "left": 0.05,
+              "right": {
+                "type": "minecraft:abs",
+                "input": {
+                  "type": "minecraft:noise",
+                  "noise": "realmshift:farlands/walls",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                }
+              }
+            },
             "right": {
-              "type": "minecraft:abs",
-              "input": {
-                "type": "minecraft:noise",
-                "noise": "realmshift:farlands/walls",
-                "xz_scale": 1.0,
-                "y_scale": 0.0
+              "type": "minecraft:sub",
+              "left": 0.04,
+              "right": {
+                "type": "minecraft:abs",
+                "input": {
+                  "type": "minecraft:noise",
+                  "noise": "realmshift:farlands/walls_b",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                }
               }
             }
           },
@@ -41,7 +57,7 @@
             "xz_scale": 1.0,
             "y_scale": 0.0
           },
-          "right": 0.62
+          "right": 0.5
         }
       },
       "right": {

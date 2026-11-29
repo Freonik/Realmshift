@@ -139,19 +139,23 @@ def farlands():
     y 300, cut through by horizontal gaps, like the broken terrain at the edge of the old worlds."""
     r = 'farlands'
     s = rewire('overworld', r)
-    reshape_continents(r, 0.8, 0.2)  # mostly land between the walls
+    reshape_continents(r, 0.6, 0.35)  # land between the walls, a few lakes
     put(f'data/{NS}/worldgen/noise/{r}/walls.json', noise_def(-8, [1.0, 0.6, 0.3]))
     put(f'data/{NS}/worldgen/noise/{r}/region.json', noise_def(-10, [1.0, 0.5]))
     put(f'data/{NS}/worldgen/noise/{r}/gaps.json', noise_def(-5, [1.0, 0.5, 0.25]))
     put(f'data/{NS}/worldgen/noise/{r}/pillars.json', noise_def(-4, [1.0, 0.4]))
     # thin bands along the zero line of a 2D noise = long winding walls, only where the region noise allows them
-    ridge = {'type': 'minecraft:sub', 'left': 0.16,
-             'right': {'type': 'minecraft:abs', 'input': noise(f'{NS}:{r}/walls', 1.0, 0.0)}}
+    put(f'data/{NS}/worldgen/noise/{r}/walls_b.json', noise_def(-7, [1.0, 0.5]))
+    ridge_a = {'type': 'minecraft:sub', 'left': 0.05,
+               'right': {'type': 'minecraft:abs', 'input': noise(f'{NS}:{r}/walls', 1.0, 0.0)}}
+    ridge_b = {'type': 'minecraft:sub', 'left': 0.04,
+               'right': {'type': 'minecraft:abs', 'input': noise(f'{NS}:{r}/walls_b', 1.0, 0.0)}}
+    ridge = {'type': 'minecraft:max', 'left': ridge_a, 'right': ridge_b}
     gated = {'type': 'minecraft:range_choice', 'input': noise(f'{NS}:{r}/region', 1.0, 0.0),
              'min_inclusive': -0.15, 'max_exclusive': 1000000.0,
              'when_in_range': ridge, 'when_out_of_range': -1.0}
     # towers: tall square-ish pillars scattered between the walls
-    towers = {'type': 'minecraft:sub', 'left': noise(f'{NS}:{r}/pillars', 1.0, 0.0), 'right': 0.62}
+    towers = {'type': 'minecraft:sub', 'left': noise(f'{NS}:{r}/pillars', 1.0, 0.0), 'right': 0.5}
     shape = {'type': 'minecraft:max', 'left': gated, 'right': towers}
     # horizontal gaps through the walls: a 3D noise squashed flat, cut away where it peaks
     gaps = {'type': 'minecraft:mul', 'left': 0.9,
@@ -188,7 +192,7 @@ def amplified():
     """The Amplified: vanilla's amplified terrain - mountains that reach the build limit, deep valleys."""
     r = 'amplified'
     s = rewire('amplified', r)
-    reshape_continents(r, 0.75, 0.25)  # the mountains are the point: oceans only where the deepest ones were
+    reshape_continents(r, 0.5, 0.45)  # the mountains are the point: no oceans, only lakes and rivers
     put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
     put(f'data/{NS}/dimension/{r}.json', {
         'type': 'minecraft:overworld',
