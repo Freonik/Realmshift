@@ -134,8 +134,13 @@ else
     done
     find_biome farlands minecraft:cherry_grove > /dev/null
     find_biome farlands minecraft:meadow > /dev/null
+    # around spawn it is always the classic Far Lands: nothing of the next zone within 250 blocks of 0,0
+    echo "execute in realmshift:farlands positioned 0 80 0 run locate biome realmshift:flowery_plains" >&3
+    sleep 15
+    D=$(grep -o "nearest realmshift:flowery_plains is at [^(]*(\([0-9]*\) blocks away)" "$LOG" | tail -1 | grep -oE '\(([0-9]+) blocks' | grep -oE '[0-9]+')
+    [ -n "$D" ] && [ "$D" -ge 250 ] || fail "the classic zone around spawn is too small (next zone $D blocks from 0,0)"
     if xz=$(region farlands realmshift:voidlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
-      [ "$(zstat farlands $x $z void)" -ge 40 ] || fail "the Voidlands aren't empty"; fi
+      [ "$(zstat farlands $x $z void)" -ge 15 ] || fail "the Voidlands aren't empty"; fi  # at the region's edge
     if xz=$(region farlands realmshift:furtherlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
       [ "$(zstat farlands $x $z max)" -ge 120 ] || fail "the Furtherlands have no columns"; fi
     if xz=$(region farlands minecraft:cherry_grove) && [ -n "$xz" ]; then read -r x z <<< "$xz"

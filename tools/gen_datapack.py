@@ -336,8 +336,9 @@ def zone_input(realm):
         else:
             slow = noise(new_noise(realm, 'zones', -13, (1.0, 0.5)), 1.0, 0.0)
             # end_islands: 0.5625 at the centre, -0.84 from 400 blocks on (islands far out can lift it a bit)
-            centre = clamp01(mul(add({'type': 'minecraft:end_islands'}, 0.4), 1.2))
-            put(df_file(realm, path), cache_2d(sub(slow, mul(centre, 1.6))))
+            # 1 at the centre, 0 from 400 blocks on: subtracting 3x that keeps the first zone around spawn
+            centre = clamp01(mul(add({'type': 'minecraft:end_islands'}, 0.84), 1 / 1.4))
+            put(df_file(realm, path), cache_2d(sub(slow, mul(centre, 3.0))))
     return df(realm, path)
 
 
