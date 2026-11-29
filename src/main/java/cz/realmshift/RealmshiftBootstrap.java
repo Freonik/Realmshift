@@ -20,7 +20,7 @@ public final class RealmshiftBootstrap implements PluginBootstrap {
                 String version = packVersion();
                 URL url = RealmshiftBootstrap.class.getResource("/datapack/" + version);
                 if (url == null) {
-                    context.getLogger().error("The Realmshift datapack for " + version + " is missing from the plugin jar");
+                    context.getLogger().error("Realmshift has no realms for Minecraft " + version + " - it needs Paper 26.3");
                     return;
                 }
                 context.getLogger().info("Using the realms datapack for Minecraft " + version);
@@ -33,8 +33,8 @@ public final class RealmshiftBootstrap implements PluginBootstrap {
     }
 
     /**
-     * Which of the bundled datapacks fits this server: 26.2 writes worldgen in the older format, 26.3 (and anything
-     * newer we know nothing about) gets the newest pack.
+     * Which of the bundled datapacks fits this server. Only 26.3 is bundled (older versions write worldgen in another
+     * format); anything newer gets it too.
      */
     static String packVersion() {
         String mc;
@@ -43,6 +43,6 @@ public final class RealmshiftBootstrap implements PluginBootstrap {
         } catch (Throwable t) {
             mc = "";
         }
-        return mc.equals("26.2") || mc.startsWith("26.2.") ? "26.2" : "26.3";
+        return mc.startsWith("26.2") || mc.startsWith("26.1") ? mc : "26.3";
     }
 }

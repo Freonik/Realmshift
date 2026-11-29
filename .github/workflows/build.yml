@@ -20,14 +20,12 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Vanilla 26.3 and 26.2 data
-        run: |
-          git clone -q --depth 1 --branch 26.3-data-json https://github.com/misode/mcmeta target/vanilla-26.3
-          git clone -q --depth 1 --branch 26.2-data-json https://github.com/misode/mcmeta target/vanilla-26.2
+      - name: Vanilla 26.3 data
+        run: git clone -q --depth 1 --branch 26.3-data-json https://github.com/misode/mcmeta target/vanilla-26.3
 
       - name: The datapacks are generated from the current generator
         run: |
-          python3 tools/gen_datapack.py target/vanilla-26.3 target/vanilla-26.2
+          python3 tools/gen_datapack.py target/vanilla-26.3
           git status --porcelain src/main/resources/datapack
           if [ -n "$(git status --porcelain src/main/resources/datapack)" ]; then
             echo "::error::src/main/resources/datapack is out of date: run tools/gen_datapack.py and commit"
@@ -35,7 +33,7 @@ jobs:
           fi
 
       - name: Every id in the datapacks exists, no feature order cycles
-        run: python3 tools/check_datapack.py target/vanilla-26.3 target/vanilla-26.2
+        run: python3 tools/check_datapack.py target/vanilla-26.3
 
       - name: Build plugin
         run: mvn -B clean package 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
@@ -50,10 +48,6 @@ jobs:
 
       - name: Real Paper 26.3 server with every realm generated
         run: MC_VERSION=26.3 bash .github/smoke-test.sh
-
-      - name: Real Paper 26.2 server with every realm generated
-        if: success() || failure()
-        run: MC_VERSION=26.2 bash .github/smoke-test.sh
 
       - name: Upload previews and console
         if: always()
@@ -87,5 +81,5 @@ jobs:
           TAG="v${VERSION}-build.${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" target/Realmshift.jar \
             --title "Realmshift ${VERSION} (build ${GITHUB_RUN_NUMBER})" \
-            --notes "Realmshift ${VERSION} for Paper 26.2 and 26.3 (Java 25). Put Realmshift.jar into plugins/ and restart. Built from ${GITHUB_SHA::7}." \
+            --notes "Realmshift ${VERSION} for Paper 26.3 (Java 25). Put Realmshift.jar into plugins/ and restart. Built from ${GITHUB_SHA::7}." \
             --target "$GITHUB_SHA" --latest

@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # Starts a real Paper server with the freshly built Realmshift.jar, generates a piece of every realm, checks the
-# terrain numbers and leaves the rendered previews in target/previews/<version>. Used by the GitHub Actions build,
-# once per supported Minecraft version (MC_VERSION). On 26.3 the Farlands and Spokelands zones are rings around
-# the centre (checked at fixed distances); on 26.2 they are regions, found with /locate biome.
+# terrain numbers and leaves the rendered previews in target/previews/<version>. Used by the GitHub Actions build.
 set -euo pipefail
 
 MC_VERSION="${MC_VERSION:-26.3}"
@@ -117,36 +115,14 @@ else
   # what each realm must look like
   [ "$(stat great_sea water)" -ge 55 ] || fail "the Great Sea isn't mostly sea ($(stat great_sea water)% water)"
   [ "$(stat great_sea land)" -ge 1 ] || fail "the Great Sea has no islands"
-  if [ "$MC_VERSION" != "26.2" ]; then
-    [ "$(stat farlands max)" -ge 230 ] || fail "the Farlands walls don't rise high (max $(stat farlands max))"
-  fi
+  [ "$(stat farlands max)" -ge 230 ] || fail "the Farlands walls don't rise high (max $(stat farlands max))"
   [ "$(stat amplified max)" -ge 200 ] || fail "the Amplified isn't amplified (max $(stat amplified max))"
   [ "$(stat amplified avg)" -ge 95 ] || fail "the Amplified is mostly lowland (average height $(stat amplified avg))"
   [ "$(stat amplified water)" -le 25 ] || fail "the Amplified is mostly water ($(stat amplified water)%)"
   [ "$(stat farlands land)" -ge 60 ] || fail "the Farlands are mostly water ($(stat farlands land)% land)"
   [ "$(stat mist land)" -ge 50 ] || fail "the Mist is mostly water ($(stat mist land)% land)"
   [ "$(stat mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(stat mist snow)% snow and ice)"
-  if [ "$MC_VERSION" = "26.2" ]; then
-    # zones are regions: find each one with a biome of its own, render some, check what they must look like
-    for b in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest ravager_desert fabric decay \
-             furtherlands voidlands; do
-      find_biome farlands realmshift:$b > /dev/null
-    done
-    find_biome farlands minecraft:cherry_grove > /dev/null
-    find_biome farlands minecraft:meadow > /dev/null
-    if xz=$(region farlands realmshift:voidlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
-      [ "$(zstat farlands $x $z void)" -ge 15 ] || fail "the Voidlands aren't empty"; fi  # at the region's edge
-    if xz=$(region farlands realmshift:furtherlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
-      [ "$(zstat farlands $x $z max)" -ge 120 ] || fail "the Furtherlands have no columns"; fi
-    if xz=$(region farlands minecraft:cherry_grove) && [ -n "$xz" ]; then read -r x z <<< "$xz"
-      [ "$(zstat farlands $x $z max)" -ge 130 ] || fail "no floating islands"; fi
-    if xz=$(region farlands realmshift:wavy_lands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
-      [ "$(zstat farlands $x $z max)" -ge 130 ] || fail "the Wavy Lands have no waves"; fi
-    region farlands realmshift:red_plains > /dev/null
-    region farlands realmshift:fabric > /dev/null
-    region farlands realmshift:flowery_plains > /dev/null
-  else
-    # the zones are rings: 0-1500 classic, then 700 blocks each; check the middle of each ring
+  # the zones are rings: 0-1500 classic, then 700 blocks each; check the middle of each ring
     for x in 1850 2550 3250 3950 4650 5350 6050 6750 7450 8150 8850 9550 10250 11800; do ring farlands $x; done
     [ "$(rstat farlands 3250 max)" -ge 150 ] || fail "the Wavy Lands have no waves (max $(rstat farlands 3250 max))"
     [ "$(rstat farlands 6050 max)" -ge 180 ] || fail "the Spikes don't rise (max $(rstat farlands 6050 max))"
@@ -173,13 +149,12 @@ else
     # a border: the classic walls blending into the Flowery Plains
     echo "realmshift preview farlands 96 1500 0" >&3
     wait_for "Preview of farlands at 1500 0 written" 600 || fail "the preview of the first border wasn't written"
-  fi
   [ "$(stat underworld max)" -le 255 ] || fail "the Underworld floor is above its roof"
   if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi
   UC=$(stat underworld solid-in-cut)
   { [ "$UC" -ge 20 ] && [ "$UC" -le 92 ]; } || fail "the Underworld isn't a cave world ($UC% solid in the cut)"
 
-  # players arrive in the classic Far Lands (on 26.2 the plugin looks for them, they are not always at 0,0)
+  # players arrive in the classic Far Lands
   read -r AX AY AZ < <(grep -o "Arrival point of farlands set to -\?[0-9]* -\?[0-9]* -\?[0-9]*" "$LOG" | tail -1 | grep -oE -- '-?[0-9]+ -?[0-9]+ -?[0-9]+$')
   echo "execute in realmshift:farlands run forceload add $AX $AZ" >&3
   sleep 4
