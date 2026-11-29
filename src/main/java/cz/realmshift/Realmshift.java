@@ -74,6 +74,7 @@ public final class Realmshift extends JavaPlugin {
             }
         }
         getLogger().info("Loaded " + loaded + "/" + realms.size() + " realms");
+        new Ambience(this).start();
     }
 
     private void loadRealms() {
@@ -398,12 +399,17 @@ public final class Realmshift extends JavaPlugin {
                         })))
                 .then(Commands.literal("preview").then(Commands.argument("realm", StringArgumentType.word())
                         .suggests(realmSuggestions(false))
-                        .executes(ctx -> preview(ctx, 128))
+                        .executes(ctx -> preview(ctx, 128, 0, 0))
                         .then(Commands.argument("radius", IntegerArgumentType.integer(16, 512))
-                                .executes(ctx -> preview(ctx, IntegerArgumentType.getInteger(ctx, "radius"))))));
+                                .executes(ctx -> preview(ctx, IntegerArgumentType.getInteger(ctx, "radius"), 0, 0))
+                                .then(Commands.argument("x", IntegerArgumentType.integer(-1000000, 1000000))
+                                        .then(Commands.argument("z", IntegerArgumentType.integer(-1000000, 1000000))
+                                                .executes(ctx -> preview(ctx, IntegerArgumentType.getInteger(ctx, "radius"),
+                                                        IntegerArgumentType.getInteger(ctx, "x"),
+                                                        IntegerArgumentType.getInteger(ctx, "z")))))))));
     }
 
-    private int preview(CommandContext<CommandSourceStack> ctx, int radius) {
+    private int preview(CommandContext<CommandSourceStack> ctx, int radius, int x, int z) {
         CommandSender sender = ctx.getSource().getSender();
         Realm realm = realm(ctx, sender);
         if (realm == null) {
@@ -415,8 +421,9 @@ public final class Realmshift extends JavaPlugin {
             return Command.SINGLE_SUCCESS;
         }
         send(sender, "preview-started", realmTag(realm), Placeholder.unparsed("radius", String.valueOf(radius)));
-        preview.render(world, realm.id(), radius, result -> {
-            getLogger().info("Preview of " + realm.id() + " written: " + result.stats());
+        String where = x == 0 && z == 0 ? "" : " at " + x + " " + z;
+        preview.render(world, realm.id(), radius, x, z, result -> {
+            getLogger().info("Preview of " + realm.id() + where + " written: " + result.stats());
             send(sender, "preview-done", realmTag(realm), Placeholder.unparsed("file", result.top().getPath()));
         }, problem -> {
             getLogger().warning("Preview of " + realm.id() + " failed: " + problem);

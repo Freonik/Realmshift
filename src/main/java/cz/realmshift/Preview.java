@@ -32,12 +32,15 @@ final class Preview {
     record Result(File top, File side, String stats) {
     }
 
-    void render(World world, String id, int radius, Consumer<Result> done, Consumer<String> failed) {
+    void render(World world, String id, int radius, int centerX, int centerZ, Consumer<Result> done,
+                Consumer<String> failed) {
         int chunks = (radius >> 4) + 1;
+        int ccx = centerX >> 4;
+        int ccz = centerZ >> 4;
         List<CompletableFuture<?>> loads = new ArrayList<>();
         List<int[]> ticketed = new ArrayList<>();
-        for (int cx = -chunks; cx < chunks; cx++) {
-            for (int cz = -chunks; cz < chunks; cz++) {
+        for (int cx = ccx - chunks; cx < ccx + chunks; cx++) {
+            for (int cz = ccz - chunks; cz < ccz + chunks; cz++) {
                 final int fx = cx;
                 final int fz = cz;
                 loads.add(world.getChunkAtAsync(cx, cz, true).thenAccept(c -> {
@@ -52,7 +55,7 @@ final class Preview {
                 if (error != null) {
                     failed.accept("chunks could not be generated: " + error.getMessage());
                 } else {
-                    done.accept(draw(world, id, radius));
+                    done.accept(draw(world, id, radius, centerX, centerZ));
                 }
             } catch (Exception ex) {
                 failed.accept(ex.toString());
@@ -64,17 +67,17 @@ final class Preview {
         });
     }
 
-    private Result draw(World world, String id, int radius) throws IOException {
+    private Result draw(World world, String id, int radius, int centerX, int centerZ) throws IOException {
         int size = radius * 2;
         BufferedImage top = new BufferedImage(size, size, BufferedImage.TYPE_INT_RGB);
         int[][] height = new int[size][size];
-        long land = 0, water = 0, lava = 0, sum = 0;
+        long land = 0, water = 0, lava = 0, snow = 0, empty = 0, sum = 0;
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
         Material[][] surface = new Material[size][size];
         for (int ix = 0; ix < size; ix++) {
             for (int iz = 0; iz < size; iz++) {
-                int x = ix - radius;
-                int z = iz - radius;
+                int x = centerX + ix - radius;
+                int z = centerZ + iz - radius;
                 Block b = world.hasCeiling() ? caveFloor(world, x, z) : world.getHighestBlockAt(x, z, HeightMap.WORLD_SURFACE);
                 surface[ix][iz] = b.getType();
                 height[ix][iz] = b.getY();
@@ -84,8 +87,14 @@ final class Preview {
                     water++;
                 } else if (m == Material.LAVA) {
                     lava++;
+                } else if (m.isAir() || b.getY() <= world.getMinHeight()) {
+                    empty++;
                 } else {
                     land++;
+                }
+                if (m == Material.SNOW || m == Material.SNOW_BLOCK || m == Material.POWDER_SNOW || m == Material.ICE
+                        || m == Material.PACKED_ICE || m == Material.BLUE_ICE) {
+                    snow++;
                 }
                 sum += b.getY();
                 min = Math.min(min, b.getY());
@@ -102,7 +111,7 @@ final class Preview {
             }
         }
 
-        // the side cut along z = 0, from the bottom of the world to the top, one pixel per block
+        // the side cut through the centre (along x), from the bottom of the world to the top, one pixel per block
         int minY = world.getMinHeight();
         int h = world.getMaxHeight() - minY;
         BufferedImage side = new BufferedImage(size, h, BufferedImage.TYPE_INT_RGB);
@@ -110,7 +119,7 @@ final class Preview {
         long solid = 0;
         for (int ix = 0; ix < size; ix++) {
             for (int y = minY; y < world.getMaxHeight(); y++) {
-                Material m = world.getBlockAt(ix - radius, y, 0).getType();
+                Material m = world.getBlockAt(centerX + ix - radius, y, centerZ).getType();
                 int rgb = m.isAir() ? air : color(m);
                 if (!m.isAir()) {
                     solid++;
@@ -123,14 +132,15 @@ final class Preview {
         if (!dir.isDirectory() && !dir.mkdirs()) {
             throw new IOException("can't create " + dir);
         }
-        File topFile = new File(dir, id + "-top.png");
-        File sideFile = new File(dir, id + "-side.png");
+        String name = centerX == 0 && centerZ == 0 ? id : id + "_" + centerX + "_" + centerZ;
+        File topFile = new File(dir, name + "-top.png");
+        File sideFile = new File(dir, name + "-side.png");
         ImageIO.write(top, "png", topFile);
         ImageIO.write(side, "png", sideFile);
         long all = (long) size * size;
-        String stats = String.format("land %d%% water %d%% lava %d%% height min %d avg %d max %d solid-in-cut %d%%",
-                land * 100 / all, water * 100 / all, lava * 100 / all, min, sum / all, max,
-                solid * 100 / ((long) size * h));
+        String stats = String.format("land %d%% water %d%% lava %d%% void %d%% snow %d%% height min %d avg %d max %d"
+                        + " solid-in-cut %d%%", land * 100 / all, water * 100 / all, lava * 100 / all, empty * 100 / all,
+                snow * 100 / all, min, sum / all, max, solid * 100 / ((long) size * h));
         return new Result(topFile, sideFile, stats);
     }
 

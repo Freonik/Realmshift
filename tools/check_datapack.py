@@ -94,6 +94,8 @@ def main():
                     problems.append(f'{rel}: material rule/condition {s} does not exist')
                 if key == 'noise' and not resolve(s, 'worldgen/noise'):
                     problems.append(f'{rel}: noise {s} does not exist')
+                if key == 'biome_is' and not resolve(s, 'worldgen/biome'):
+                    problems.append(f'{rel}: biome {s} does not exist')
         elif '/dimension/' in '/' + rel:
             if not resolve(data['type'], 'dimension_type'):
                 problems.append(f'{rel}: dimension type {data["type"]} does not exist')
@@ -103,6 +105,12 @@ def main():
             src = gen['biome_source']
             if 'biome' in src and not resolve(src['biome'], 'worldgen/biome'):
                 problems.append(f'{rel}: biome {src["biome"]} does not exist')
+            for e in src.get('biomes', []):
+                if not resolve(e['biome'], 'worldgen/biome'):
+                    problems.append(f'{rel}: biome {e["biome"]} does not exist')
+                for k in ('temperature', 'humidity', 'continentalness', 'erosion', 'weirdness', 'depth', 'offset'):
+                    if k not in e['parameters']:
+                        problems.append(f'{rel}: {e["biome"]} has no {k}')
             if 'preset' in src and not resolve(src['preset'], 'worldgen/multi_noise_biome_source_parameter_list'):
                 problems.append(f'{rel}: biome preset {src["preset"]} does not exist')
         elif '/dimension_type/' in '/' + rel:
@@ -115,7 +123,7 @@ def main():
                 if s.startswith('minecraft:overworld/') or s.startswith('minecraft:overworld_amplified/'):
                     problems.append(f'{rel}: still uses the vanilla {s}')
     # the realms the plugin knows must all be in the pack
-    for realm in ('farlands', 'great_sea', 'amplified', 'mist', 'underworld'):
+    for realm in ('farlands', 'great_sea', 'amplified', 'mist', 'underworld', 'spokelands'):
         if not os.path.isfile(os.path.join(data_dir, 'realmshift', 'dimension', realm + '.json')):
             problems.append(f'realm {realm} has no dimension')
     if problems:

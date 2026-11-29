@@ -113,15 +113,17 @@
     "depth": "realmshift:farlands/overworld/depth",
     "erosion": "realmshift:farlands/overworld/erosion",
     "final_density": {
-      "type": "minecraft:max",
-      "left": "realmshift:farlands/overworld/final_density",
-      "right": "realmshift:farlands/walls"
+      "type": "minecraft:add",
+      "left": "realmshift:farlands/terrain",
+      "right": {
+        "type": "minecraft:beardifier"
+      }
     },
-    "ridges": "realmshift:farlands/overworld/ridges",
+    "ridges": "realmshift:farlands/ring",
     "temperature": "realmshift:farlands/overworld/temperature",
     "vegetation": "realmshift:farlands/overworld/vegetation"
   },
-  "sea_level": 63,
+  "sea_level": -64,
   "spawn_target": [
     {
       "realmshift:farlands/overworld/continents": [

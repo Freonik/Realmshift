@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:interval_select",
+  "input": {
+    "type": "minecraft:cache",
+    "input": {
+      "type": "minecraft:slice",
+      "axis": "y",
+      "coordinate": 0,
+      "input": {
+        "type": "minecraft:distance_to_point",
+        "metric": "euclidean",
+        "point": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "thresholds": [
+    1200,
+    2200,
+    3200,
+    4200,
+    5200,
+    6200
+  ],
+  "functions": [
+    -0.9,
+    -0.7,
+    -0.5,
+    -0.3,
+    -0.1,
+    0.1,
+    0.3
+  ]
+}
