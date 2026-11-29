@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": -64,
+    "from_value": 2.68,
+    "to_coordinate": 320,
+    "to_value": -5.0
+  },
+  "right": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:noise",
+      "noise": "realmshift:farlands/red_ground",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    },
+    "right": 0.16
+  }
+}

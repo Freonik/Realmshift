@@ -194,7 +194,7 @@ def check_pack():
         if any(state.get(n) is None and cyclic(n) for n in list(edges)):
             problems.append(f'{os.path.basename(f)}: feature order cycle between its biomes')
     # the realms the plugin knows must all be in the pack
-    for realm in ('farlands', 'great_sea', 'amplified', 'mist', 'underworld', 'spokelands'):
+    for realm in ('farlands', 'great_sea', 'amplified', 'mist', 'underworld'):
         if not os.path.isfile(os.path.join(data_dir, 'realmshift', 'dimension', realm + '.json')):
             problems.append(f'realm {realm} has no dimension')
 

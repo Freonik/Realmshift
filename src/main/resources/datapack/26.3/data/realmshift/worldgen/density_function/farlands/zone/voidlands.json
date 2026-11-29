@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:interpolated",
+  "cell_size_xz": 4,
+  "cell_size_y": 8,
+  "input": {
+    "type": "minecraft:min",
+    "left": {
+      "type": "minecraft:sub",
+      "left": {
+        "type": "minecraft:noise",
+        "noise": "realmshift:farlands/void_islands",
+        "xz_scale": 1.0,
+        "y_scale": 2.0
+      },
+      "right": 0.62
+    },
+    "right": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": 40,
+        "from_value": -1.0,
+        "to_coordinate": 60,
+        "to_value": 0.5
+      },
+      "right": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": 180,
+        "from_value": 0.5,
+        "to_coordinate": 200,
+        "to_value": -1.0
+      }
+    }
+  }
+}

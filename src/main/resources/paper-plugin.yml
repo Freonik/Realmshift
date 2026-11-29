@@ -3,7 +3,7 @@ version: '${project.version}'
 main: cz.realmshift.Realmshift
 bootstrapper: cz.realmshift.RealmshiftBootstrap
 api-version: '26.2'
-description: Realms as their own dimensions - the Farlands, the Great Sea, the Amplified, the Mist, the Underworld and the Spokelands
+description: Realms as their own dimensions - the Farlands, the Great Sea, the Amplified, the Mist and the Underworld
 authors: [ filip ]
 load: POSTWORLD
 
@@ -21,8 +21,6 @@ permissions:
   realmshift.realm.mist:
     default: true
   realmshift.realm.underworld:
-    default: true
-  realmshift.realm.spokelands:
     default: true
   realmshift.bypass-cooldown:
     default: op

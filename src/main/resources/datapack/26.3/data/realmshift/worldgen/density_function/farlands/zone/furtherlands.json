@@ -1,0 +1,102 @@
+{
+  "type": "minecraft:interpolated",
+  "cell_size_xz": 4,
+  "cell_size_y": 8,
+  "input": {
+    "type": "minecraft:max",
+    "left": {
+      "type": "minecraft:max",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": -64,
+          "from_value": 1.44,
+          "to_coordinate": 320,
+          "to_value": -6.24
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:noise",
+            "noise": "realmshift:farlands/further_floor",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "right": 0.12
+        }
+      },
+      "right": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": -64,
+            "from_value": 4.28,
+            "to_coordinate": 320,
+            "to_value": -3.4
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/further_heights",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "right": 1.4000000000000001
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:sub",
+            "left": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:farlands/further_columns",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "right": 0.15
+          },
+          "right": 3.0
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:sub",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "realmshift:farlands/further_islands",
+          "xz_scale": 1.0,
+          "y_scale": 1.5
+        },
+        "right": 0.55
+      },
+      "right": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": 110,
+          "from_value": -1.0,
+          "to_coordinate": 130,
+          "to_value": 0.5
+        },
+        "right": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": 250,
+          "from_value": 0.5,
+          "to_coordinate": 270,
+          "to_value": -1.0
+        }
+      }
+    }
+  }
+}

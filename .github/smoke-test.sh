@@ -90,12 +90,12 @@ region() {
 # zstat <realm> <x> <z> <name>
 zstat() { grep -o "Preview of $1 at $2 $3 written: .*" "$LOG" | tail -1 | grep -oE "$4 -?[0-9]+" | grep -oE -- '-?[0-9]+$'; }
 
-REALMS="farlands great_sea amplified mist underworld spokelands"
+REALMS="farlands great_sea amplified mist underworld"
 
 if ! wait_for 'Done (' 900; then
   fail "The server didn't finish starting"
 else
-  grep -q '\[Realmshift\] Loaded 6/6 realms' "$LOG" || fail "Not all 6 realms are loaded"
+  grep -q '\[Realmshift\] Loaded 5/5 realms' "$LOG" || fail "Not all 5 realms are loaded"
   echo "datapack list enabled" >&3
   wait_for 'enabled.*realmshift' 20 || fail "the Realmshift datapack isn't enabled"
   echo "realm list" >&3
@@ -127,52 +127,52 @@ else
   [ "$(stat mist land)" -ge 50 ] || fail "the Mist is mostly water ($(stat mist land)% land)"
   [ "$(stat mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(stat mist snow)% snow and ice)"
   if [ "$MC_VERSION" = "26.2" ]; then
-    # zones are regions: find each one that has a biome of its own, render it, check what it must look like
-    for b in realmshift:decay realmshift:furtherlands realmshift:voidlands minecraft:cherry_grove minecraft:meadow; do
-      find_biome farlands $b > /dev/null
+    # zones are regions: find each one with a biome of its own, render some, check what they must look like
+    for b in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest ravager_desert fabric decay \
+             furtherlands voidlands; do
+      find_biome farlands realmshift:$b > /dev/null
     done
-    for b in flowery_plains red_plains wavy_lands midnight_forest fabric rainbow_forest ravager_desert; do
-      find_biome spokelands realmshift:$b > /dev/null
-    done
+    find_biome farlands minecraft:cherry_grove > /dev/null
+    find_biome farlands minecraft:meadow > /dev/null
     if xz=$(region farlands realmshift:voidlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
       [ "$(zstat farlands $x $z void)" -ge 40 ] || fail "the Voidlands aren't empty"; fi
     if xz=$(region farlands realmshift:furtherlands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
       [ "$(zstat farlands $x $z max)" -ge 120 ] || fail "the Furtherlands have no columns"; fi
     if xz=$(region farlands minecraft:cherry_grove) && [ -n "$xz" ]; then read -r x z <<< "$xz"
       [ "$(zstat farlands $x $z max)" -ge 130 ] || fail "no floating islands"; fi
-    if xz=$(region spokelands realmshift:wavy_lands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
-      [ "$(zstat spokelands $x $z max)" -ge 130 ] || fail "the Wavy Lands have no waves"; fi
-    region spokelands realmshift:red_plains > /dev/null
-    region spokelands realmshift:fabric > /dev/null
+    if xz=$(region farlands realmshift:wavy_lands) && [ -n "$xz" ]; then read -r x z <<< "$xz"
+      [ "$(zstat farlands $x $z max)" -ge 130 ] || fail "the Wavy Lands have no waves"; fi
+    region farlands realmshift:red_plains > /dev/null
+    region farlands realmshift:fabric > /dev/null
+    region farlands realmshift:flowery_plains > /dev/null
   else
-  [ "$(stat spokelands land)" -ge 90 ] || fail "the Flowery Plains aren't land ($(stat spokelands land)%)"
-
-  # the Farlands rings, from the centre outwards
-  for x in 2000 3000 4000 5000 6000 7000 8500; do ring farlands $x; done
-  [ "$(rstat farlands 2000 max)" -ge 180 ] || fail "the Spikes don't rise (max $(rstat farlands 2000 max))"
-  [ "$(rstat farlands 3000 max)" -ge 140 ] || fail "no floating islands (max $(rstat farlands 3000 max))"
-  [ "$(rstat farlands 4000 max)" -ge 200 ] || fail "the Sand Farlands have no walls (max $(rstat farlands 4000 max))"
-  [ "$(rstat farlands 5000 max)" -ge 110 ] || fail "the Chunks have no columns (max $(rstat farlands 5000 max))"
-  [ "$(rstat farlands 6000 land)" -ge 50 ] || fail "the Decay is gone ($(rstat farlands 6000 land)% land)"
-  [ "$(rstat farlands 7000 max)" -ge 140 ] || fail "the Furtherlands have no columns (max $(rstat farlands 7000 max))"
-  [ "$(rstat farlands 8500 void)" -ge 50 ] || fail "the Voidlands aren't empty ($(rstat farlands 8500 void)% void)"
-  biome_at farlands 2000 100 minecraft:plains
-  biome_at farlands 3000 100 minecraft:cherry_grove
-  biome_at farlands 4000 100 minecraft:desert
-  biome_at farlands 6000 100 realmshift:decay
-  biome_at farlands 7000 100 realmshift:furtherlands
-  biome_at farlands 8500 100 realmshift:voidlands
-
-  # the Spokelands bands
-  for x in 1700 2700 3700 4700 5700 7000; do ring spokelands $x; done
-  [ "$(rstat spokelands 2700 max)" -ge 150 ] || fail "the Wavy Lands have no waves (max $(rstat spokelands 2700 max))"
-  biome_at spokelands 600 80 realmshift:flowery_plains
-  biome_at spokelands 1700 80 realmshift:red_plains
-  biome_at spokelands 2700 80 realmshift:wavy_lands
-  biome_at spokelands 3700 80 realmshift:midnight_forest
-  biome_at spokelands 4700 80 realmshift:fabric
-  biome_at spokelands 5700 80 realmshift:rainbow_forest
-  biome_at spokelands 7000 80 realmshift:ravager_desert
+    # the zones are rings: 0-1500 classic, then 700 blocks each; check the middle of each ring
+    for x in 1850 2550 3250 3950 4650 5350 6050 6750 7450 8150 8850 9550 10250 11800; do ring farlands $x; done
+    [ "$(rstat farlands 3250 max)" -ge 150 ] || fail "the Wavy Lands have no waves (max $(rstat farlands 3250 max))"
+    [ "$(rstat farlands 6050 max)" -ge 180 ] || fail "the Spikes don't rise (max $(rstat farlands 6050 max))"
+    [ "$(rstat farlands 6750 max)" -ge 140 ] || fail "no floating islands (max $(rstat farlands 6750 max))"
+    [ "$(rstat farlands 7450 max)" -ge 200 ] || fail "the Sand Farlands have no walls (max $(rstat farlands 7450 max))"
+    [ "$(rstat farlands 8150 max)" -ge 110 ] || fail "the Chunks have no columns (max $(rstat farlands 8150 max))"
+    [ "$(rstat farlands 9550 land)" -ge 50 ] || fail "the Decay is gone ($(rstat farlands 9550 land)% land)"
+    [ "$(rstat farlands 10250 max)" -ge 140 ] || fail "the Furtherlands have no columns (max $(rstat farlands 10250 max))"
+    [ "$(rstat farlands 11800 void)" -ge 50 ] || fail "the Voidlands aren't empty ($(rstat farlands 11800 void)% void)"
+    biome_at farlands 1850 100 realmshift:flowery_plains
+    biome_at farlands 2550 100 realmshift:red_plains
+    biome_at farlands 3250 100 realmshift:wavy_lands
+    biome_at farlands 3950 100 realmshift:midnight_forest
+    biome_at farlands 4650 100 realmshift:rainbow_forest
+    biome_at farlands 5350 100 realmshift:ravager_desert
+    biome_at farlands 6050 100 minecraft:plains
+    biome_at farlands 6750 100 minecraft:cherry_grove
+    biome_at farlands 7450 100 minecraft:desert
+    biome_at farlands 8150 100 minecraft:meadow
+    biome_at farlands 8850 100 realmshift:fabric
+    biome_at farlands 9550 100 realmshift:decay
+    biome_at farlands 10250 100 realmshift:furtherlands
+    biome_at farlands 11800 100 realmshift:voidlands
+    # a border: the classic walls blending into the Flowery Plains
+    echo "realmshift preview farlands 96 1500 0" >&3
+    wait_for "Preview of farlands at 1500 0 written" 600 || fail "the preview of the first border wasn't written"
   fi
   [ "$(stat underworld max)" -le 255 ] || fail "the Underworld floor is above its roof"
   if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi

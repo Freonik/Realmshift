@@ -14,7 +14,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * What a datapack can't do on its own: in the Spokelands' Midnight Forest and Fabric the light dies (Darkness,
+ * What a datapack can't do on its own: in the Far Lands' Midnight Forest and Fabric the light dies (Darkness,
  * so even torches reach less far), and in the Mist it never stops snowing. The snow is
  * per player (the realms share their weather with the main world, so a real storm would reach it too).
  */
@@ -22,7 +22,6 @@ final class Ambience {
 
     private static final Set<String> DARK_BIOMES = Set.of("midnight_forest", "fabric");
     private static final NamespacedKey MIST = new NamespacedKey("realmshift", "mist");
-    private static final NamespacedKey SPOKELANDS = new NamespacedKey("realmshift", "spokelands");
 
     private final Plugin plugin;
     private final Set<UUID> snowing = new HashSet<>();
@@ -37,10 +36,14 @@ final class Ambience {
     }
 
     private void darkness() {
-        World world = Bukkit.getWorld(SPOKELANDS);
-        if (world == null) {
-            return;
+        for (World world : Bukkit.getWorlds()) {
+            if (Realm.isRealm(world)) {
+                darkness(world);
+            }
         }
+    }
+
+    private void darkness(World world) {
         for (Player p : world.getPlayers()) {
             NamespacedKey biome = world.getBiome(p.getLocation().getBlockX(), p.getLocation().getBlockY(),
                     p.getLocation().getBlockZ()).getKey();

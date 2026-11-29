@@ -10,7 +10,7 @@ import java.util.List;
 public record Realm(String id, String name, boolean enabled) {
 
     /** The realms the datapack defines, in the order they are listed. */
-    public static final List<String> IDS = List.of("farlands", "great_sea", "amplified", "mist", "underworld", "spokelands");
+    public static final List<String> IDS = List.of("farlands", "great_sea", "amplified", "mist", "underworld");
 
     public NamespacedKey key() {
         return new NamespacedKey("realmshift", id);

@@ -26,9 +26,6 @@ realms:
   underworld:
     enabled: true
     name: "<#a26ee0>The Underworld"
-  spokelands:
-    enabled: true
-    name: "<#f2d16b>The Spokelands"
 
 # MiniMessage format. An empty message is not sent.
 messages:

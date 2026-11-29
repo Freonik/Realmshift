@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:noise",
-  "noise": "realmshift:spokelands/temperature",
-  "shift_x": "realmshift:spokelands/shift_x",
-  "shift_z": "realmshift:spokelands/shift_z",
-  "xz_scale": 0.25,
-  "y_scale": 0.0
-}

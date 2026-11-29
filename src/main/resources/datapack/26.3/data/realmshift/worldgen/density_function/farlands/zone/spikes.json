@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:interpolated",
+  "cell_size_xz": 4,
+  "cell_size_y": 8,
+  "input": {
+    "type": "minecraft:max",
+    "left": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": -64,
+        "from_value": 2.64,
+        "to_coordinate": 320,
+        "to_value": -5.04
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "realmshift:farlands/spikes_ground",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "right": 0.12
+      }
+    },
+    "right": {
+      "type": "minecraft:sub",
+      "left": {
+        "type": "minecraft:noise",
+        "noise": "realmshift:farlands/spikes",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      },
+      "right": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": 68,
+        "from_value": 0.28,
+        "to_coordinate": 300,
+        "to_value": 0.95
+      }
+    }
+  }
+}
