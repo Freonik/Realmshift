@@ -406,7 +406,7 @@ public final class Realmshift extends JavaPlugin {
                                         .then(Commands.argument("z", IntegerArgumentType.integer(-1000000, 1000000))
                                                 .executes(ctx -> preview(ctx, IntegerArgumentType.getInteger(ctx, "radius"),
                                                         IntegerArgumentType.getInteger(ctx, "x"),
-                                                        IntegerArgumentType.getInteger(ctx, "z")))))))));
+                                                        IntegerArgumentType.getInteger(ctx, "z"))))))));
     }
 
     private int preview(CommandContext<CommandSourceStack> ctx, int radius, int x, int z) {
