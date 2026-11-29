@@ -198,6 +198,9 @@ fi
 if grep -nE '(WARN|ERROR)\]: \[Realmshift\]' "$LOG"; then
   fail "Realmshift logged warnings or errors"
 fi
+if grep -n "unsafe terrain read.*realmshift" "$LOG" | head -3; then
+  fail "A Realmshift feature reads terrain outside its chunk (Paper logs it as an error)"
+fi
 if grep -niE 'Errors in currently selected datapacks|Failed to (load|parse).*realmshift|realmshift.*(Failed to|No key|Unknown registry|missing)' "$LOG"; then
   fail "The datapack has errors"
 fi

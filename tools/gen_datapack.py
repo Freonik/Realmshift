@@ -609,6 +609,11 @@ def underworld():
             'minecraft:ore_redstone', 'minecraft:ore_redstone_lower', 'minecraft:ore_diamond',
             'minecraft:ore_diamond_medium', 'minecraft:ore_diamond_large', 'minecraft:ore_diamond_buried',
             'minecraft:ore_lapis', 'minecraft:ore_lapis_buried', 'minecraft:ore_copper']
+    sculk = [capped_copy('sculk_vein')]
+    if new_format():
+        # on 26.2 Paper reports the sculk patches (catalysts, sensors) as unsafe reads into the next chunks -
+        # the vanilla deep dark does it too, but with patches all over the Underworld the log would fill up
+        sculk.append(capped_copy('sculk_patch_deep_dark'))
     biome = copy.deepcopy(vload('worldgen', 'biome', 'plains.json'))
     only_monsters_and_bats(biome)
     add_monsters(biome, [('minecraft:wither_skeleton', 2, 2, 15)])
@@ -622,7 +627,7 @@ def underworld():
     biome['downfall'] = 0.0
     biome['effects'] = {'water_color': '#3f2a52'}
     biome['features'] = [[], [], ['minecraft:amethyst_geode'], ['minecraft:monster_room'], [], [], ores,
-                         [capped_copy('sculk_vein'), capped_copy('sculk_patch_deep_dark')], [],
+                         sculk, [],
                          ['minecraft:glow_lichen'], []]
     biome['has_precipitation'] = False
     biome['temperature'] = 0.9
