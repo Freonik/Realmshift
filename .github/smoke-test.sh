@@ -141,10 +141,10 @@ else
   wait_for 'SEA_BIOME_OK' 20 || fail "the Great Sea has no overworld biomes"
 fi
 
-echo "stop" >&3
+echo "stop" >&3 2>/dev/null || true
 for _ in $(seq 1 90); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
 kill -9 "$PID" 2>/dev/null || true
-exec 3>&-
+exec 3>&- 2>/dev/null || true
 
 if grep -nE 'at .*cz\.realmshift\.' "$LOG"; then
   fail "An exception went through Realmshift's code"
