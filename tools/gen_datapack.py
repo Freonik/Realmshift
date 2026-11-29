@@ -101,7 +101,12 @@ def df_file(realm, path):
 def reshape_continents(realm, scale, shift):
     """continents := continents * scale + shift (more or less sea). The biomes and the height of the land both
     read this one function, so they stay in step."""
-    f = df_file(realm, 'overworld/continents')
+    reshape(realm, 'overworld/continents', scale, shift)
+
+
+def reshape(realm, function, scale, shift):
+    """function := function * scale + shift, for one of the realm's copied terrain functions."""
+    f = df_file(realm, function)
     original = files[f]
     assert original['type'] == 'minecraft:cache', original
     files[f] = {
@@ -193,6 +198,7 @@ def amplified():
     r = 'amplified'
     s = rewire('amplified', r)
     reshape_continents(r, 0.5, 0.45)  # the mountains are the point: no oceans, only lakes and rivers
+    reshape(r, 'overworld/erosion', 0.6, -0.35)  # low erosion = mountains; flat lowlands become rare
     put(f'data/{NS}/worldgen/noise_settings/{r}.json', s)
     put(f'data/{NS}/dimension/{r}.json', {
         'type': 'minecraft:overworld',
