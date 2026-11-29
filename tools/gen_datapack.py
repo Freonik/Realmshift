@@ -622,6 +622,57 @@ def underworld():
                       'biome_source': {'type': 'minecraft:fixed', 'biome': f'{NS}:underworld'}}})
 
 
+def feature_order():
+    """One order of all features that every vanilla overworld biome (and the crimson forest) agrees with.
+    Minecraft refuses a dimension whose biomes list the same features in different orders, so the biomes we
+    make get their features sorted by this."""
+    import glob
+    edges = {}
+    first_seen = {}
+    names = sorted(glob.glob(os.path.join(VANILLA, 'worldgen', 'biome', '*.json')))
+    for path in names:
+        b = os.path.basename(path)[:-5]
+        biome = vload('worldgen', 'biome', b + '.json')
+        tags = vload('tags', 'worldgen', 'biome', 'is_overworld.json')['values'] if vexists(
+            'tags', 'worldgen', 'biome', 'is_overworld.json') else []
+        if b != 'crimson_forest' and f'minecraft:{b}' not in tags and not b.endswith('ocean') and b not in (
+                'river', 'frozen_river', 'beach', 'snowy_beach', 'stony_shore', 'mushroom_fields'):
+            continue
+        flat = [(i, f) for i, step in enumerate(biome['features']) for f in step]
+        for n in flat:
+            first_seen.setdefault(n, len(first_seen))
+            edges.setdefault(n, set())
+        for a, c in zip(flat, flat[1:]):
+            edges[a].add(c)
+    indegree = {n: 0 for n in edges}
+    for a in edges:
+        for c in edges[a]:
+            indegree[c] += 1
+    import heapq
+    ready = [(first_seen[n], n) for n, d in indegree.items() if d == 0]
+    heapq.heapify(ready)
+    order = {}
+    while ready:
+        _, n = heapq.heappop(ready)
+        order[n] = len(order)
+        for c in edges[n]:
+            indegree[c] -= 1
+            if indegree[c] == 0:
+                heapq.heappush(ready, (first_seen[c], c))
+    assert len(order) == len(edges), 'the vanilla biomes disagree on the feature order'
+    return order
+
+
+def sort_features(order):
+    """Sorts the features of every biome of ours by the shared order (no duplicates)."""
+    for path, data in files.items():
+        if '/worldgen/biome/' not in path:
+            continue
+        for i, step in enumerate(data['features']):
+            unique = list(dict.fromkeys(step))
+            data['features'][i] = sorted(unique, key=lambda f: order.get((i, f), 10 ** 6 + unique.index(f)))
+
+
 def main():
     global VANILLA
     if len(sys.argv) != 2:
@@ -629,6 +680,7 @@ def main():
     VANILLA = os.path.join(sys.argv[1], 'data', 'minecraft')
     for realm in (farlands, great_sea, amplified, mist, underworld, spokelands):
         realm()
+    sort_features(feature_order())
     put('pack.mcmeta', {'pack': {'description': 'Realmshift: the realms', 'pack_format': PACK_FORMAT,
                                  'min_format': [PACK_FORMAT, 0], 'max_format': [PACK_FORMAT, 0]}})
     if os.path.isdir(OUT):

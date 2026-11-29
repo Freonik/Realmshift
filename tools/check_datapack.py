@@ -122,6 +122,36 @@ def main():
             for key, s in refs(data):
                 if s.startswith('minecraft:overworld/') or s.startswith('minecraft:overworld_amplified/'):
                     problems.append(f'{rel}: still uses the vanilla {s}')
+    # Minecraft's feature order check: within one dimension, the biomes' features (flattened over the steps) must
+    # never be listed in contradicting orders
+    for f in sorted(glob.glob(os.path.join(data_dir, 'realmshift', 'dimension', '*.json'))):
+        with open(f) as h:
+            src = json.load(h)['generator']['biome_source']
+        ids = [e['biome'] for e in src.get('biomes', [])] or ([src['biome']] if 'biome' in src else [])
+        if not ids:
+            continue  # vanilla presets are consistent
+        edges = {}
+        for ident in set(ids):
+            ns, path = ident.split(':', 1)
+            base = PACK if os.path.isfile(os.path.join(PACK, 'data', ns, 'worldgen', 'biome', path + '.json')) else VANILLA
+            with open(os.path.join(base, 'data', ns, 'worldgen', 'biome', path + '.json')) as h:
+                b = json.load(h)
+            flat = [(i, feat) for i, step in enumerate(b['features']) for feat in step]
+            for a, c in zip(flat, flat[1:]):
+                edges.setdefault(a, set()).add(c)
+        state = {}
+
+        def cyclic(n):
+            state[n] = 1
+            for c in edges.get(n, ()):
+                if state.get(c) == 1 or (state.get(c) is None and cyclic(c)):
+                    return True
+            state[n] = 2
+            return False
+        import sys as _s
+        _s.setrecursionlimit(100000)
+        if any(state.get(n) is None and cyclic(n) for n in list(edges)):
+            problems.append(f'{os.path.basename(f)}: feature order cycle between its biomes')
     # the realms the plugin knows must all be in the pack
     for realm in ('farlands', 'great_sea', 'amplified', 'mist', 'underworld', 'spokelands'):
         if not os.path.isfile(os.path.join(data_dir, 'realmshift', 'dimension', realm + '.json')):

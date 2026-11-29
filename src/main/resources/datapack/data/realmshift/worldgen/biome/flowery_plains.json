@@ -184,6 +184,9 @@
     [
       "minecraft:glow_lichen",
       "minecraft:patch_tall_grass_2",
+      "minecraft:forest_flowers",
+      "minecraft:flower_flower_forest",
+      "minecraft:flower_meadow",
       "minecraft:patch_sunflower",
       "minecraft:trees_plains",
       "minecraft:flower_plains",
@@ -192,10 +195,7 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_pumpkin",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_firefly_bush_near_water",
-      "minecraft:flower_flower_forest",
-      "minecraft:flower_meadow",
-      "minecraft:forest_flowers"
+      "minecraft:patch_firefly_bush_near_water"
     ],
     [
       "minecraft:freeze_top_layer"
