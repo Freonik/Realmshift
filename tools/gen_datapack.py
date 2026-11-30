@@ -621,7 +621,8 @@ def nether():
     put(df_file(g, 'base_3d_noise'), {'type': 'minecraft:old_blended_noise', 'smear_scale_multiplier': 8.0,
                                       'xz_factor': 90.0, 'xz_scale': 0.3, 'y_factor': 70.0, 'y_scale': 0.375})
     # caverns, a solid floor fading in below y -104 and a solid roof from y -16 up to the nether's floor
-    caves = mx(df(g, 'base_3d_noise'), gradient(NETHER_MIN_Y, 2.5, NETHER_MIN_Y + 24, -1.5), gradient(-36, -1.5, -16, 2.5))
+    # (the noise alone leaves the Underworld mostly solid: shifted towards air for big caverns)
+    caves = mx(add(df(g, 'base_3d_noise'), -0.45), gradient(NETHER_MIN_Y, 2.5, NETHER_MIN_Y + 24, -1.5), gradient(-36, -1.5, -16, 2.5))
     put(df_file(g, 'final_density'), interp(caves))
     below = (-1000000.0, float(UNDERWORLD_TOP))
 

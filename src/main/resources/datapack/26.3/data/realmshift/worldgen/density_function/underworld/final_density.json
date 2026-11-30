@@ -6,7 +6,11 @@
     "type": "minecraft:max",
     "left": {
       "type": "minecraft:max",
-      "left": "realmshift:underworld/base_3d_noise",
+      "left": {
+        "type": "minecraft:add",
+        "left": "realmshift:underworld/base_3d_noise",
+        "right": -0.45
+      },
       "right": {
         "type": "minecraft:gradient",
         "axis": "y",
