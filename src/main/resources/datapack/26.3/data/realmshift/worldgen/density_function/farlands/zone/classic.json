@@ -156,7 +156,7 @@
           }
         },
         "min_inclusive": 0.0,
-        "max_exclusive": 10000000.0,
+        "max_exclusive": 1000000.0,
         "when_in_range": {
           "type": "minecraft:noise",
           "noise": "realmshift:farlands/far_lands",

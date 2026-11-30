@@ -376,7 +376,7 @@ def far_lands_wall(g):
         return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 1.4, 'shift_x': across,
                 'shift_z': 0.0}
     x, z = coordinate('x'), coordinate('z')
-    pattern = range_choice(sub(absf(x), absf(z)), 0.0, 10000000.0, stretched(z), stretched(x))
+    pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z), stretched(x))
     return mn(add(pattern, 0.22), gradient(230, 1.0, 290, -1.0))
 
 
