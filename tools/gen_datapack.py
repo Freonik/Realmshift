@@ -729,9 +729,9 @@ def nether():
         """count per chunk, on the Underworld's floor (searched downwards from below the nether's bedrock)."""
         return [{'type': 'minecraft:count', 'count': count}, {'type': 'minecraft:in_square'},
                 {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform',
-                                                              'min_inclusive': {'absolute': FLOOR_Y + 30},
-                                                              'max_inclusive': {'absolute': FLOOR_Y + 40}}},
-                {'type': 'minecraft:environment_scan', 'direction_of_search': 'down', 'max_steps': 60,
+                                                              'min_inclusive': {'absolute': FLOOR_Y + 8},
+                                                              'max_inclusive': {'absolute': FLOOR_Y + 24}}},
+                {'type': 'minecraft:environment_scan', 'direction_of_search': 'down', 'max_steps': 32,
                  'allowed_search_condition': {'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:air'},
                  'target_condition': {'type': 'minecraft:has_sturdy_face', 'direction': 'up'}},
                 {'type': 'minecraft:offset', 'x': 0, 'y': 1, 'z': 0},

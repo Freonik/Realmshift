@@ -13,17 +13,17 @@
       "height": {
         "type": "minecraft:uniform",
         "min_inclusive": {
-          "absolute": -70
+          "absolute": -92
         },
         "max_inclusive": {
-          "absolute": -60
+          "absolute": -76
         }
       }
     },
     {
       "type": "minecraft:environment_scan",
       "direction_of_search": "down",
-      "max_steps": 60,
+      "max_steps": 32,
       "allowed_search_condition": {
         "type": "minecraft:matching_block_tag",
         "tag": "minecraft:air"
