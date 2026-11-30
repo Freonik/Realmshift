@@ -31,7 +31,7 @@ Neighbouring rings blend into each other over about 50 blocks, along borders tha
 
 ## The Underworld
 
-Below the nether's bedrock floor the nether now goes on down to y -368: the Underworld. Under the bedrock there are about 325 blocks of open air down to a floor of soul sand and soul soil with gentle hills, like plains, cut by ravines: some are traps, some go down into the void (there is no bedrock at the bottom). The plain reaches 20 000 blocks out from 0 0; from there the Underworld breaks apart, and from 30 000 there is only the void. In the middle, once in the whole nether, lies a maze with walls 75 blocks high; inside it, walled in and apart, the Frost (snow, boulders, spruces and powder snow that leads into the void) and the Fire (lava lakes, volcanoes, red crystals): the maze is the only way to them. Its blocks can't be broken or placed and nothing spawns there.
+Below the nether's bedrock floor the nether now goes on down to y -368: the Underworld. Under the bedrock there are about 325 blocks of open air down to a floor of soul sand and soul soil with gentle hills, like plains, cut by ravines: some are traps, some go down into the void (there is no bedrock at the bottom). From 0 0 outwards: the plain; a ring of maze (11 000 – 12 000) with walls 75 blocks high; the Frost (snow, boulders, spruces and powder snow that leads into the void) and the Fire (lava lakes, volcanoes, red crystals) in alternating quadrants (12 000 – 14 000), with strips of maze between them along the axes; another ring of maze (14 000 – 15 000); then the plain breaks apart, and from 20 000 there is only the void. The Frost and the Fire are walled in: the maze is the only way to them. Its blocks can't be broken or placed and nothing spawns there.
 
 ## Installing
 

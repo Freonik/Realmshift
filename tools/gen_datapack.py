@@ -728,12 +728,15 @@ NETHER_MIN_Y = -368
 FLOOR_Y = -325         # the Underworld's floor: 325 blocks of air below the nether's bedrock
 FLOOR = float(FLOOR_Y)
 HILLS = 16.0         # how strong the hills of the floor are (the noise mostly stays within +-0.4: about 6 blocks up and down)
-MAZE_R = 700.0       # the maze: everything within this distance from 0,0 ...
-POCKET_X = 400.0     # ... except the Frost around (-400, 0) and the Fire around (400, 0)
-POCKET_R = 200.0
-MAZE_WALLS = 75.0    # how high the maze walls are, above the floor
-PLAIN_END = 20000.0  # the plain of soul sand and soul soil: up to here
-VOID_START = 30000.0  # breaking apart up to here, then only the void
+# from 0,0 outwards: the plain, a ring of maze, the ring of the Frost and the Fire (in quadrants, with maze between
+# them), a ring of maze, the plain breaking apart, the void
+MAZE_IN = 11000.0
+LANDS_IN = 12000.0
+LANDS_OUT = 14000.0
+PLAIN_END = 15000.0   # the maze ends here; from here the plain breaks apart ...
+VOID_START = 20000.0  # ... until only the void is left
+STRIP = 150.0         # the maze between the quadrants: this far either side of the x and z axes
+MAZE_WALLS = 75.0     # how high the maze walls are, above the floor
 
 
 def nether():
@@ -754,15 +757,13 @@ def nether():
     # only the void is left from 30,000 on. The Frost, the Fire and the maze are there only once.
     d = distance()
     big = 1000000.0
-
-    def distance_to(px):
-        return {'type': 'minecraft:cache', 'input': {
-            'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
-            'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [px, 0, 0]}}}
-    put(df_file(g, 'to_frost'), distance_to(-POCKET_X))
-    put(df_file(g, 'to_fire'), distance_to(POCKET_X))
-    d_frost, d_fire = df(g, 'to_frost'), df(g, 'to_fire')
-    core_fire = range_choice(d_fire, -big, POCKET_R, 1.0, 0.0)
+    x, z = coordinate('x'), coordinate('z')
+    in_lands = range_choice(d, LANDS_IN, LANDS_OUT, 1.0, 0.0)
+    off_axes = mn(range_choice(absf(x), STRIP, big, 1.0, 0.0), range_choice(absf(z), STRIP, big, 1.0, 0.0))
+    # the Frost where x and z have the same sign, the Fire where they don't
+    same_sign = range_choice(x, 0.0, big, range_choice(z, 0.0, big, 1.0, 0.0), range_choice(z, 0.0, big, 0.0, 1.0))
+    lands = mul(in_lands, off_axes)
+    core_fire = mul(lands, sub(1.0, same_sign))
     k = 0.1  # density per block
 
     def flat_at(height):
@@ -782,7 +783,7 @@ def nether():
     floor = flat_at(height)
     # ravines in the plain: thin lines of a noise, here and there (a slower noise gates them)
     gate_n = new_noise(g, 'ravine_gate', -7, (1.0,))
-    no_ravines = range_choice(d, -big, MAZE_R + 50, 1000.0, 0.0)  # not in the maze or the middle
+    no_ravines = range_choice(d, MAZE_IN - 50, PLAIN_END + 50, 1000.0, 0.0)  # not in the maze, the Frost or the Fire
 
     def ravine(name, octave, width):
         n = new_noise(g, name, octave, (1.0, 0.5))
@@ -791,18 +792,20 @@ def nether():
     floor = mn(floor, ravine('void_ravines', -6, 0.035))                       # down into the void
     floor = mn(floor, mx(ravine('trap_ravines', -5, 0.03),                     # traps, 4 blocks left
                          gradient(NETHER_MIN_Y + 4, 1.0, NETHER_MIN_Y + 6, -1.0)))
-    # the maze, around and between the Frost and the Fire: walls 75 blocks high (no way over them) with openings;
-    # closed walls around the maze and around the Frost and the Fire, each with a few gaps
+    # the maze, rings either side of the Frost and the Fire and strips between their quadrants: walls 75 blocks
+    # high (no way over them) with openings; closed walls around each part, each with a few gaps
     wa, wb, doors = (new_noise(g, n, -4, (1.0,)) for n in ('maze_a', 'maze_b', 'maze_doors'))
     walls = sub(0.1, mn(absf(noise(wa, 1.0, 0.0)), absf(noise(wb, 1.0, 0.0))))
     walls = sub(walls, mul(mx(0.0, sub(noise(doors, 1.0, 0.0), 0.3)), 2.0))
-    pockets = mx(range_choice(d_frost, -big, POCKET_R + 3, 1.0, 0.0), range_choice(d_fire, -big, POCKET_R + 3, 1.0, 0.0))
-    inside = sub(range_choice(d, -big, MAZE_R, mul(walls, 20.0), -1.0), mul(pockets, 100.0))
+    in_maze = range_choice(d, MAZE_IN, PLAIN_END, sub(1.0, lands), 0.0)
+    inside = sub(mul(walls, 20.0), mul(sub(1.0, in_maze), 100.0))
     gaps = new_noise(g, 'maze_gates', -4, (1.0,))
 
-    def ring_wall(dist, radius):
-        return sub(sub(2.5, absf(sub(dist, radius))), mul(mx(0.0, sub(noise(gaps, 1.0, 0.0), 0.45)), 30.0))
-    maze = mn(mx(inside, ring_wall(d, MAZE_R), ring_wall(d_frost, POCKET_R), ring_wall(d_fire, POCKET_R)),
+    def gapped(wall):
+        return sub(wall, mul(mx(0.0, sub(noise(gaps, 1.0, 0.0), 0.45)), 30.0))
+    rings = [gapped(sub(2.5, absf(sub(d, r)))) for r in (MAZE_IN, LANDS_IN, LANDS_OUT, PLAIN_END)]
+    sides = mul(in_lands, mx(sub(2.5, absf(sub(absf(x), STRIP))), sub(2.5, absf(sub(absf(z), STRIP)))))
+    maze = mn(mx(inside, *rings, gapped(sub(sides, mul(sub(1.0, in_lands), 100.0)))),
               sub(add(plain, MAZE_WALLS), y_value()))  # straight up to a sharp top
     # the edge: from 20,000 blocks the Underworld breaks apart - holes, then pieces - and from 30,000 there is
     # only the void
@@ -811,8 +814,9 @@ def nether():
     crumble = range_choice(d, VOID_START, big, -1.0, mul(sub(noise(frag, 1.0, 0.0), sub(mul(decay, 1.7), 0.75)), 40.0))
     put(df_file(g, 'final_density'), interp(mn(mx(floor, maze), crumble)))
     # the biome source: the part of the Underworld by a temperature code (the nether's own noise above y 0)
-    zone = range_choice(d_frost, -big, POCKET_R, -1.6, range_choice(d_fire, -big, POCKET_R, 1.6,
-                        range_choice(d, -big, MAZE_R + 3, -0.8, range_choice(d, PLAIN_END, big, 0.8, 0.0))))
+    zone = range_choice(d, MAZE_IN, PLAIN_END,
+                        add(-0.8, mul(lands, add(-0.8, mul(sub(1.0, same_sign), 3.2)))),  # maze -0.8, Frost -1.6, Fire 1.6
+                        range_choice(d, PLAIN_END, big, 0.8, 0.0))
     below = (-1000000.0, float(UNDERWORLD_TOP))
 
     def split(underworld, nether_):

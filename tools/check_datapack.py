@@ -8,6 +8,7 @@ Exits with 1 and lists the problems if something is wrong.
 """
 import glob
 import json
+import re
 import os
 import sys
 
@@ -205,6 +206,13 @@ def check_pack():
         _s.setrecursionlimit(100000)
         if any(state.get(n) is None and cyclic(n) for n in list(edges)):
             problems.append(f'{os.path.basename(f)}: feature order cycle between its biomes')
+    # Minecraft refuses range bounds beyond +-1,000,000
+    for f in glob.glob(os.path.join(data_dir, '**', '*.json'), recursive=True):
+        with open(f) as h:
+            text = h.read()
+        for m in re.finditer(r'"(min_inclusive|max_exclusive)": (-?[0-9.e+]+)', text):
+            if abs(float(m.group(2))) > 1000000:
+                problems.append(f'{os.path.relpath(f, data_dir)}: {m.group(1)} {m.group(2)} is beyond +-1000000')
     # the pack must change the overworld and the nether
     for need in ('minecraft/dimension/overworld.json', 'minecraft/dimension/the_nether.json',
                  'minecraft/dimension_type/the_nether.json', 'minecraft/worldgen/noise_settings/overworld.json',
