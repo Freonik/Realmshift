@@ -291,6 +291,7 @@ assert len(RINGS) == len(ZONES) - 1
 # and in the vanilla terrain they are always further away than a vanilla biome.
 MIST_TEMPERATURE = 2.0
 FAR_TEMPERATURE = {z: round(1.4 + 0.03 * k, 4) for k, z in enumerate(FAR)}
+FAR_TEMPERATURE['classic'] = 1.37  # the Far Lands have one biome of their own too
 # far rings that use a vanilla biome instead of one of ours
 FAR_BIOME = {'floating': 'minecraft:cherry_grove', 'chunks': 'minecraft:meadow'}
 
@@ -369,17 +370,17 @@ def coordinate(axis):
 
 
 def far_lands_wall(g):
-    """The real Far Lands: a wall of stone from the ground to y ~260, full of holes and shelves, that runs on and on
+    """The real Far Lands: a wall of stone from the bottom to the top of the world, full of holes and ledges, that runs on and on
     outwards. Like in old Minecraft, its pattern only changes across the way out and up, never along it: where x is
     the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
-    n = new_noise(g, 'far_lands', -4, (1.0, 0.6, 0.3))
+    n = new_noise(g, 'far_lands', -4, (1.0, 0.6, 0.3, 0.15))
 
     def stretched(across):
-        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.7, 'shift_x': across,
+        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.45, 'shift_x': across,
                 'shift_z': 0.0}
     x, z = coordinate('x'), coordinate('z')
     pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z), stretched(x))
-    return mn(add(pattern, 0.03), gradient(230, 1.0, 290, -1.0))
+    return mn(add(pattern, 0.12), gradient(312, 1.0, 318, -1.0))  # a flat top at the top of the world
 
 
 def far_terrain(g, classic_base):
@@ -472,8 +473,14 @@ def biome_copy(vanilla, sky=None, fog=None, effects=None, particles=None, music=
 
 
 def far_biomes():
-    """Our biomes for the far rings that have their own."""
+    """Our biomes for the Far Lands and the rings behind them."""
     silent = {}
+    # the Far Lands: grass, flowers and a few trees on top; no ores, springs, lakes or caves
+    far_lands = biome_copy('plains')
+    keep = (9, 10)  # vegetal decoration, top layer
+    far_lands['features'] = [step if i in keep else [] for i, step in enumerate(far_lands['features'])]
+    far_lands['carvers'] = []
+    put(f'data/{NS}/worldgen/biome/far_lands.json', far_lands)
     put(f'data/{NS}/worldgen/biome/flowery_plains.json', biome_copy(
         'sunflower_plains', sky='#8fd0ff', effects={'grass_color': '#7ad45a', 'foliage_color': '#6bc24a'},
         extra_vegetation=['minecraft:flower_flower_forest', 'minecraft:flower_meadow', 'minecraft:forest_flowers']))
@@ -582,14 +589,16 @@ def overworld():
         """The router function for each ring: vanilla, the copies', then constants for the far rings."""
         values = [vr[key]]
         for z in ('amplified', 'mist', 'great_sea', 'classic'):
-            if z == 'mist' and mist_value is not None:
+            if z == 'classic':  # like the rings behind: its own biome, picked by temperature alone
+                values.append(far_value(z) if callable(far_value) else far_value)
+            elif z == 'mist' and mist_value is not None:
                 values.append(mist_value)
             elif z == 'great_sea' and key in GREAT_SEA_ROUTER:
                 values.append(GREAT_SEA_ROUTER[key])
             else:
                 values.append(copies[z]['noise_router'][key])
         if key == 'temperature':
-            values = [v if isinstance(v, float) else clamp(v, -1.0, 1.0) for v in values]
+            values = [v if isinstance(v, (float, int)) else clamp(v, -1.0, 1.0) for v in values]
             values[3] = clamp(copies['great_sea']['noise_router'][key], -1.0, 0.5)  # no warm oceans (not deep)
         return zone_select(RINGS, values + [far_value(z) if callable(far_value) else far_value for z in FAR])
 
@@ -617,8 +626,9 @@ def overworld():
     # (the Great Sea is flooded everywhere below the sea level, so its deep water has no dry pockets)
     floods = [aq['fluid_level_floodedness']] * 5
     floods[3] = 1.0
+    floods[4] = -1.0  # the Far Lands are dry: no water and no lava
     aq['fluid_level_floodedness'] = zone_select(RINGS, floods + [-1.0] * len(FAR))
-    aq['surface_level'] = zone_select(RINGS, surface['functions'][:5] + [1000.0] * len(FAR))
+    aq['surface_level'] = zone_select(RINGS, surface['functions'][:4] + [1000.0] * (1 + len(FAR)))
     s['material_rule'] = f'{NS}:overworld'
     put('data/minecraft/worldgen/noise_settings/overworld.json', s)
 
@@ -638,6 +648,9 @@ def overworld():
         on_biome(['ravager_desert', 'sand'], sandy),
         on_biome(['mist_frozen_peaks', 'mist_snowy_slopes'], cond(ON_FLOOR, block('minecraft:snow_block'))),
         # the Great Sea's islands are sand (a deep ocean never has land this high otherwise)
+        # the Far Lands: stone, with grass and dirt on every ledge (no deepslate, no ore veins)
+        on_biome('far_lands', seq(cond(ON_FLOOR, block('minecraft:grass_block')),
+                                  cond(UNDER_FLOOR, block('minecraft:dirt')), block('minecraft:stone'))),
         on_biome(GREAT_SEA_BIOMES, cond(y_above(SEA_LEVEL - 6), seq(
             cond(ON_FLOOR, block('minecraft:sand')), cond(UNDER_FLOOR, block('minecraft:sand')),
             block('minecraft:sandstone')))),
@@ -649,6 +662,7 @@ def overworld():
     biomes = list(vanilla_biome_parameters('overworld'))
     for b, h, c, e in MIST_BIOMES:
         biomes.append(entry(f'{NS}:mist_{b}', MIST_TEMPERATURE, humidity=h, continentalness=c, erosion=e))
+    biomes.append(entry(f'{NS}:far_lands', FAR_TEMPERATURE['classic']))
     for z in FAR:
         biomes.append(entry(FAR_BIOME.get(z, f'{NS}:{z}'), FAR_TEMPERATURE[z]))
     put('data/minecraft/dimension/overworld.json', {

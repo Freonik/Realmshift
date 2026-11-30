@@ -168,7 +168,7 @@ else
   [ "$(r furtherlands max)" -ge 140 ] || fail "the Furtherlands have no columns (max $(r furtherlands max))"
   [ "$(r voidlands void)" -ge 50 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
   # the far rings are dry: no sea fills them below y 63
-  for z in flowery_plains red_plains wavy_lands chunks fabric decay furtherlands voidlands; do
+  for z in classic flowery_plains red_plains wavy_lands chunks fabric decay furtherlands voidlands; do
     [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"
   done
 
@@ -176,7 +176,7 @@ else
   check_biome minecraft:overworld 75500 100 0 '#minecraft:is_overworld' amplified || fail "no vanilla biome in the Amplified"
   check_biome minecraft:overworld 76500 100 0 '#realmshift:mist' mist || fail "no Mist biome in the Mist"
   check_biome minecraft:overworld 77500 40 0 '#minecraft:is_overworld' great_sea || fail "no vanilla biome in the Great Sea"
-  check_biome minecraft:overworld 78750 100 0 '#minecraft:is_overworld' classic || fail "no vanilla biome in the Far Lands"
+  check_biome minecraft:overworld 78750 100 0 realmshift:far_lands classic || fail "no Far Lands biome in the Far Lands"
   for z in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest ravager_desert spikes sand fabric decay \
            furtherlands voidlands; do
     check_biome minecraft:overworld "${MID[$z]}" 100 0 "realmshift:$z" "$z" || fail "no $z at ${MID[$z]}"
@@ -186,6 +186,8 @@ else
   # what a player sees walking into the Far Lands (from the Great Sea), and inside them
   cmd "realmshift view farlands_ahead 77880 66 0 -90 -12"
   wait_for "View farlands_ahead written" 300 || fail "the Far Lands view wasn't drawn"
+  cmd "realmshift view farlands_far 77650 70 0 -90 -18"
+  wait_for "View farlands_far written" 300 || fail "the far Far Lands view wasn't drawn"
   cmd "realmshift view farlands_inside 78060 120 20 -90 0"
   wait_for "View farlands_inside written" 300 || fail "the Far Lands inside view wasn't drawn"
   # the first border: vanilla blending into the Amplified

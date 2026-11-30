@@ -22,8 +22,8 @@ final class Drain extends BlockPopulator {
 
     /** Below this y the overworld's generator puts lava instead of air. */
     private static final int OVERWORLD_LAVA_TOP = -54;
-    /** The far rings (Flowery Plains onwards) have no lava sea at the bottom; minus the blend and a margin. */
-    private static final double FAR_RINGS = Zones.START.get("flowery_plains") - 25 - 24;
+    /** From the Far Lands outwards there is no lava at the bottom (minus a margin). */
+    private static final double FAR_RINGS = Zones.START.get("classic") - 1 - 24;
     /** The Underworld keeps its lava below this y. */
     private static final int UNDERWORLD_LAVA_LAKES = -128;
     private static final int FIRE_LAVA_LAKES = -104;
