@@ -141,7 +141,7 @@ else
 
   # the normal world around the spawn
   preview overworld 96 0 0
-  [ "$(st overworld 0 0 land)" -ge 30 ] || fail "the world around the spawn has little land ($(st overworld 0 0 land)%)"
+  [ $(( $(st overworld 0 0 land) + $(st overworld 0 0 water) )) -ge 90 ] || fail "the world around 0 0 isn't normal land and sea"
   check_biome minecraft:overworld 74000 70 0 '#minecraft:is_overworld' vanilla_74000 || fail "not vanilla at 74000"
 
   for z in $RINGS; do preview overworld 64 "${MID[$z]}" 0; done
