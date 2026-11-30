@@ -878,10 +878,10 @@ def nether():
                           (0.25, 0.5, 'minecraft:deepslate_tiles'),
                           (0.5, 0.7, 'minecraft:polished_blackstone_bricks'),
                           (0.7, huge, 'minecraft:deepslate_bricks'))
-    # the ground: grey - deepslate, tuff, cobbled deepslate - with patches of soul soil
-    ground_mix = floor_mix((-huge, -0.45, 'minecraft:tuff'), (-0.45, 0.3, 'minecraft:deepslate'),
-                           (0.3, 0.55, 'minecraft:cobbled_deepslate'), (0.55, 0.7, 'minecraft:soul_soil'),
-                           (0.7, huge, 'minecraft:deepslate'))
+    # the ground: mostly mud, with deepslate, tuff, packed mud and patches of soul soil
+    ground_mix = floor_mix((-huge, -0.5, 'minecraft:tuff'), (-0.5, 0.15, 'minecraft:mud'),
+                           (0.15, 0.3, 'minecraft:packed_mud'), (0.3, 0.55, 'minecraft:deepslate'),
+                           (0.55, 0.7, 'minecraft:soul_soil'), (0.7, huge, 'minecraft:mud'))
     underworld_stone = seq(
         # the Fire: magma, blackstone and basalt; basalt volcanoes
         on_biome('underworld_fire', seq(
