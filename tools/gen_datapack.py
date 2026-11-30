@@ -618,11 +618,12 @@ def nether():
     g = 'underworld'
     vanilla = vload('worldgen', 'noise_settings', 'nether.json')
     v_final = without_beardifier(vanilla['noise_router']['final_density'])
-    put(df_file(g, 'base_3d_noise'), {'type': 'minecraft:old_blended_noise', 'smear_scale_multiplier': 8.0,
-                                      'xz_factor': 90.0, 'xz_scale': 0.3, 'y_factor': 70.0, 'y_scale': 0.375})
-    # caverns, a solid floor fading in below y -104 and a solid roof from y -16 up to the nether's floor
-    # (the noise alone leaves the Underworld mostly solid: shifted towards air for big caverns)
-    caves = mx(add(df(g, 'base_3d_noise'), -0.45), gradient(NETHER_MIN_Y, 2.5, NETHER_MIN_Y + 32, -1.5), gradient(-36, -1.5, -16, 2.5))
+    # caverns: big blobs of air from a slow 3D noise, roughened by a faster one
+    big = new_noise(g, 'caverns', -7, (1.0, 0.5, 0.25))
+    rough = new_noise(g, 'cavern_detail', -4, (1.0, 0.5))
+    shape = add(add(noise(big, 1.0, 1.6), mul(noise(rough, 1.0, 1.0), 0.25)), 0.12)
+    # a solid floor fading in below y -96 and a solid roof from y -16 up to the nether's floor
+    caves = mx(shape, gradient(NETHER_MIN_Y, 2.5, NETHER_MIN_Y + 32, -1.5), gradient(-36, -1.5, -16, 2.5))
     put(df_file(g, 'final_density'), interp(caves))
     below = (-1000000.0, float(UNDERWORLD_TOP))
 

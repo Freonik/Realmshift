@@ -8,8 +8,26 @@
       "type": "minecraft:max",
       "left": {
         "type": "minecraft:add",
-        "left": "realmshift:underworld/base_3d_noise",
-        "right": -0.45
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:noise",
+            "noise": "realmshift:underworld/caverns",
+            "xz_scale": 1.0,
+            "y_scale": 1.6
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:underworld/cavern_detail",
+              "xz_scale": 1.0,
+              "y_scale": 1.0
+            },
+            "right": 0.25
+          }
+        },
+        "right": 0.12
       },
       "right": {
         "type": "minecraft:gradient",
