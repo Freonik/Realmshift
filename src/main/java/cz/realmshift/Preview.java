@@ -17,8 +17,9 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 /**
- * Renders what a realm looks like: a map from above (like a filled map, with hill shading) and a cut through
- * the terrain from the side. Generates the chunks it needs first. The images go to plugins/Realmshift/previews/
+ * Renders what a piece of a world looks like: a map from above (like a filled map, with hill shading) and a cut
+ * through the terrain from the side. In a world with a roof the map shows the first floor below open space,
+ * looking down from caveStart (or from just under the roof). Generates the chunks it needs first. The images go to plugins/Realmshift/previews/
  * and a line with numbers (land, water, lava, heights) goes to the console - the build checks those numbers.
  */
 final class Preview {
@@ -32,8 +33,8 @@ final class Preview {
     record Result(File top, File side, String stats) {
     }
 
-    void render(World world, String id, int radius, int centerX, int centerZ, Consumer<Result> done,
-                Consumer<String> failed) {
+    void render(World world, String id, int radius, int centerX, int centerZ, Integer caveStart,
+                Consumer<Result> done, Consumer<String> failed) {
         int chunks = (radius >> 4) + 1;
         int ccx = centerX >> 4;
         int ccz = centerZ >> 4;
@@ -55,7 +56,7 @@ final class Preview {
                 if (error != null) {
                     failed.accept("chunks could not be generated: " + error.getMessage());
                 } else {
-                    done.accept(draw(world, id, radius, centerX, centerZ));
+                    done.accept(draw(world, id, radius, centerX, centerZ, caveStart));
                 }
             } catch (Exception ex) {
                 failed.accept(ex.toString());
@@ -67,7 +68,9 @@ final class Preview {
         });
     }
 
-    private Result draw(World world, String id, int radius, int centerX, int centerZ) throws IOException {
+    private Result draw(World world, String id, int radius, int centerX, int centerZ, Integer caveStart)
+            throws IOException {
+        int start = caveStart != null ? caveStart : world.getMinHeight() + world.getLogicalHeight() - 8;
         int size = radius * 2;
         BufferedImage top = new BufferedImage(size, size, BufferedImage.TYPE_INT_RGB);
         int[][] height = new int[size][size];
@@ -78,7 +81,7 @@ final class Preview {
             for (int iz = 0; iz < size; iz++) {
                 int x = centerX + ix - radius;
                 int z = centerZ + iz - radius;
-                Block b = world.hasCeiling() ? caveFloor(world, x, z) : world.getHighestBlockAt(x, z, HeightMap.WORLD_SURFACE);
+                Block b = world.hasCeiling() ? caveFloor(world, x, z, start) : world.getHighestBlockAt(x, z, HeightMap.WORLD_SURFACE);
                 surface[ix][iz] = b.getType();
                 height[ix][iz] = b.getY();
                 Material m = b.getType();
@@ -145,8 +148,7 @@ final class Preview {
     }
 
     /** In a world with a roof: the first floor below open space, looking down from the middle of the world. */
-    private static Block caveFloor(World world, int x, int z) {
-        int start = world.getMinHeight() + world.getLogicalHeight() - 8;
+    private static Block caveFloor(World world, int x, int z, int start) {
         boolean open = false;
         for (int y = start; y > world.getMinHeight(); y--) {
             Block b = world.getBlockAt(x, y, z);

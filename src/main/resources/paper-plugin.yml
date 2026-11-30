@@ -3,27 +3,12 @@ version: '${project.version}'
 main: cz.realmshift.Realmshift
 bootstrapper: cz.realmshift.RealmshiftBootstrap
 api-version: '26.3'
-description: Realms as their own dimensions - the Farlands, the Great Sea, the Amplified, the Mist and the Underworld
+description: The overworld corrupts from 75,000 blocks on (Amplified, Mist, Great Sea, Far Lands, ... the Void) and the Underworld lies below the nether
 authors: [ filip ]
 load: POSTWORLD
 
 # Commands are registered in code (Brigadier).
 permissions:
-  realmshift.use:
-    description: Use /realm
-    default: true
-  realmshift.realm.farlands:
-    default: true
-  realmshift.realm.great_sea:
-    default: true
-  realmshift.realm.amplified:
-    default: true
-  realmshift.realm.mist:
-    default: true
-  realmshift.realm.underworld:
-    default: true
-  realmshift.bypass-cooldown:
-    default: op
   realmshift.msg.bypass:
     description: Can still use /msg, /tell and /w
     default: op
@@ -33,6 +18,9 @@ permissions:
   realmshift.deathban.bypass:
     description: Never banned for running out of lives
     default: false
+  realmshift.underworld.bypass:
+    description: Can break and place blocks in the Underworld
+    default: false
   realmshift.admin:
-    description: /realmshift (reload, setspawn, resetspawn, arrival, send, preview, lives, unban)
+    description: /realmshift (reload, zone, goto, preview, lives, unban)
     default: op

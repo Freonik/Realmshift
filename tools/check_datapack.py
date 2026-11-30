@@ -17,6 +17,7 @@ PACK = None
 VANILLA = None
 OLD = False  # 26.2 format
 problems = []
+COPIES = ('amplified', 'mist', 'great_sea', 'farlands')
 
 
 def exists(base, ident, folder):
@@ -157,20 +158,26 @@ def check_pack():
                 for k in ('temperature', 'humidity', 'continentalness', 'erosion', 'weirdness', 'depth', 'offset'):
                     if k not in e['parameters']:
                         problems.append(f'{rel}: {e["biome"]} has no {k}')
+                    else:
+                        v = e['parameters'][k]
+                        for x in (v if isinstance(v, list) else [v]):
+                            if not -2.0 <= x <= 2.0:
+                                problems.append(f'{rel}: {e["biome"]} {k} {x} is outside -2..2')
             if 'preset' in src and not resolve(src['preset'], 'worldgen/multi_noise_biome_source_parameter_list'):
                 problems.append(f'{rel}: biome preset {src["preset"]} does not exist')
         elif '/dimension_type/' in '/' + rel:
             t = data
             if t['height'] % 16 or t['min_y'] % 16 or t['logical_height'] > t['height']:
                 problems.append(f'{rel}: bad height/min_y/logical_height')
-        # no file of ours may still point at a vanilla overworld terrain function (it would share its terrain)
-        if '/worldgen/' in '/' + rel and 'material_rule' not in rel:
+        # no copy of the vanilla terrain may still point at a vanilla overworld terrain function (it would share
+        # its terrain with the vanilla world)
+        if any(rel.startswith(f'realmshift/worldgen/density_function/{c}/') for c in COPIES):
             for key, s in refs(data):
                 if s.startswith('minecraft:overworld/') or s.startswith('minecraft:overworld_amplified/'):
                     problems.append(f'{rel}: still uses the vanilla {s}')
     # Minecraft's feature order check: within one dimension, the biomes' features (flattened over the steps) must
     # never be listed in contradicting orders
-    for f in sorted(glob.glob(os.path.join(data_dir, 'realmshift', 'dimension', '*.json'))):
+    for f in sorted(glob.glob(os.path.join(data_dir, '*', 'dimension', '*.json'))):
         with open(f) as h:
             src = json.load(h)['generator']['biome_source']
         ids = [e['biome'] for e in src.get('biomes', [])] or ([src['biome']] if 'biome' in src else [])
@@ -198,10 +205,18 @@ def check_pack():
         _s.setrecursionlimit(100000)
         if any(state.get(n) is None and cyclic(n) for n in list(edges)):
             problems.append(f'{os.path.basename(f)}: feature order cycle between its biomes')
-    # the realms the plugin knows must all be in the pack
-    for realm in ('farlands', 'great_sea', 'amplified', 'mist', 'underworld'):
-        if not os.path.isfile(os.path.join(data_dir, 'realmshift', 'dimension', realm + '.json')):
-            problems.append(f'realm {realm} has no dimension')
+    # the pack must change the overworld and the nether
+    for need in ('minecraft/dimension/overworld.json', 'minecraft/dimension/the_nether.json',
+                 'minecraft/dimension_type/the_nether.json', 'minecraft/worldgen/noise_settings/overworld.json',
+                 'minecraft/worldgen/noise_settings/nether.json'):
+        if not os.path.isfile(os.path.join(data_dir, need)):
+            problems.append(f'{need} is missing')
+    # exactly one structure smoothing per terrain
+    for name in ('overworld', 'nether'):
+        with open(os.path.join(data_dir, 'minecraft', 'worldgen', 'noise_settings', name + '.json')) as h:
+            n = json.dumps(json.load(h)['noise_router']['final_density']).count('minecraft:beardifier')
+        if n != 1:
+            problems.append(f'{name}: {n} beardifiers in the final density')
 
 
 

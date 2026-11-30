@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Starts a real Paper server with the freshly built Realmshift.jar, generates a piece of every realm, checks the
-# terrain numbers and leaves the rendered previews in target/previews/<version>. Used by the GitHub Actions build.
+# Starts real Paper servers with the freshly built Realmshift.jar and checks the generated worlds:
+#   1. an existing world: made by a server without the plugin, then started with it (does the corruption reach
+#      worlds that already exist?) - the answer is logged, it doesn't fail the build;
+#   2. a new world: every ring of the overworld, the Underworld below the nether, the server rules.
+# The rendered previews end up in target/previews/<version>. Used by the GitHub Actions build.
 set -euo pipefail
 
 MC_VERSION="${MC_VERSION:-26.3}"
 JAR="$PWD/target/Realmshift.jar"
-DIR="$PWD/target/smoke-$MC_VERSION"
-LOG="$DIR/console.log"
+ROOT="$PWD/target/smoke-$MC_VERSION"
+OUT="$PWD/target/previews/$MC_VERSION"
 
-rm -rf "$DIR"
-mkdir -p "$DIR/plugins"
-cp "$JAR" "$DIR/plugins/"
-cd "$DIR"
-
+rm -rf "$ROOT"
+mkdir -p "$ROOT" "$OUT"
 URL=$(curl -fsSL "https://fill.papermc.io/v3/projects/paper/versions/$MC_VERSION/builds/latest" \
         | jq -r '.downloads."server:default".url // empty')
 if [ -z "$URL" ]; then
@@ -20,10 +20,20 @@ if [ -z "$URL" ]; then
   exit 1
 fi
 echo "Paper: $URL"
-curl -fsSL -o paper.jar "$URL"
+curl -fsSL -o "$ROOT/paper.jar" "$URL"
 
-echo "eula=true" > eula.txt
-cat > server.properties <<'EOF'
+FAILED=0
+# (to stderr and into a file, so a failure inside $(...) counts too)
+fail() { echo "::error::$1" >&2; FAILED=1; touch "$ROOT/failed"; }
+
+PID=
+LOG=
+start_server() {   # start_server <dir>: starts a server there (console on fd 3)
+  local dir=$1
+  mkdir -p "$dir"
+  cd "$dir"
+  echo "eula=true" > eula.txt
+  cat > server.properties <<'EOF'
 view-distance=3
 simulation-distance=3
 spawn-protection=0
@@ -31,12 +41,19 @@ online-mode=false
 server-port=25599
 level-seed=20261129
 EOF
-
-mkfifo console.in
-java -Xms2G -Xmx3G -jar paper.jar --nogui < console.in > "$LOG" 2>&1 &
-PID=$!
-exec 3> console.in
-
+  LOG="$dir/console.log"
+  rm -f console.in
+  mkfifo console.in
+  java -Xms2G -Xmx3G -jar "$ROOT/paper.jar" --nogui < console.in >> "$LOG" 2>&1 &
+  PID=$!
+  exec 3> console.in
+}
+stop_server() {
+  echo "stop" >&3 2>/dev/null || true
+  for _ in $(seq 1 120); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
+  kill -9 "$PID" 2>/dev/null || true
+  exec 3>&- 2>/dev/null || true
+}
 wait_for() {   # wait_for <pattern> <seconds>
   for _ in $(seq 1 "$2"); do
     if grep -q -- "$1" "$LOG"; then return 0; fi
@@ -45,164 +62,169 @@ wait_for() {   # wait_for <pattern> <seconds>
   done
   return 1
 }
+cmd() { echo "$1" >&3; }
 
-FAILED=0
-# (to stderr and into a file, so a failure inside $(...) counts too)
-fail() { echo "::error::$1" >&2; FAILED=1; touch "$DIR/failed"; }
+# preview <world> <radius> <x> <z> -> renders it and waits; the numbers are read with st
+preview() {
+  cmd "realmshift preview $1 $2 $3 $4"
+  local line="Preview of $1 written"
+  { [ "$3" = 0 ] && [ "$4" = 0 ]; } || line="Preview of $1 at $3 $4 written"
+  wait_for "$line" 900 || fail "the preview of the $1 at $3 $4 wasn't written"
+}
+# st <world> <x> <z> <name> -> the number after "<name> " in that preview's line
+st() {
+  local line="Preview of $1 written: "
+  { [ "$2" = 0 ] && [ "$3" = 0 ]; } || line="Preview of $1 at $2 $3 written: "
+  grep -o "$line.*" "$LOG" | tail -1 | grep -oE "$4 -?[0-9]+" | grep -oE -- '-?[0-9]+$' || echo -1
+}
+# check <dimension> <x> <y> <z> <biome or #tag> <label>: is that biome there (the chunk is force-loaded first)
+check_biome() {
+  cmd "execute in $1 run forceload add $2 $4"
+  sleep 3
+  cmd "execute in $1 if biome $2 $3 $4 $5 run say BIOME_OK_$6"
+  wait_for "BIOME_OK_$6" 30
+}
 
-# stat <realm> <name> -> the number after "<name> " in that realm's preview line
-stat() { grep -o "Preview of $1 written: .*" "$LOG" | tail -1 | grep -oE "$2 -?[0-9]+" | grep -oE -- '-?[0-9]+$'; }
-# rstat <realm> <x> <name> -> the same for a preview at x 0
-rstat() { grep -o "Preview of $1 at $2 0 written: .*" "$LOG" | tail -1 | grep -oE "$3 -?[0-9]+" | grep -oE -- '-?[0-9]+$'; }
-# ring <realm> <x> -> render a small preview at x 0 and wait for it
-ring() {
-  echo "realmshift preview $1 64 $2 0" >&3
-  wait_for "Preview of $1 at $2 0 written" 600 || fail "the preview of $1 at $2 0 wasn't written"
-}
-# biome_at <realm> <x> <y> <biome> -> is that biome there (the chunk is force-loaded first)
-biome_at() {
-  echo "execute in realmshift:$1 run forceload add $2 0" >&3
-  sleep 4
-  echo "execute in realmshift:$1 if biome $2 $3 0 $4 run say BIOME_OK_$1_$2" >&3
-  wait_for "BIOME_OK_$1_$2" 20 || fail "no $4 in $1 at $2 $3 0"
-}
-# find <realm> <biome> -> "x z" of the nearest such biome (empty when there is none), also checked
-find_biome() {
-  echo "execute in realmshift:$1 run locate biome $2" >&3
-  if wait_for "nearest $2 is at" 120; then
-    grep -o "nearest $2 is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/'
+# ---------------------------------------------------------------- 1. an existing world
+
+EXISTING="$ROOT/existing"
+start_server "$EXISTING"
+if wait_for 'Done (' 900; then
+  stop_server
+  mkdir -p "$EXISTING/plugins"
+  cp "$JAR" "$EXISTING/plugins/"
+  mv "$EXISTING/console.log" "$EXISTING/console-vanilla.log"
+  start_server "$EXISTING"
+  if wait_for 'Done (' 900; then
+    sleep 2
+    R1=no; R2=no
+    check_biome minecraft:overworld 81000 100 0 realmshift:red_plains existing_red && R1=yes
+    check_biome minecraft:the_nether 0 -60 0 realmshift:underworld existing_under && R2=yes
+    preview overworld 32 93500 0
+    echo "EXISTING WORLD: overworld biomes $R1, underworld biome $R2, void ring $(st overworld 93500 0 void)% void $(st overworld 93500 0 water)% water"
+    echo "::notice::Existing world: corrupted biomes $R1, Underworld $R2, Void ring $(st overworld 93500 0 void)% empty"
+    grep -n 'Realmshift\|realmshift' "$LOG" | tail -20 || true
   else
-    fail "no $2 in $1 (locate found nothing)"
+    fail "the existing world didn't start with Realmshift"
   fi
-}
-# region <realm> <biome> -> preview around the nearest such biome; prints its x (rstat key) or nothing
-region() {
-  local xz x z
-  xz=$(find_biome "$1" "$2")
-  [ -n "$xz" ] || return 0
-  read -r x z <<< "$xz"
-  echo "realmshift preview $1 48 $x $z" >&3
-  wait_for "Preview of $1 at $x $z written" 600 || fail "the preview of $1 at $x $z wasn't written"
-  echo "$x $z"
-}
-# zstat <realm> <x> <z> <name>
-zstat() { grep -o "Preview of $1 at $2 $3 written: .*" "$LOG" | tail -1 | grep -oE "$4 -?[0-9]+" | grep -oE -- '-?[0-9]+$'; }
+  stop_server
+else
+  fail "the vanilla server didn't start"
+  stop_server
+fi
+cp "$EXISTING/console.log" "$OUT/console-existing.log" 2>/dev/null || true
 
-REALMS="farlands great_sea amplified mist underworld"
+# ---------------------------------------------------------------- 2. a new world
+
+DIR="$ROOT/new"
+mkdir -p "$DIR/plugins"
+cp "$JAR" "$DIR/plugins/"
+start_server "$DIR"
+
+# middle of every ring (x, at z 0)
+declare -A MID=(
+  [amplified]=75500 [mist]=76500 [great_sea]=77500 [classic]=78750 [flowery_plains]=80000 [red_plains]=81000
+  [wavy_lands]=82000 [midnight_forest]=83000 [rainbow_forest]=84000 [ravager_desert]=85000 [spikes]=86000
+  [floating]=87000 [sand]=88000 [chunks]=89000 [fabric]=90000 [decay]=91000 [furtherlands]=92000
+  [voidlands]=93500)
+RINGS="amplified mist great_sea classic flowery_plains red_plains wavy_lands midnight_forest rainbow_forest
+  ravager_desert spikes floating sand chunks fabric decay furtherlands voidlands"
+r() { st overworld "${MID[$1]}" 0 "$2"; }
 
 if ! wait_for 'Done (' 900; then
-  fail "The server didn't finish starting"
+  fail "The server didn't start"
 else
-  grep -q '\[Realmshift\] Loaded 5/5 realms' "$LOG" || fail "Not all 5 realms are loaded"
-  echo "datapack list enabled" >&3
+  grep -q '\[Realmshift\] Corrupted rings from 75000 blocks, the Void from 92500; the Underworld below the nether (y -128 to 0)' "$LOG" \
+    || fail "Realmshift didn't report the rings and the Underworld"
+  cmd "datapack list enabled"
   wait_for 'enabled.*realmshift' 20 || fail "the Realmshift datapack isn't enabled"
-  echo "realm list" >&3
-  sleep 2
 
-  for r in $REALMS; do
-    echo "realmshift preview $r 160" >&3
-    if ! wait_for "Preview of $r written" 900; then
-      fail "the preview of $r wasn't written"
-      continue
-    fi
-    echo "realmshift arrival $r" >&3
-    wait_for "Arrival point of $r set to -\?[0-9]* -\?[0-9]* -\?[0-9]*" 300 || fail "no arrival point found in $r"
-    if grep -q "Arrival point of $r set to .*built a platform" "$LOG"; then
-      fail "no safe ground near the centre of $r (a platform was built)"
-    fi
+  # the normal world around the spawn
+  preview overworld 96 0 0
+  [ "$(st overworld 0 0 land)" -ge 30 ] || fail "the world around the spawn has little land ($(st overworld 0 0 land)%)"
+  check_biome minecraft:overworld 74000 70 0 '#minecraft:is_overworld' vanilla_74000 || fail "not vanilla at 74000"
+
+  for z in $RINGS; do preview overworld 64 "${MID[$z]}" 0; done
+  # what each ring must look like
+  [ "$(r amplified max)" -ge 170 ] || fail "the Amplified isn't amplified (max $(r amplified max))"
+  [ "$(r amplified water)" -le 25 ] || fail "the Amplified is mostly water ($(r amplified water)%)"
+  [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
+  [ "$(r great_sea water)" -ge 55 ] || fail "the Great Sea isn't mostly sea ($(r great_sea water)% water)"
+  [ "$(r classic max)" -ge 200 ] || fail "the Far Lands walls don't rise high (max $(r classic max))"
+  [ "$(r wavy_lands max)" -ge 150 ] || fail "the Wavy Lands have no waves (max $(r wavy_lands max))"
+  [ "$(r spikes max)" -ge 180 ] || fail "the Spikes don't rise (max $(r spikes max))"
+  [ "$(r floating max)" -ge 140 ] || fail "no floating islands (max $(r floating max))"
+  [ "$(r sand max)" -ge 200 ] || fail "the Sand Far Lands have no walls (max $(r sand max))"
+  [ "$(r chunks max)" -ge 110 ] || fail "the Chunks have no columns (max $(r chunks max))"
+  [ "$(r decay land)" -ge 50 ] || fail "the Decay is gone ($(r decay land)% land)"
+  [ "$(r furtherlands max)" -ge 140 ] || fail "the Furtherlands have no columns (max $(r furtherlands max))"
+  [ "$(r voidlands void)" -ge 50 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
+  # the far rings are dry: no sea fills them below y 63
+  for z in flowery_plains red_plains wavy_lands chunks fabric decay furtherlands voidlands; do
+    [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"
   done
 
-  # what each realm must look like
-  [ "$(stat great_sea water)" -ge 55 ] || fail "the Great Sea isn't mostly sea ($(stat great_sea water)% water)"
-  [ "$(stat great_sea land)" -ge 1 ] || fail "the Great Sea has no islands"
-  [ "$(stat farlands max)" -ge 230 ] || fail "the Farlands walls don't rise high (max $(stat farlands max))"
-  [ "$(stat amplified max)" -ge 200 ] || fail "the Amplified isn't amplified (max $(stat amplified max))"
-  [ "$(stat amplified avg)" -ge 95 ] || fail "the Amplified is mostly lowland (average height $(stat amplified avg))"
-  [ "$(stat amplified water)" -le 25 ] || fail "the Amplified is mostly water ($(stat amplified water)%)"
-  [ "$(stat farlands land)" -ge 60 ] || fail "the Farlands are mostly water ($(stat farlands land)% land)"
-  [ "$(stat mist land)" -ge 50 ] || fail "the Mist is mostly water ($(stat mist land)% land)"
-  [ "$(stat mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(stat mist snow)% snow and ice)"
-  # the zones are rings: 0-1500 classic, then 700 blocks each; check the middle of each ring
-    for x in 1850 2550 3250 3950 4650 5350 6050 6750 7450 8150 8850 9550 10250 11800; do ring farlands $x; done
-    [ "$(rstat farlands 3250 max)" -ge 150 ] || fail "the Wavy Lands have no waves (max $(rstat farlands 3250 max))"
-    [ "$(rstat farlands 6050 max)" -ge 180 ] || fail "the Spikes don't rise (max $(rstat farlands 6050 max))"
-    [ "$(rstat farlands 6750 max)" -ge 140 ] || fail "no floating islands (max $(rstat farlands 6750 max))"
-    [ "$(rstat farlands 7450 max)" -ge 200 ] || fail "the Sand Farlands have no walls (max $(rstat farlands 7450 max))"
-    [ "$(rstat farlands 8150 max)" -ge 110 ] || fail "the Chunks have no columns (max $(rstat farlands 8150 max))"
-    [ "$(rstat farlands 9550 land)" -ge 50 ] || fail "the Decay is gone ($(rstat farlands 9550 land)% land)"
-    [ "$(rstat farlands 10250 max)" -ge 140 ] || fail "the Furtherlands have no columns (max $(rstat farlands 10250 max))"
-    [ "$(rstat farlands 11800 void)" -ge 50 ] || fail "the Voidlands aren't empty ($(rstat farlands 11800 void)% void)"
-    biome_at farlands 1850 100 realmshift:flowery_plains
-    biome_at farlands 2550 100 realmshift:red_plains
-    biome_at farlands 3250 100 realmshift:wavy_lands
-    biome_at farlands 3950 100 realmshift:midnight_forest
-    biome_at farlands 4650 100 realmshift:rainbow_forest
-    biome_at farlands 5350 100 realmshift:ravager_desert
-    biome_at farlands 6050 100 realmshift:spikes
-    biome_at farlands 6750 100 minecraft:cherry_grove
-    biome_at farlands 7450 100 realmshift:sand
-    biome_at farlands 8150 100 minecraft:meadow
-    biome_at farlands 8850 100 realmshift:fabric
-    biome_at farlands 9550 100 realmshift:decay
-    biome_at farlands 10250 100 realmshift:furtherlands
-    biome_at farlands 11800 100 realmshift:voidlands
-    # a border: the classic walls blending into the Flowery Plains
-    echo "realmshift preview farlands 96 1500 0" >&3
-    wait_for "Preview of farlands at 1500 0 written" 600 || fail "the preview of the first border wasn't written"
-  [ "$(stat underworld max)" -le 255 ] || fail "the Underworld floor is above its roof"
-  if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi
-  UC=$(stat underworld solid-in-cut)
-  { [ "$UC" -ge 20 ] && [ "$UC" -le 92 ]; } || fail "the Underworld isn't a cave world ($UC% solid in the cut)"
+  # the biomes of each ring
+  check_biome minecraft:overworld 75500 100 0 '#minecraft:is_overworld' amplified || fail "no vanilla biome in the Amplified"
+  check_biome minecraft:overworld 76500 100 0 '#realmshift:mist' mist || fail "no Mist biome in the Mist"
+  check_biome minecraft:overworld 77500 40 0 '#minecraft:is_overworld' great_sea || fail "no vanilla biome in the Great Sea"
+  check_biome minecraft:overworld 78750 100 0 '#minecraft:is_overworld' classic || fail "no vanilla biome in the Far Lands"
+  for z in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest ravager_desert spikes sand fabric decay \
+           furtherlands voidlands; do
+    check_biome minecraft:overworld "${MID[$z]}" 100 0 "realmshift:$z" "$z" || fail "no $z at ${MID[$z]}"
+  done
+  check_biome minecraft:overworld 87000 100 0 minecraft:cherry_grove floating || fail "no cherry grove in the floating ring"
+  check_biome minecraft:overworld 89000 100 0 minecraft:meadow chunks || fail "no meadow in the Chunks"
+  # the first border: vanilla blending into the Amplified
+  preview overworld 96 75000 0
 
-  # players arrive in the classic Far Lands
-  read -r AX AY AZ < <(grep -o "Arrival point of farlands set to -\?[0-9]* -\?[0-9]* -\?[0-9]*" "$LOG" | tail -1 | grep -oE -- '-?[0-9]+ -?[0-9]+ -?[0-9]+$')
-  echo "execute in realmshift:farlands run forceload add $AX $AZ" >&3
-  sleep 4
-  echo "execute in realmshift:farlands if biome $AX $AY $AZ #realmshift:classic_farlands run say CLASSIC_ARRIVAL_OK" >&3
-  wait_for 'CLASSIC_ARRIVAL_OK' 20 || fail "players don't arrive in the classic Far Lands ($AX $AY $AZ)"
+  # the nether: vanilla above, the Underworld below its floor
+  preview nether 96 0 0
+  [ "$(st nether 0 0 lava)" -ge 3 ] || fail "the nether lost its lava sea ($(st nether 0 0 lava)% lava)"
+  preview underworld 96 0 0
+  [ "$(st underworld 0 0 lava)" -le 1 ] || fail "lava floods the Underworld ($(st underworld 0 0 lava)%)"
+  [ "$(st underworld 0 0 max)" -le -10 ] || fail "the Underworld's floors reach the nether ($(st underworld 0 0 max))"
+  [ "$(st underworld 0 0 min)" -ge -128 ] || fail "the Underworld has no floor"
+  check_biome minecraft:the_nether 0 -60 0 realmshift:underworld underworld || fail "the Underworld biome isn't there"
+  check_biome minecraft:the_nether 0 64 0 '#minecraft:is_nether' nether || fail "no nether biome above the Underworld"
+  cmd "execute in minecraft:the_nether if block 0 0 0 minecraft:bedrock if block 0 -128 0 minecraft:bedrock run say BEDROCK_OK"
+  wait_for 'BEDROCK_OK' 20 || fail "no bedrock between the nether and the Underworld, or at its bottom"
+  if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi
+
   grep -q '\[Realmshift\] SMP rules on: 2 lives, ban 48 h, mob caps 5/2, no vaults, chat within 52 blocks, deaths nearby only, hidden advancements, no private messages' "$LOG" || fail "the SMP rules aren't on"
   # trial chambers lose their vaults when their chunks load
-  echo "execute in minecraft:overworld run locate structure minecraft:trial_chambers" >&3
+  cmd "execute in minecraft:overworld run locate structure minecraft:trial_chambers"
   if wait_for "nearest minecraft:trial_chambers is at" 180; then
     read -r TX TZ < <(grep -o "nearest minecraft:trial_chambers is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/')
-    echo "execute in minecraft:overworld run forceload add $((TX - 48)) $((TZ - 48)) $((TX + 48)) $((TZ + 48))" >&3
+    cmd "execute in minecraft:overworld run forceload add $((TX - 48)) $((TZ - 48)) $((TX + 48)) $((TZ + 48))"
     wait_for "Removed [0-9]* vault(s) in chunk" 180 || fail "no vaults were removed around the trial chambers at $TX $TZ"
   else
     fail "no trial chambers found to test the vault removal"
   fi
-  for r in underworld great_sea; do echo "execute in realmshift:$r run forceload add 0 0" >&3; done
-  sleep 10
-  echo "execute in realmshift:underworld if biome 0 60 0 realmshift:underworld run say UNDERWORLD_BIOME_OK" >&3
-  wait_for 'UNDERWORLD_BIOME_OK' 20 || fail "the Underworld biome isn't there"
-  echo "execute in realmshift:great_sea if biome 0 40 0 #minecraft:is_overworld run say SEA_BIOME_OK" >&3
-  wait_for 'SEA_BIOME_OK' 20 || fail "the Great Sea has no overworld biomes"
 fi
+stop_server
 
-echo "stop" >&3 2>/dev/null || true
-for _ in $(seq 1 90); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
-kill -9 "$PID" 2>/dev/null || true
-exec 3>&- 2>/dev/null || true
+for f in "$EXISTING/console.log" "$LOG"; do
+  if grep -nE 'at .*cz\.realmshift\.' "$f"; then
+    fail "An exception went through Realmshift's code"
+  fi
+  if grep -nE '(WARN|ERROR)\]: \[Realmshift\]' "$f"; then
+    fail "Realmshift logged warnings or errors"
+  fi
+  if grep -n "unsafe terrain read.*realmshift" "$f" | head -3; then
+    fail "A Realmshift feature reads terrain outside its chunk (Paper logs it as an error)"
+  fi
+  if grep -niE 'Errors in currently selected datapacks|Failed to (load|parse).*realmshift|realmshift.*(Failed to|No key|Unknown registry|missing)' "$f"; then
+    fail "The datapack has errors"
+  fi
+done
 
-if grep -nE 'at .*cz\.realmshift\.' "$LOG"; then
-  fail "An exception went through Realmshift's code"
-fi
-if grep -nE '(WARN|ERROR)\]: \[Realmshift\]' "$LOG"; then
-  fail "Realmshift logged warnings or errors"
-fi
-if grep -n "unsafe terrain read.*realmshift" "$LOG" | head -3; then
-  fail "A Realmshift feature reads terrain outside its chunk (Paper logs it as an error)"
-fi
-if grep -niE 'Errors in currently selected datapacks|Failed to (load|parse).*realmshift|realmshift.*(Failed to|No key|Unknown registry|missing)' "$LOG"; then
-  fail "The datapack has errors"
-fi
-
-mkdir -p "../previews/$MC_VERSION"
-cp plugins/Realmshift/previews/*.png "../previews/$MC_VERSION/" 2>/dev/null || true
-cp "$LOG" "../previews/$MC_VERSION/console.log"
+cp "$DIR"/plugins/Realmshift/previews/*.png "$OUT/" 2>/dev/null || true
+cp "$LOG" "$OUT/console.log"
 
 echo "----- Realmshift lines -----"
 grep -n 'Realmshift\|realmshift' "$LOG" | head -80 || true
-[ -f "$DIR/failed" ] && FAILED=1
+[ -f "$ROOT/failed" ] && FAILED=1
 if [ "$FAILED" -ne 0 ]; then
   echo "----- full console (last 300 lines) -----"
   tail -300 "$LOG"

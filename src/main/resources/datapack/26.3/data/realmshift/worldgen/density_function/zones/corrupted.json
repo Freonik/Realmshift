@@ -1,0 +1,1722 @@
+{
+  "type": "minecraft:interpolated",
+  "cell_size_xz": 4,
+  "cell_size_y": 8,
+  "input": {
+    "type": "minecraft:interval_select",
+    "input": "realmshift:zones/distance",
+    "thresholds": [
+      74900
+    ],
+    "functions": [
+      0.0,
+      {
+        "type": "minecraft:interval_select",
+        "input": "realmshift:zones/distance",
+        "thresholds": [
+          75975.0,
+          76025.0,
+          76975.0,
+          77025.0,
+          77975.0,
+          78025.0,
+          79475.0,
+          79525.0,
+          80475.0,
+          80525.0,
+          81475.0,
+          81525.0,
+          82475.0,
+          82525.0,
+          83475.0,
+          83525.0,
+          84475.0,
+          84525.0,
+          85475.0,
+          85525.0,
+          86475.0,
+          86525.0,
+          87475.0,
+          87525.0,
+          88475.0,
+          88525.0,
+          89475.0,
+          89525.0,
+          90475.0,
+          90525.0,
+          91475.0,
+          91525.0,
+          92475.0,
+          92525.0
+        ],
+        "functions": [
+          {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:squeeze",
+              "input": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:blend_density",
+                  "input": {
+                    "type": "minecraft:lerp",
+                    "alpha": {
+                      "type": "minecraft:gradient",
+                      "axis": "y",
+                      "from_coordinate": -64,
+                      "from_value": 0.0,
+                      "to_coordinate": -40,
+                      "to_value": 1.0
+                    },
+                    "first": 0.4,
+                    "second": {
+                      "type": "minecraft:lerp",
+                      "alpha": {
+                        "type": "minecraft:gradient",
+                        "axis": "y",
+                        "from_coordinate": 304,
+                        "from_value": 1.0,
+                        "to_coordinate": 320,
+                        "to_value": 0.0
+                      },
+                      "first": -0.078125,
+                      "second": {
+                        "type": "minecraft:range_choice",
+                        "input": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                        "max_exclusive": 1.5625,
+                        "min_inclusive": -1000000.0,
+                        "when_in_range": {
+                          "type": "minecraft:min",
+                          "left": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                          "right": {
+                            "type": "minecraft:mul",
+                            "left": "realmshift:amplified/overworld/caves/entrances",
+                            "right": 5.0
+                          }
+                        },
+                        "when_out_of_range": {
+                          "type": "minecraft:max",
+                          "left": {
+                            "type": "minecraft:min",
+                            "left": {
+                              "type": "minecraft:min",
+                              "left": {
+                                "type": "minecraft:add",
+                                "left": {
+                                  "type": "minecraft:mul",
+                                  "left": {
+                                    "type": "minecraft:square",
+                                    "input": {
+                                      "type": "minecraft:noise",
+                                      "noise": "realmshift:amplified/cave_layer",
+                                      "xz_scale": 1.0,
+                                      "y_scale": 8.0
+                                    }
+                                  },
+                                  "right": 4.0
+                                },
+                                "right": {
+                                  "type": "minecraft:add",
+                                  "left": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:noise",
+                                        "noise": "realmshift:amplified/cave_cheese",
+                                        "xz_scale": 1.0,
+                                        "y_scale": 0.6666666666666666
+                                      },
+                                      "right": 0.27
+                                    },
+                                    "max": 1.0,
+                                    "min": -1.0
+                                  },
+                                  "right": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:mul",
+                                        "left": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                                        "right": -0.64
+                                      },
+                                      "right": 1.5
+                                    },
+                                    "max": 0.5,
+                                    "min": 0.0
+                                  }
+                                }
+                              },
+                              "right": "realmshift:amplified/overworld/caves/entrances"
+                            },
+                            "right": {
+                              "type": "minecraft:add",
+                              "left": "realmshift:amplified/overworld/caves/spaghetti_2d",
+                              "right": "realmshift:amplified/overworld/caves/spaghetti_roughness_function"
+                            }
+                          },
+                          "right": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:amplified/overworld/caves/pillars",
+                            "max_exclusive": 0.03,
+                            "min_inclusive": -1000000.0,
+                            "when_in_range": -1000000.0,
+                            "when_out_of_range": "realmshift:amplified/overworld/caves/pillars"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "right": 0.64
+              }
+            },
+            "right": "realmshift:amplified/overworld/caves/noodle"
+          },
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:squeeze",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:blend_density",
+                      "input": {
+                        "type": "minecraft:lerp",
+                        "alpha": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": -64,
+                          "from_value": 0.0,
+                          "to_coordinate": -40,
+                          "to_value": 1.0
+                        },
+                        "first": 0.4,
+                        "second": {
+                          "type": "minecraft:lerp",
+                          "alpha": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": 304,
+                            "from_value": 1.0,
+                            "to_coordinate": 320,
+                            "to_value": 0.0
+                          },
+                          "first": -0.078125,
+                          "second": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                            "max_exclusive": 1.5625,
+                            "min_inclusive": -1000000.0,
+                            "when_in_range": {
+                              "type": "minecraft:min",
+                              "left": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                              "right": {
+                                "type": "minecraft:mul",
+                                "left": "realmshift:amplified/overworld/caves/entrances",
+                                "right": 5.0
+                              }
+                            },
+                            "when_out_of_range": {
+                              "type": "minecraft:max",
+                              "left": {
+                                "type": "minecraft:min",
+                                "left": {
+                                  "type": "minecraft:min",
+                                  "left": {
+                                    "type": "minecraft:add",
+                                    "left": {
+                                      "type": "minecraft:mul",
+                                      "left": {
+                                        "type": "minecraft:square",
+                                        "input": {
+                                          "type": "minecraft:noise",
+                                          "noise": "realmshift:amplified/cave_layer",
+                                          "xz_scale": 1.0,
+                                          "y_scale": 8.0
+                                        }
+                                      },
+                                      "right": 4.0
+                                    },
+                                    "right": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:noise",
+                                            "noise": "realmshift:amplified/cave_cheese",
+                                            "xz_scale": 1.0,
+                                            "y_scale": 0.6666666666666666
+                                          },
+                                          "right": 0.27
+                                        },
+                                        "max": 1.0,
+                                        "min": -1.0
+                                      },
+                                      "right": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:mul",
+                                            "left": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                                            "right": -0.64
+                                          },
+                                          "right": 1.5
+                                        },
+                                        "max": 0.5,
+                                        "min": 0.0
+                                      }
+                                    }
+                                  },
+                                  "right": "realmshift:amplified/overworld/caves/entrances"
+                                },
+                                "right": {
+                                  "type": "minecraft:add",
+                                  "left": "realmshift:amplified/overworld/caves/spaghetti_2d",
+                                  "right": "realmshift:amplified/overworld/caves/spaghetti_roughness_function"
+                                }
+                              },
+                              "right": {
+                                "type": "minecraft:range_choice",
+                                "input": "realmshift:amplified/overworld/caves/pillars",
+                                "max_exclusive": 0.03,
+                                "min_inclusive": -1000000.0,
+                                "when_in_range": -1000000.0,
+                                "when_out_of_range": "realmshift:amplified/overworld/caves/pillars"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "right": 0.64
+                  }
+                },
+                "right": "realmshift:amplified/overworld/caves/noodle"
+              },
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 76025.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:squeeze",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:blend_density",
+                      "input": {
+                        "type": "minecraft:lerp",
+                        "alpha": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": -64,
+                          "from_value": 0.0,
+                          "to_coordinate": -40,
+                          "to_value": 1.0
+                        },
+                        "first": 0.1171875,
+                        "second": {
+                          "type": "minecraft:lerp",
+                          "alpha": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": 240,
+                            "from_value": 1.0,
+                            "to_coordinate": 256,
+                            "to_value": 0.0
+                          },
+                          "first": -0.078125,
+                          "second": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:mist/overworld/sloped_cheese",
+                            "max_exclusive": 1.5625,
+                            "min_inclusive": -1000000.0,
+                            "when_in_range": {
+                              "type": "minecraft:min",
+                              "left": "realmshift:mist/overworld/sloped_cheese",
+                              "right": {
+                                "type": "minecraft:mul",
+                                "left": "realmshift:mist/overworld/caves/entrances",
+                                "right": 5.0
+                              }
+                            },
+                            "when_out_of_range": {
+                              "type": "minecraft:max",
+                              "left": {
+                                "type": "minecraft:min",
+                                "left": {
+                                  "type": "minecraft:min",
+                                  "left": {
+                                    "type": "minecraft:add",
+                                    "left": {
+                                      "type": "minecraft:mul",
+                                      "left": {
+                                        "type": "minecraft:square",
+                                        "input": {
+                                          "type": "minecraft:noise",
+                                          "noise": "realmshift:mist/cave_layer",
+                                          "xz_scale": 1.0,
+                                          "y_scale": 8.0
+                                        }
+                                      },
+                                      "right": 4.0
+                                    },
+                                    "right": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:noise",
+                                            "noise": "realmshift:mist/cave_cheese",
+                                            "xz_scale": 1.0,
+                                            "y_scale": 0.6666666666666666
+                                          },
+                                          "right": 0.27
+                                        },
+                                        "max": 1.0,
+                                        "min": -1.0
+                                      },
+                                      "right": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:mul",
+                                            "left": "realmshift:mist/overworld/sloped_cheese",
+                                            "right": -0.64
+                                          },
+                                          "right": 1.5
+                                        },
+                                        "max": 0.5,
+                                        "min": 0.0
+                                      }
+                                    }
+                                  },
+                                  "right": "realmshift:mist/overworld/caves/entrances"
+                                },
+                                "right": {
+                                  "type": "minecraft:add",
+                                  "left": "realmshift:mist/overworld/caves/spaghetti_2d",
+                                  "right": "realmshift:mist/overworld/caves/spaghetti_roughness_function"
+                                }
+                              },
+                              "right": {
+                                "type": "minecraft:range_choice",
+                                "input": "realmshift:mist/overworld/caves/pillars",
+                                "max_exclusive": 0.03,
+                                "min_inclusive": -1000000.0,
+                                "when_in_range": -1000000.0,
+                                "when_out_of_range": "realmshift:mist/overworld/caves/pillars"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "right": 0.64
+                  }
+                },
+                "right": "realmshift:mist/overworld/caves/noodle"
+              },
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 75975.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:squeeze",
+              "input": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:blend_density",
+                  "input": {
+                    "type": "minecraft:lerp",
+                    "alpha": {
+                      "type": "minecraft:gradient",
+                      "axis": "y",
+                      "from_coordinate": -64,
+                      "from_value": 0.0,
+                      "to_coordinate": -40,
+                      "to_value": 1.0
+                    },
+                    "first": 0.1171875,
+                    "second": {
+                      "type": "minecraft:lerp",
+                      "alpha": {
+                        "type": "minecraft:gradient",
+                        "axis": "y",
+                        "from_coordinate": 240,
+                        "from_value": 1.0,
+                        "to_coordinate": 256,
+                        "to_value": 0.0
+                      },
+                      "first": -0.078125,
+                      "second": {
+                        "type": "minecraft:range_choice",
+                        "input": "realmshift:mist/overworld/sloped_cheese",
+                        "max_exclusive": 1.5625,
+                        "min_inclusive": -1000000.0,
+                        "when_in_range": {
+                          "type": "minecraft:min",
+                          "left": "realmshift:mist/overworld/sloped_cheese",
+                          "right": {
+                            "type": "minecraft:mul",
+                            "left": "realmshift:mist/overworld/caves/entrances",
+                            "right": 5.0
+                          }
+                        },
+                        "when_out_of_range": {
+                          "type": "minecraft:max",
+                          "left": {
+                            "type": "minecraft:min",
+                            "left": {
+                              "type": "minecraft:min",
+                              "left": {
+                                "type": "minecraft:add",
+                                "left": {
+                                  "type": "minecraft:mul",
+                                  "left": {
+                                    "type": "minecraft:square",
+                                    "input": {
+                                      "type": "minecraft:noise",
+                                      "noise": "realmshift:mist/cave_layer",
+                                      "xz_scale": 1.0,
+                                      "y_scale": 8.0
+                                    }
+                                  },
+                                  "right": 4.0
+                                },
+                                "right": {
+                                  "type": "minecraft:add",
+                                  "left": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:noise",
+                                        "noise": "realmshift:mist/cave_cheese",
+                                        "xz_scale": 1.0,
+                                        "y_scale": 0.6666666666666666
+                                      },
+                                      "right": 0.27
+                                    },
+                                    "max": 1.0,
+                                    "min": -1.0
+                                  },
+                                  "right": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:mul",
+                                        "left": "realmshift:mist/overworld/sloped_cheese",
+                                        "right": -0.64
+                                      },
+                                      "right": 1.5
+                                    },
+                                    "max": 0.5,
+                                    "min": 0.0
+                                  }
+                                }
+                              },
+                              "right": "realmshift:mist/overworld/caves/entrances"
+                            },
+                            "right": {
+                              "type": "minecraft:add",
+                              "left": "realmshift:mist/overworld/caves/spaghetti_2d",
+                              "right": "realmshift:mist/overworld/caves/spaghetti_roughness_function"
+                            }
+                          },
+                          "right": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:mist/overworld/caves/pillars",
+                            "max_exclusive": 0.03,
+                            "min_inclusive": -1000000.0,
+                            "when_in_range": -1000000.0,
+                            "when_out_of_range": "realmshift:mist/overworld/caves/pillars"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "right": 0.64
+              }
+            },
+            "right": "realmshift:mist/overworld/caves/noodle"
+          },
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:squeeze",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:blend_density",
+                      "input": {
+                        "type": "minecraft:lerp",
+                        "alpha": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": -64,
+                          "from_value": 0.0,
+                          "to_coordinate": -40,
+                          "to_value": 1.0
+                        },
+                        "first": 0.1171875,
+                        "second": {
+                          "type": "minecraft:lerp",
+                          "alpha": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": 240,
+                            "from_value": 1.0,
+                            "to_coordinate": 256,
+                            "to_value": 0.0
+                          },
+                          "first": -0.078125,
+                          "second": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:mist/overworld/sloped_cheese",
+                            "max_exclusive": 1.5625,
+                            "min_inclusive": -1000000.0,
+                            "when_in_range": {
+                              "type": "minecraft:min",
+                              "left": "realmshift:mist/overworld/sloped_cheese",
+                              "right": {
+                                "type": "minecraft:mul",
+                                "left": "realmshift:mist/overworld/caves/entrances",
+                                "right": 5.0
+                              }
+                            },
+                            "when_out_of_range": {
+                              "type": "minecraft:max",
+                              "left": {
+                                "type": "minecraft:min",
+                                "left": {
+                                  "type": "minecraft:min",
+                                  "left": {
+                                    "type": "minecraft:add",
+                                    "left": {
+                                      "type": "minecraft:mul",
+                                      "left": {
+                                        "type": "minecraft:square",
+                                        "input": {
+                                          "type": "minecraft:noise",
+                                          "noise": "realmshift:mist/cave_layer",
+                                          "xz_scale": 1.0,
+                                          "y_scale": 8.0
+                                        }
+                                      },
+                                      "right": 4.0
+                                    },
+                                    "right": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:noise",
+                                            "noise": "realmshift:mist/cave_cheese",
+                                            "xz_scale": 1.0,
+                                            "y_scale": 0.6666666666666666
+                                          },
+                                          "right": 0.27
+                                        },
+                                        "max": 1.0,
+                                        "min": -1.0
+                                      },
+                                      "right": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:mul",
+                                            "left": "realmshift:mist/overworld/sloped_cheese",
+                                            "right": -0.64
+                                          },
+                                          "right": 1.5
+                                        },
+                                        "max": 0.5,
+                                        "min": 0.0
+                                      }
+                                    }
+                                  },
+                                  "right": "realmshift:mist/overworld/caves/entrances"
+                                },
+                                "right": {
+                                  "type": "minecraft:add",
+                                  "left": "realmshift:mist/overworld/caves/spaghetti_2d",
+                                  "right": "realmshift:mist/overworld/caves/spaghetti_roughness_function"
+                                }
+                              },
+                              "right": {
+                                "type": "minecraft:range_choice",
+                                "input": "realmshift:mist/overworld/caves/pillars",
+                                "max_exclusive": 0.03,
+                                "min_inclusive": -1000000.0,
+                                "when_in_range": -1000000.0,
+                                "when_out_of_range": "realmshift:mist/overworld/caves/pillars"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "right": 0.64
+                  }
+                },
+                "right": "realmshift:mist/overworld/caves/noodle"
+              },
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 77025.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:squeeze",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:blend_density",
+                      "input": {
+                        "type": "minecraft:lerp",
+                        "alpha": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": -64,
+                          "from_value": 0.0,
+                          "to_coordinate": -40,
+                          "to_value": 1.0
+                        },
+                        "first": 0.1171875,
+                        "second": {
+                          "type": "minecraft:lerp",
+                          "alpha": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": 240,
+                            "from_value": 1.0,
+                            "to_coordinate": 256,
+                            "to_value": 0.0
+                          },
+                          "first": -0.078125,
+                          "second": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:great_sea/overworld/sloped_cheese",
+                            "max_exclusive": 1.5625,
+                            "min_inclusive": -1000000.0,
+                            "when_in_range": {
+                              "type": "minecraft:min",
+                              "left": "realmshift:great_sea/overworld/sloped_cheese",
+                              "right": {
+                                "type": "minecraft:mul",
+                                "left": "realmshift:great_sea/overworld/caves/entrances",
+                                "right": 5.0
+                              }
+                            },
+                            "when_out_of_range": {
+                              "type": "minecraft:max",
+                              "left": {
+                                "type": "minecraft:min",
+                                "left": {
+                                  "type": "minecraft:min",
+                                  "left": {
+                                    "type": "minecraft:add",
+                                    "left": {
+                                      "type": "minecraft:mul",
+                                      "left": {
+                                        "type": "minecraft:square",
+                                        "input": {
+                                          "type": "minecraft:noise",
+                                          "noise": "realmshift:great_sea/cave_layer",
+                                          "xz_scale": 1.0,
+                                          "y_scale": 8.0
+                                        }
+                                      },
+                                      "right": 4.0
+                                    },
+                                    "right": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:noise",
+                                            "noise": "realmshift:great_sea/cave_cheese",
+                                            "xz_scale": 1.0,
+                                            "y_scale": 0.6666666666666666
+                                          },
+                                          "right": 0.27
+                                        },
+                                        "max": 1.0,
+                                        "min": -1.0
+                                      },
+                                      "right": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:mul",
+                                            "left": "realmshift:great_sea/overworld/sloped_cheese",
+                                            "right": -0.64
+                                          },
+                                          "right": 1.5
+                                        },
+                                        "max": 0.5,
+                                        "min": 0.0
+                                      }
+                                    }
+                                  },
+                                  "right": "realmshift:great_sea/overworld/caves/entrances"
+                                },
+                                "right": {
+                                  "type": "minecraft:add",
+                                  "left": "realmshift:great_sea/overworld/caves/spaghetti_2d",
+                                  "right": "realmshift:great_sea/overworld/caves/spaghetti_roughness_function"
+                                }
+                              },
+                              "right": {
+                                "type": "minecraft:range_choice",
+                                "input": "realmshift:great_sea/overworld/caves/pillars",
+                                "max_exclusive": 0.03,
+                                "min_inclusive": -1000000.0,
+                                "when_in_range": -1000000.0,
+                                "when_out_of_range": "realmshift:great_sea/overworld/caves/pillars"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "right": 0.64
+                  }
+                },
+                "right": "realmshift:great_sea/overworld/caves/noodle"
+              },
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 76975.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:squeeze",
+              "input": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:blend_density",
+                  "input": {
+                    "type": "minecraft:lerp",
+                    "alpha": {
+                      "type": "minecraft:gradient",
+                      "axis": "y",
+                      "from_coordinate": -64,
+                      "from_value": 0.0,
+                      "to_coordinate": -40,
+                      "to_value": 1.0
+                    },
+                    "first": 0.1171875,
+                    "second": {
+                      "type": "minecraft:lerp",
+                      "alpha": {
+                        "type": "minecraft:gradient",
+                        "axis": "y",
+                        "from_coordinate": 240,
+                        "from_value": 1.0,
+                        "to_coordinate": 256,
+                        "to_value": 0.0
+                      },
+                      "first": -0.078125,
+                      "second": {
+                        "type": "minecraft:range_choice",
+                        "input": "realmshift:great_sea/overworld/sloped_cheese",
+                        "max_exclusive": 1.5625,
+                        "min_inclusive": -1000000.0,
+                        "when_in_range": {
+                          "type": "minecraft:min",
+                          "left": "realmshift:great_sea/overworld/sloped_cheese",
+                          "right": {
+                            "type": "minecraft:mul",
+                            "left": "realmshift:great_sea/overworld/caves/entrances",
+                            "right": 5.0
+                          }
+                        },
+                        "when_out_of_range": {
+                          "type": "minecraft:max",
+                          "left": {
+                            "type": "minecraft:min",
+                            "left": {
+                              "type": "minecraft:min",
+                              "left": {
+                                "type": "minecraft:add",
+                                "left": {
+                                  "type": "minecraft:mul",
+                                  "left": {
+                                    "type": "minecraft:square",
+                                    "input": {
+                                      "type": "minecraft:noise",
+                                      "noise": "realmshift:great_sea/cave_layer",
+                                      "xz_scale": 1.0,
+                                      "y_scale": 8.0
+                                    }
+                                  },
+                                  "right": 4.0
+                                },
+                                "right": {
+                                  "type": "minecraft:add",
+                                  "left": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:noise",
+                                        "noise": "realmshift:great_sea/cave_cheese",
+                                        "xz_scale": 1.0,
+                                        "y_scale": 0.6666666666666666
+                                      },
+                                      "right": 0.27
+                                    },
+                                    "max": 1.0,
+                                    "min": -1.0
+                                  },
+                                  "right": {
+                                    "type": "minecraft:clamp",
+                                    "input": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:mul",
+                                        "left": "realmshift:great_sea/overworld/sloped_cheese",
+                                        "right": -0.64
+                                      },
+                                      "right": 1.5
+                                    },
+                                    "max": 0.5,
+                                    "min": 0.0
+                                  }
+                                }
+                              },
+                              "right": "realmshift:great_sea/overworld/caves/entrances"
+                            },
+                            "right": {
+                              "type": "minecraft:add",
+                              "left": "realmshift:great_sea/overworld/caves/spaghetti_2d",
+                              "right": "realmshift:great_sea/overworld/caves/spaghetti_roughness_function"
+                            }
+                          },
+                          "right": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:great_sea/overworld/caves/pillars",
+                            "max_exclusive": 0.03,
+                            "min_inclusive": -1000000.0,
+                            "when_in_range": -1000000.0,
+                            "when_out_of_range": "realmshift:great_sea/overworld/caves/pillars"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "right": 0.64
+              }
+            },
+            "right": "realmshift:great_sea/overworld/caves/noodle"
+          },
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:squeeze",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:blend_density",
+                      "input": {
+                        "type": "minecraft:lerp",
+                        "alpha": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": -64,
+                          "from_value": 0.0,
+                          "to_coordinate": -40,
+                          "to_value": 1.0
+                        },
+                        "first": 0.1171875,
+                        "second": {
+                          "type": "minecraft:lerp",
+                          "alpha": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": 240,
+                            "from_value": 1.0,
+                            "to_coordinate": 256,
+                            "to_value": 0.0
+                          },
+                          "first": -0.078125,
+                          "second": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:great_sea/overworld/sloped_cheese",
+                            "max_exclusive": 1.5625,
+                            "min_inclusive": -1000000.0,
+                            "when_in_range": {
+                              "type": "minecraft:min",
+                              "left": "realmshift:great_sea/overworld/sloped_cheese",
+                              "right": {
+                                "type": "minecraft:mul",
+                                "left": "realmshift:great_sea/overworld/caves/entrances",
+                                "right": 5.0
+                              }
+                            },
+                            "when_out_of_range": {
+                              "type": "minecraft:max",
+                              "left": {
+                                "type": "minecraft:min",
+                                "left": {
+                                  "type": "minecraft:min",
+                                  "left": {
+                                    "type": "minecraft:add",
+                                    "left": {
+                                      "type": "minecraft:mul",
+                                      "left": {
+                                        "type": "minecraft:square",
+                                        "input": {
+                                          "type": "minecraft:noise",
+                                          "noise": "realmshift:great_sea/cave_layer",
+                                          "xz_scale": 1.0,
+                                          "y_scale": 8.0
+                                        }
+                                      },
+                                      "right": 4.0
+                                    },
+                                    "right": {
+                                      "type": "minecraft:add",
+                                      "left": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:noise",
+                                            "noise": "realmshift:great_sea/cave_cheese",
+                                            "xz_scale": 1.0,
+                                            "y_scale": 0.6666666666666666
+                                          },
+                                          "right": 0.27
+                                        },
+                                        "max": 1.0,
+                                        "min": -1.0
+                                      },
+                                      "right": {
+                                        "type": "minecraft:clamp",
+                                        "input": {
+                                          "type": "minecraft:add",
+                                          "left": {
+                                            "type": "minecraft:mul",
+                                            "left": "realmshift:great_sea/overworld/sloped_cheese",
+                                            "right": -0.64
+                                          },
+                                          "right": 1.5
+                                        },
+                                        "max": 0.5,
+                                        "min": 0.0
+                                      }
+                                    }
+                                  },
+                                  "right": "realmshift:great_sea/overworld/caves/entrances"
+                                },
+                                "right": {
+                                  "type": "minecraft:add",
+                                  "left": "realmshift:great_sea/overworld/caves/spaghetti_2d",
+                                  "right": "realmshift:great_sea/overworld/caves/spaghetti_roughness_function"
+                                }
+                              },
+                              "right": {
+                                "type": "minecraft:range_choice",
+                                "input": "realmshift:great_sea/overworld/caves/pillars",
+                                "max_exclusive": 0.03,
+                                "min_inclusive": -1000000.0,
+                                "when_in_range": -1000000.0,
+                                "when_out_of_range": "realmshift:great_sea/overworld/caves/pillars"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "right": 0.64
+                  }
+                },
+                "right": "realmshift:great_sea/overworld/caves/noodle"
+              },
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 78025.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/classic",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 77975.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/classic",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/classic",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 79525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/flowery_plains",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 79475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/flowery_plains",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/flowery_plains",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 80525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/red_plains",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 80475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/red_plains",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/red_plains",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 81525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/wavy_lands",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 81475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/wavy_lands",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/wavy_lands",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 82525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/midnight_forest",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 82475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/midnight_forest",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/midnight_forest",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 83525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/rainbow_forest",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 83475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/rainbow_forest",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/rainbow_forest",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 84525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/ravager_desert",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 84475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/ravager_desert",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/ravager_desert",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 85525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/spikes",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 85475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/spikes",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/spikes",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 86525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/floating",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 86475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/floating",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/floating",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 87525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/sand",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 87475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/sand",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/sand",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 88525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/chunks",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 88475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/chunks",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/chunks",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 89525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/fabric",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 89475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/fabric",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/fabric",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 90525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/decay",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 90475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/decay",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/decay",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 91525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/furtherlands",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 91475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/furtherlands",
+          {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/furtherlands",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 92525.0,
+                    "right": "realmshift:zones/distance"
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "realmshift:farlands/zone/voidlands",
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": "realmshift:zones/distance",
+                    "right": 92475.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
+            }
+          },
+          "realmshift:farlands/zone/voidlands"
+        ]
+      }
+    ]
+  }
+}

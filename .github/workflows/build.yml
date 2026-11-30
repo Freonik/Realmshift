@@ -46,7 +46,7 @@ jobs:
           grep -E '^\[ERROR\]' build.log | head -30 | while IFS= read -r line; do echo "::error::${line//%/%25}"; done
           true
 
-      - name: Real Paper 26.3 server with every realm generated
+      - name: Real Paper 26.3 servers (an existing world, a new one) with every ring and the Underworld generated
         run: MC_VERSION=26.3 bash .github/smoke-test.sh
 
       - name: Upload previews and console

@@ -1,9 +1,9 @@
 package cz.realmshift;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.WeatherType;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
@@ -14,14 +14,13 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * What a datapack can't do on its own: in the Far Lands' Midnight Forest and Fabric the light dies (Darkness,
- * so even torches reach less far), and in the Mist it never stops snowing. The snow is
- * per player (the realms share their weather with the main world, so a real storm would reach it too).
+ * What a datapack can't do on its own: in the Midnight Forest and the Fabric the light dies (Darkness, so even
+ * torches reach less far), and in the Mist it never stops snowing. The snow is per player (a real storm would
+ * reach the whole world).
  */
 final class Ambience {
 
     private static final Set<String> DARK_BIOMES = Set.of("midnight_forest", "fabric");
-    private static final NamespacedKey MIST = new NamespacedKey("realmshift", "mist");
 
     private final Plugin plugin;
     private final Set<UUID> snowing = new HashSet<>();
@@ -31,32 +30,22 @@ final class Ambience {
     }
 
     void start() {
-        Bukkit.getScheduler().runTaskTimer(plugin, this::darkness, 40L, 30L);
-        Bukkit.getScheduler().runTaskTimer(plugin, this::snow, 20L, 20L);
+        Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 40L, 20L);
     }
 
-    private void darkness() {
-        for (World world : Bukkit.getWorlds()) {
-            if (Realm.isRealm(world)) {
-                darknessIn(world);
-            }
-        }
+    private static NamespacedKey biome(Player p) {
+        Location l = p.getLocation();
+        return p.getWorld().getBiome(l.getBlockX(), l.getBlockY(), l.getBlockZ()).getKey();
     }
 
-    private void darknessIn(World world) {
-        for (Player p : world.getPlayers()) {
-            NamespacedKey biome = world.getBiome(p.getLocation().getBlockX(), p.getLocation().getBlockY(),
-                    p.getLocation().getBlockZ()).getKey();
-            if (biome.getNamespace().equals("realmshift") && DARK_BIOMES.contains(biome.getKey())) {
+    private void tick() {
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            NamespacedKey biome = biome(p);
+            boolean ours = biome.getNamespace().equals("realmshift");
+            if (ours && DARK_BIOMES.contains(biome.getKey())) {
                 p.addPotionEffect(new PotionEffect(PotionEffectType.DARKNESS, 60, 0, true, false, false));
             }
-        }
-    }
-
-    private void snow() {
-        World mist = Bukkit.getWorld(MIST);
-        for (Player p : Bukkit.getOnlinePlayers()) {
-            boolean inMist = mist != null && p.getWorld().equals(mist);
+            boolean inMist = ours && biome.getKey().startsWith("mist_");
             if (inMist && snowing.add(p.getUniqueId())) {
                 p.setPlayerWeather(WeatherType.DOWNFALL);
             } else if (!inMist && snowing.remove(p.getUniqueId())) {

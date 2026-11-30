@@ -1,18 +1,43 @@
 # Realmshift
 
-A Paper 26.3 plugin that adds five realms to a server, each one a dimension of its own. Players don't need to install anything.
+A Paper 26.3 plugin that changes the normal worlds of a server. Players don't need to install anything.
 
-| Realm | What it is |
+## The overworld corrupts
+
+Up to 75 000 blocks from 0 0 the overworld is vanilla. Behind that it corrupts, ring after ring, in every direction:
+
+| From | Ring |
 |---|---|
-| **The Farlands** | The classic walls around the centre, then the lands behind them: the Flowery Plains, the Red Plains, the Wavy Lands, the Midnight Forest, the Rainbow Forest, the Ravager Desert, then the Far Lands breaking apart: Spikes, Floating islands, Sand, Chunks, the Fabric, Decay, the Furtherlands and the Void. Neighbouring zones blend over about 50 blocks. The zones are rings around the centre: the classic walls up to 1500 blocks, then 700 blocks each, the Void from 10 600 |
-| **The Great Sea** | An endless ocean with islands and archipelagos, deep oceans, monuments and shipwrecks |
-| **The Amplified** | Mountains up to the build limit and deep valleys |
-| **The Mist** | Frozen land under a fog so thick you see 36 blocks, with snowy biomes only, and it always snows |
-| **The Underworld** | Huge deepslate caverns under a bedrock roof, with lava seas, sculk and no daylight |
+| 75 000 | **The Amplified**: mountains up to the build limit and deep valleys |
+| 76 000 | **The Mist**: frozen land under a fog so thick you see 36 blocks, and it always snows |
+| 77 000 | **The Great Sea**: an endless ocean with islands and archipelagos |
+| 78 000 | **The Far Lands**: the classic walls and towers |
+| 79 500 | **The Flowery Plains** |
+| 80 500 | **The Red Plains** |
+| 81 500 | **The Wavy Lands** |
+| 82 500 | **The Midnight Forest** |
+| 83 500 | **The Rainbow Forest** |
+| 84 500 | **The Ravager Desert** |
+| 85 500 | **The Spikes** |
+| 86 500 | **The Floating islands** |
+| 87 500 | **The Sand Far Lands** |
+| 88 500 | **The Chunks** |
+| 89 500 | **The Fabric** |
+| 90 500 | **The Decay** |
+| 91 500 | **The Furtherlands** |
+| 92 500 | **The Void**, forever |
+
+Neighbouring rings blend into each other over about 50 blocks.
+
+## The Underworld
+
+Below the nether's bedrock floor the nether now goes on down to y -128: the Underworld, huge deepslate caverns with sculk, under a second bedrock floor. Its blocks can't be broken or placed and nothing spawns there.
 
 ## Installing
 
-Put `Realmshift.jar` into `plugins/` and restart. The realms are generated the first time someone goes there, and the main world stays as it is.
+Put `Realmshift.jar` into `plugins/` and restart. The plugin brings the terrain itself (a datapack it turns on).
+
+Only land that hasn't been generated yet gets the new terrain: chunks that already exist stay as they are. In an existing nether there is no Underworld under the chunks that were already explored.
 
 ## Server rules (Unstable SMP style)
 
@@ -36,21 +61,16 @@ These are server settings, not part of the plugin:
 
 ## Commands
 
-| Command | Who | What it does |
-|---|---|---|
-| `/realm` or `/realm list` | everyone | Lists the realms |
-| `/realm <realm>` | everyone | Travels to a realm |
-| `/realm back` | everyone | Returns you to where you were before |
-| `/realmshift setspawn <realm>` | admin | Sets the arrival point to where you stand |
-| `/realmshift resetspawn <realm>` | admin | Forgets the arrival point; the next trip finds a new one |
-| `/realmshift arrival <realm>` | admin | Shows (or finds) the arrival point |
-| `/realmshift send <player> <realm>` | admin | Sends a player to a realm |
-| `/realmshift preview <realm> [radius] [x z]` | admin | Renders a map and a side cut of the realm (around x z) into `plugins/Realmshift/previews/` |
-| `/realmshift lives <player> [n]` | admin | Shows or sets a player's lives |
-| `/realmshift unban <player>` | admin | Lifts a death ban and gives full lives back |
-| `/realmshift reload` | admin | Reloads the config |
+| Command | What it does |
+|---|---|
+| `/realmshift zone` | Which ring you are in |
+| `/realmshift goto <ring>` | Takes you into a ring (east of 0 0) |
+| `/realmshift preview <overworld\|nether\|underworld> [radius] [x z]` | Renders a map and a side cut (around x z) into `plugins/Realmshift/previews/` |
+| `/realmshift lives <player> [n]` | Shows or sets a player's lives |
+| `/realmshift unban <player>` | Lifts a death ban and gives full lives back |
+| `/realmshift reload` | Reloads the config |
 
-Realm names, messages, the cooldown and which realms are open are set in `config.yml`.
+All of them are for admins (`realmshift.admin`). `realmshift.underworld.bypass` lets someone build in the Underworld (nobody has it by default). Messages and rules are set in `config.yml`.
 
 ## License
 

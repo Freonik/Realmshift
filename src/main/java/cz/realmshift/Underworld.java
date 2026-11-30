@@ -1,0 +1,228 @@
+package cz.realmshift;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
+import org.bukkit.entity.Player;
+import org.bukkit.event.Cancellable;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockBurnEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockFadeEvent;
+import org.bukkit.event.block.BlockFormEvent;
+import org.bukkit.event.block.BlockFromToEvent;
+import org.bukkit.event.block.BlockIgniteEvent;
+import org.bukkit.event.block.BlockMultiPlaceEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.block.BlockSpreadEvent;
+import org.bukkit.event.block.LeavesDecayEvent;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.hanging.HangingBreakEvent;
+import org.bukkit.event.hanging.HangingPlaceEvent;
+import org.bukkit.event.player.PlayerBucketEmptyEvent;
+import org.bukkit.event.player.PlayerBucketFillEvent;
+import org.bukkit.event.world.PortalCreateEvent;
+import org.bukkit.event.world.StructureGrowEvent;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
+
+/**
+ * The Underworld (the nether below its bedrock floor, y < 0) can't be changed: no breaking or placing blocks, no
+ * explosions, fire, pistons or spreading sculk - and nothing spawns there. Players with
+ * realmshift.underworld.bypass (nobody by default) can still build.
+ */
+final class Underworld implements Listener {
+
+    static final NamespacedKey NETHER = NamespacedKey.minecraft("the_nether");
+    static final int TOP = 0;
+
+    private final JavaPlugin plugin;
+    private boolean enabled;
+
+    Underworld(JavaPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    void start() {
+        reload();
+        Bukkit.getPluginManager().registerEvents(this, plugin);
+    }
+
+    void reload() {
+        enabled = plugin.getConfig().getBoolean("underworld.protect", true);
+    }
+
+    static boolean isUnderworld(World world, int y) {
+        return y < TOP && world.getKey().equals(NETHER);
+    }
+
+    static boolean isUnderworld(Location l) {
+        return l.getWorld() != null && isUnderworld(l.getWorld(), l.getBlockY());
+    }
+
+    private boolean locked(Block b) {
+        return enabled && isUnderworld(b.getWorld(), b.getY());
+    }
+
+    private boolean locked(Block b, Player p) {
+        return locked(b) && (p == null || !p.hasPermission("realmshift.underworld.bypass"));
+    }
+
+    private boolean anyLocked(List<Block> blocks) {
+        for (Block b : blocks) {
+            if (locked(b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // ---------------------------------------------------------------- players
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onBreak(BlockBreakEvent e) {
+        cancelIf(e, locked(e.getBlock(), e.getPlayer()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onPlace(BlockPlaceEvent e) {
+        boolean locked = locked(e.getBlock(), e.getPlayer());
+        if (!locked && e instanceof BlockMultiPlaceEvent multi) {
+            for (BlockState s : multi.getReplacedBlockStates()) {
+                locked |= locked(s.getBlock(), e.getPlayer());
+            }
+        }
+        cancelIf(e, locked);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onBucketEmpty(PlayerBucketEmptyEvent e) {
+        cancelIf(e, locked(e.getBlock(), e.getPlayer()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onBucketFill(PlayerBucketFillEvent e) {
+        cancelIf(e, locked(e.getBlock(), e.getPlayer()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onHangingPlace(HangingPlaceEvent e) {
+        cancelIf(e, locked(e.getBlock(), e.getPlayer()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onHangingBreak(HangingBreakEvent e) {
+        cancelIf(e, enabled && isUnderworld(e.getEntity().getLocation()));
+    }
+
+    // ---------------------------------------------------------------- the world itself
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onEntityExplode(EntityExplodeEvent e) {
+        e.blockList().removeIf(this::locked);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onBlockExplode(BlockExplodeEvent e) {
+        e.blockList().removeIf(this::locked);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onBurn(BlockBurnEvent e) {
+        cancelIf(e, locked(e.getBlock()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onIgnite(BlockIgniteEvent e) {
+        cancelIf(e, locked(e.getBlock(), e.getPlayer()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onSpread(BlockSpreadEvent e) {
+        cancelIf(e, locked(e.getBlock()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onForm(BlockFormEvent e) {
+        cancelIf(e, locked(e.getBlock()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onFade(BlockFadeEvent e) {
+        cancelIf(e, locked(e.getBlock()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onFlow(BlockFromToEvent e) {
+        cancelIf(e, locked(e.getToBlock()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onLeaves(LeavesDecayEvent e) {
+        cancelIf(e, locked(e.getBlock()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onPistonExtend(BlockPistonExtendEvent e) {
+        cancelIf(e, locked(e.getBlock()) || anyLocked(e.getBlocks())
+                || locked(e.getBlock().getRelative(e.getDirection(), e.getBlocks().size() + 1)));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onPistonRetract(BlockPistonRetractEvent e) {
+        cancelIf(e, locked(e.getBlock()) || anyLocked(e.getBlocks()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onEntityChangeBlock(EntityChangeBlockEvent e) {
+        cancelIf(e, locked(e.getBlock()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onGrow(StructureGrowEvent e) {
+        e.getBlocks().removeIf(s -> locked(s.getBlock()));
+    }
+
+    /** No nether portal may be built into the Underworld (a portal there could not be broken again). */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onPortal(PortalCreateEvent e) {
+        for (BlockState s : e.getBlocks()) {
+            if (locked(s.getBlock())) {
+                e.setCancelled(true);
+                return;
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- nothing spawns
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onSpawn(CreatureSpawnEvent e) {
+        if (!enabled || !isUnderworld(e.getLocation())) {
+            return;
+        }
+        switch (e.getSpawnReason()) {
+            case COMMAND, CUSTOM -> {
+                // admins and other plugins still can
+            }
+            default -> e.setCancelled(true);
+        }
+    }
+
+    private static void cancelIf(Cancellable e, boolean cancel) {
+        if (cancel) {
+            e.setCancelled(true);
+        }
+    }
+}
