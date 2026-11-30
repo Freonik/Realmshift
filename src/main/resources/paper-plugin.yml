@@ -24,6 +24,9 @@ permissions:
     default: true
   realmshift.bypass-cooldown:
     default: op
+  realmshift.chat.spy:
+    description: Reads all chat, however far away
+    default: false
   realmshift.deathban.bypass:
     description: Never banned for running out of lives
     default: false

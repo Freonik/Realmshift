@@ -17,6 +17,9 @@ import org.bukkit.entity.SpawnCategory;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import io.papermc.paper.event.player.AsyncChatEvent;
+import net.kyori.adventure.audience.Audience;
+import org.bukkit.Location;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.WorldLoadEvent;
@@ -35,6 +38,7 @@ import java.util.UUID;
  *   <li>every death is heard by everyone: the wither's spawn sound (and a harmless lightning flash)</li>
  *   <li>few mobs: lower mob caps for monsters and animals</li>
  *   <li>trial chambers without vaults: vaults are removed as their chunks load</li>
+ *   <li>proximity chat: only players within 52 blocks (in the same world) read what you write</li>
  * </ul>
  */
 final class SmpRules implements Listener {
@@ -64,7 +68,9 @@ final class SmpRules implements Listener {
             plugin.getLogger().info("SMP rules on: " + (c.getBoolean("death-ban", true) ? maxLives() + " lives, ban "
                     + c.getLong("ban-hours", 48) + " h" : "no death bans") + ", mob caps "
                     + c.getInt("spawn-limits.monsters", 5) + "/" + c.getInt("spawn-limits.animals", 2)
-                    + (c.getBoolean("remove-vaults", true) ? ", no vaults" : ""));
+                    + (c.getBoolean("remove-vaults", true) ? ", no vaults" : "")
+                    + (c.getBoolean("proximity-chat.enabled", true)
+                    ? ", chat within " + c.getInt("proximity-chat.radius", 52) + " blocks" : ""));
         }
     }
 
@@ -147,6 +153,38 @@ final class SmpRules implements Listener {
         if (text != null && !text.isEmpty()) {
             Bukkit.broadcast(MiniMessage.miniMessage().deserialize(text, Placeholder.unparsed("player", player),
                     Placeholder.unparsed("hours", String.valueOf(hours))));
+        }
+    }
+
+    // ---------------------------------------------------------------- proximity chat
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onChat(AsyncChatEvent event) {
+        ConfigurationSection c = cfg();
+        if (!c.getBoolean("enabled", true) || !c.getBoolean("proximity-chat.enabled", true)) {
+            return;
+        }
+        Player sender = event.getPlayer();
+        double radius = c.getDouble("proximity-chat.radius", 52);
+        Location from = sender.getLocation();
+        int heard = 0;
+        for (var it = event.viewers().iterator(); it.hasNext(); ) {
+            Audience viewer = it.next();
+            if (!(viewer instanceof Player p) || p.equals(sender)) {
+                continue;  // the console and the writer always see it
+            }
+            boolean near = p.getWorld().equals(from.getWorld()) && p.getLocation().distanceSquared(from) <= radius * radius;
+            if (near) {
+                heard++;
+            } else if (!p.hasPermission("realmshift.chat.spy")) {
+                it.remove();
+            }
+        }
+        if (heard == 0) {
+            String text = plugin.getConfig().getString("messages.nobody-heard");
+            if (text != null && !text.isEmpty()) {
+                sender.sendMessage(MiniMessage.miniMessage().deserialize(text));
+            }
         }
     }
 

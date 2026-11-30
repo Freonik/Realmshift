@@ -44,6 +44,10 @@ smp:
     animals: 2
   # trial chambers without vaults (removed when their chunks load)
   remove-vaults: true
+  # chat is heard only nearby (in the same world). Players with realmshift.chat.spy read everything.
+  proximity-chat:
+    enabled: true
+    radius: 52
 
 # MiniMessage format. An empty message is not sent.
 messages:
@@ -72,6 +76,7 @@ messages:
   ban-reason: "You ran out of lives. Come back when the ban ends."
   lives-of: "<player> has <white><lives></white> lives."
   unbanned: "<player> is unbanned and has full lives again."
+  nobody-heard: "<dark_gray><i>Nobody was close enough to hear you."
   unknown-player: "<red>Nobody called <player> has played here."
   preview-started: "Rendering <realm> <gray>(radius <radius>), generating chunks..."
   preview-done: "Preview of <realm> <gray>written to <file>"

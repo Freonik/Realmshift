@@ -160,7 +160,7 @@ else
   sleep 4
   echo "execute in realmshift:farlands if biome $AX $AY $AZ #realmshift:classic_farlands run say CLASSIC_ARRIVAL_OK" >&3
   wait_for 'CLASSIC_ARRIVAL_OK' 20 || fail "players don't arrive in the classic Far Lands ($AX $AY $AZ)"
-  grep -q '\[Realmshift\] SMP rules on: 2 lives, ban 48 h, mob caps 5/2, no vaults' "$LOG" || fail "the SMP rules aren't on"
+  grep -q '\[Realmshift\] SMP rules on: 2 lives, ban 48 h, mob caps 5/2, no vaults, chat within 52 blocks' "$LOG" || fail "the SMP rules aren't on"
   # trial chambers lose their vaults when their chunks load
   echo "execute in minecraft:overworld run locate structure minecraft:trial_chambers" >&3
   if wait_for "nearest minecraft:trial_chambers is at" 180; then
