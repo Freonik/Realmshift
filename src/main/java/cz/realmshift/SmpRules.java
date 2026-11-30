@@ -41,7 +41,7 @@ import java.util.UUID;
  * <ul>
  *   <li>lives: each death costs one; the last one bans you for a while (2 lives = the first death is free),
  *       after the ban you come back with full lives</li>
- *   <li>every death is heard by everyone: the wither's spawn sound (and a harmless lightning flash)</li>
+ *   <li>a death is heard nearby: the wither's spawn sound (and a harmless lightning flash)</li>
  *   <li>few mobs: lower mob caps for monsters and animals</li>
  *   <li>trial chambers without vaults: vaults are removed as their chunks load</li>
  *   <li>proximity chat: only players within 52 blocks (in the same world) read what you write; death messages
@@ -119,8 +119,14 @@ final class SmpRules implements Listener {
             return;
         }
         if (c.getBoolean("death-sound", true)) {
+            // as far as the death messages reach (everyone, when proximity-deaths is off)
+            boolean everywhere = !c.getBoolean("proximity-deaths", true);
+            double radius = c.getDouble("proximity-chat.radius", 52);
             for (Player other : Bukkit.getOnlinePlayers()) {
-                other.playSound(other.getLocation(), Sound.ENTITY_WITHER_SPAWN, SoundCategory.MASTER, 0.6f, 1.0f);
+                if (everywhere || (other.getWorld().equals(p.getWorld())
+                        && other.getLocation().distanceSquared(p.getLocation()) <= radius * radius)) {
+                    other.playSound(other.getLocation(), Sound.ENTITY_WITHER_SPAWN, SoundCategory.MASTER, 0.6f, 1.0f);
+                }
             }
         }
         if (c.getBoolean("death-lightning", true)) {

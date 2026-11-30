@@ -35,7 +35,7 @@ smp:
   death-ban: true
   lives: 2
   ban-hours: 48
-  # everyone hears the wither when someone dies, and a (harmless) lightning flash marks the spot
+  # the wither is heard when someone dies (within the proximity radius), a harmless lightning flash marks the spot
   death-sound: true
   death-lightning: true
   # mob caps per player (vanilla: 70 monsters, 10 animals); -1 keeps the server's own
@@ -48,7 +48,7 @@ smp:
   proximity-chat:
     enabled: true
     radius: 52
-  # death messages (and bans) only reach players within that radius
+  # death messages, bans and the wither sound only reach players within that radius
   proximity-deaths: true
   # advancements are not announced in chat
   hide-advancements: true
