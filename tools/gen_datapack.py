@@ -737,6 +737,7 @@ PLAIN_END = 15000.0   # the maze ends here; from here the plain breaks apart ...
 VOID_START = 20000.0  # ... until only the void is left
 STRIP = 150.0         # the maze between the quadrants: this far either side of the x and z axes
 MAZE_WALLS = 75.0     # how high the maze walls are, above the floor
+UNDERWORLD_FOG = '#1f4a4b'  # a dark teal fog
 
 
 def nether():
@@ -794,17 +795,23 @@ def nether():
                          gradient(NETHER_MIN_Y + 4, 1.0, NETHER_MIN_Y + 6, -1.0)))
     # the maze, rings either side of the Frost and the Fire and strips between their quadrants: walls 75 blocks
     # high (no way over them) with openings; closed walls around each part, each with a few gaps
-    wa, wb, doors = (new_noise(g, n, -4, (1.0,)) for n in ('maze_a', 'maze_b', 'maze_doors'))
-    walls = sub(0.1, mn(absf(noise(wa, 1.0, 0.0)), absf(noise(wb, 1.0, 0.0))))
-    walls = sub(walls, mul(mx(0.0, sub(noise(doors, 1.0, 0.0), 0.3)), 2.0))
+    # (slow noises, so the corridors between the walls are 10 blocks wide and more; the walls are either there or
+    # not, so they stand straight)
+    wa, wb, doors = (new_noise(g, n, o, (1.0,)) for n, o in (('maze_a', -6), ('maze_b', -6), ('maze_doors', -5)))
+    ridge = mn(absf(noise(wa, 1.0, 0.0)), absf(noise(wb, 1.0, 0.0)))
+    wall = range_choice(ridge, 0.0, 0.06, 1.0, -1.0)
+    wall = range_choice(noise(doors, 1.0, 0.0), 0.35, big, -1.0, wall)  # openings
     in_maze = range_choice(d, MAZE_IN, PLAIN_END, sub(1.0, lands), 0.0)
-    inside = sub(mul(walls, 20.0), mul(sub(1.0, in_maze), 100.0))
+    inside = sub(wall, mul(sub(1.0, in_maze), 100.0))
     gaps = new_noise(g, 'maze_gates', -4, (1.0,))
 
     def gapped(wall):
-        return sub(wall, mul(mx(0.0, sub(noise(gaps, 1.0, 0.0), 0.45)), 30.0))
-    rings = [gapped(sub(2.5, absf(sub(d, r)))) for r in (MAZE_IN, LANDS_IN, LANDS_OUT, PLAIN_END)]
-    sides = mul(in_lands, mx(sub(2.5, absf(sub(absf(x), STRIP))), sub(2.5, absf(sub(absf(z), STRIP)))))
+        return range_choice(noise(gaps, 1.0, 0.0), 0.45, big, -1.0, wall)
+
+    def thick(dist):
+        return range_choice(dist, -3.0, 3.0, 1.0, -1.0)
+    rings = [gapped(thick(sub(d, r))) for r in (MAZE_IN, LANDS_IN, LANDS_OUT, PLAIN_END)]
+    sides = mul(in_lands, mx(thick(sub(absf(x), STRIP)), thick(sub(absf(z), STRIP))))
     maze = mn(mx(inside, *rings, gapped(sub(sides, mul(sub(1.0, in_lands), 100.0)))),
               sub(add(plain, MAZE_WALLS), y_value()))  # straight up to a sharp top
     # the edge: from 20,000 blocks the Underworld breaks apart - holes, then pieces - and from 30,000 there is
@@ -859,22 +866,32 @@ def nether():
                    'max_threshold': (h + depth - FLOOR_Y) / HILLS}
             slices.append(cond(y_above(h), cond(negate(y_above(h + 1)), cond(top, rule))))
         return seq(*slices)
+    # the maze's walls: deepslate bricks in vertical streaks of cracked bricks, tiles and blackstone bricks
+    walls_mix = floor_mix((-huge, -0.55, 'minecraft:cracked_deepslate_bricks'),
+                          (-0.55, 0.25, 'minecraft:deepslate_bricks'),
+                          (0.25, 0.5, 'minecraft:deepslate_tiles'),
+                          (0.5, 0.7, 'minecraft:polished_blackstone_bricks'),
+                          (0.7, huge, 'minecraft:deepslate_bricks'))
+    # the ground: grey - deepslate, tuff, cobbled deepslate - with patches of soul soil
+    ground_mix = floor_mix((-huge, -0.45, 'minecraft:tuff'), (-0.45, 0.3, 'minecraft:deepslate'),
+                           (0.3, 0.55, 'minecraft:cobbled_deepslate'), (0.55, 0.7, 'minecraft:soul_soil'),
+                           (0.7, huge, 'minecraft:deepslate'))
     underworld_stone = seq(
-        on_biome('underworld_maze', block('minecraft:deepslate_bricks')),
-        # the Frost: snow; powder snow pits down to the void
-        on_biome('underworld_frost', seq(
-            cond({'type': 'minecraft:noise_threshold', 'noise': pits, 'min_threshold': 0.42, 'max_threshold': huge},
-                 block('minecraft:powder_snow')),
-            floor_top(block('minecraft:snow_block')),
-            block('minecraft:deepslate'))),
         # the Fire: magma, blackstone and basalt; basalt volcanoes
         on_biome('underworld_fire', seq(
             cond(y_above(FLOOR_Y + int(HILLS) + 3), block('minecraft:basalt')),
             floor_top(floor_mix((-huge, -0.2, 'minecraft:magma_block'), (-0.2, 0.3, 'minecraft:blackstone'),
                                 (0.3, huge, 'minecraft:basalt'))),
             block('minecraft:blackstone'))),
-        # the plain: soul sand and soul soil over grey and black stone
-        floor_top(floor_mix((-huge, 0.0, 'minecraft:soul_sand'), (0.0, huge, 'minecraft:soul_soil'))),
+        # everything that stands above the ground is a maze wall
+        floor_top(walls_mix, -1),
+        # the Frost: snow; powder snow pits down to the void
+        on_biome('underworld_frost', seq(
+            cond({'type': 'minecraft:noise_threshold', 'noise': pits, 'min_threshold': 0.42, 'max_threshold': huge},
+                 block('minecraft:powder_snow')),
+            floor_top(block('minecraft:snow_block')),
+            block('minecraft:deepslate'))),
+        floor_top(ground_mix),
         cond(surface_noise(0.45, huge), block('minecraft:blackstone')),
         block('minecraft:deepslate'))
     put(f'data/{NS}/worldgen/material_rule/nether.json', seq(
@@ -909,6 +926,8 @@ def nether():
         a['minecraft:audio/background_music'] = {'default': {'max_delay': 24000, 'min_delay': 12000,
                                                              'sound': 'minecraft:music.overworld.deep_dark'}}
         a['minecraft:visual/fog_color'] = fog
+        a['minecraft:visual/fog_start_distance'] = 0.0
+        a['minecraft:visual/fog_end_distance'] = 110.0
         a['minecraft:visual/ambient_particles'] = particles_attr(particle[0], particle[1])
         biome['carvers'] = []
         biome['downfall'] = 0.0
@@ -918,9 +937,9 @@ def nether():
         biome['temperature'] = 0.9
         put(f'data/{NS}/worldgen/biome/{name}.json', biome)
 
-    underworld_biome('underworld', '#1d1024', ('minecraft:ash', 0.02))
-    underworld_biome('underworld_rift', '#07060b', ('minecraft:reverse_portal', 0.01))
-    underworld_biome('underworld_maze', '#1a1a22', ('minecraft:ash', 0.01))
+    underworld_biome('underworld', UNDERWORLD_FOG, ('minecraft:ash', 0.02))
+    underworld_biome('underworld_rift', UNDERWORLD_FOG, ('minecraft:reverse_portal', 0.01))
+    underworld_biome('underworld_maze', UNDERWORLD_FOG, ('minecraft:ash', 0.01))
     underworld_biome('underworld_frost', '#9fb4c8', ('minecraft:snowflake', 0.01))
     underworld_biome('underworld_fire', '#4a120a', ('minecraft:lava', 0.004), underground=[f'{NS}:{g}/red_crystals'])
     put(f'data/{NS}/tags/worldgen/biome/underworld.json', {'values': [
