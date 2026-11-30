@@ -8296,7 +8296,7 @@
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
-                                  "result_state": "minecraft:dark_oak_planks"
+                                  "result_state": "minecraft:tuff"
                                 }
                               },
                               {
@@ -8335,7 +8335,7 @@
                                 },
                                 "then_run": {
                                   "type": "minecraft:block",
-                                  "result_state": "minecraft:packed_mud"
+                                  "result_state": "minecraft:deepslate"
                                 }
                               }
                             ]
@@ -8452,7 +8452,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -8491,7 +8491,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -8610,7 +8610,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -8649,7 +8649,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -8768,7 +8768,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -8807,7 +8807,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -8926,7 +8926,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -8965,7 +8965,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -9084,7 +9084,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -9123,7 +9123,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -9242,7 +9242,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -9281,7 +9281,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -9400,7 +9400,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -9439,7 +9439,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -9558,7 +9558,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -9597,7 +9597,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -9716,7 +9716,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -9755,7 +9755,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -9874,7 +9874,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -9913,7 +9913,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -10032,7 +10032,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -10071,7 +10071,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -10190,7 +10190,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -10229,7 +10229,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -10348,7 +10348,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -10387,7 +10387,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -10506,7 +10506,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -10545,7 +10545,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -10664,7 +10664,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -10703,7 +10703,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -10822,7 +10822,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -10861,7 +10861,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -10980,7 +10980,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -11019,7 +11019,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -11138,7 +11138,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -11177,7 +11177,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -11296,7 +11296,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -11335,7 +11335,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -11454,7 +11454,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -11493,7 +11493,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -11612,7 +11612,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -11651,7 +11651,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -11770,7 +11770,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -11809,7 +11809,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -11928,7 +11928,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -11967,7 +11967,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -12086,7 +12086,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -12125,7 +12125,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -12244,7 +12244,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -12283,7 +12283,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -12402,7 +12402,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -12441,7 +12441,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -12560,7 +12560,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -12599,7 +12599,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -12718,7 +12718,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -12757,7 +12757,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -12876,7 +12876,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -12915,7 +12915,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -13034,7 +13034,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -13073,7 +13073,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -13192,7 +13192,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -13231,7 +13231,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -13350,7 +13350,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -13389,7 +13389,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -13508,7 +13508,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -13547,7 +13547,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -13666,7 +13666,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -13705,7 +13705,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -13824,7 +13824,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -13863,7 +13863,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -13982,7 +13982,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:dark_oak_planks"
+                                      "result_state": "minecraft:tuff"
                                     }
                                   },
                                   {
@@ -14021,7 +14021,7 @@
                                     },
                                     "then_run": {
                                       "type": "minecraft:block",
-                                      "result_state": "minecraft:packed_mud"
+                                      "result_state": "minecraft:deepslate"
                                     }
                                   }
                                 ]
@@ -14075,24 +14075,11 @@
                         "type": "minecraft:noise_threshold",
                         "noise": "minecraft:surface",
                         "min_threshold": -0.5,
-                        "max_threshold": 0.15
-                      },
-                      "then_run": {
-                        "type": "minecraft:block",
-                        "result_state": "minecraft:mud"
-                      }
-                    },
-                    {
-                      "type": "minecraft:condition",
-                      "if_true": {
-                        "type": "minecraft:noise_threshold",
-                        "noise": "minecraft:surface",
-                        "min_threshold": 0.15,
                         "max_threshold": 0.3
                       },
                       "then_run": {
                         "type": "minecraft:block",
-                        "result_state": "minecraft:packed_mud"
+                        "result_state": "minecraft:mud"
                       }
                     },
                     {
@@ -14190,24 +14177,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -14307,24 +14281,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -14424,24 +14385,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -14541,24 +14489,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -14658,24 +14593,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -14775,24 +14697,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -14892,24 +14801,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15009,24 +14905,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15126,24 +15009,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15243,24 +15113,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15360,24 +15217,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15477,24 +15321,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15594,24 +15425,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15711,24 +15529,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15828,24 +15633,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -15945,24 +15737,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16062,24 +15841,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16179,24 +15945,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16296,24 +16049,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16413,24 +16153,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16530,24 +16257,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16647,24 +16361,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16764,24 +16465,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16881,24 +16569,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -16998,24 +16673,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -17115,24 +16777,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -17232,24 +16881,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -17349,24 +16985,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -17466,24 +17089,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -17583,24 +17193,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -17700,24 +17297,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -17817,24 +17401,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -17934,24 +17505,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -18051,24 +17609,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -18168,24 +17713,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {
@@ -18285,24 +17817,11 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "minecraft:surface",
                             "min_threshold": -0.5,
-                            "max_threshold": 0.15
-                          },
-                          "then_run": {
-                            "type": "minecraft:block",
-                            "result_state": "minecraft:mud"
-                          }
-                        },
-                        {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "minecraft:noise_threshold",
-                            "noise": "minecraft:surface",
-                            "min_threshold": 0.15,
                             "max_threshold": 0.3
                           },
                           "then_run": {
                             "type": "minecraft:block",
-                            "result_state": "minecraft:packed_mud"
+                            "result_state": "minecraft:mud"
                           }
                         },
                         {

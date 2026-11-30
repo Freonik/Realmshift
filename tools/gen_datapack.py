@@ -878,10 +878,10 @@ def nether():
                           (0.25, 0.5, 'minecraft:deepslate_tiles'),
                           (0.5, 0.7, 'minecraft:polished_blackstone_bricks'),
                           (0.7, huge, 'minecraft:deepslate_bricks'))
-    # the ground: mostly mud, with deepslate, tuff, packed mud and patches of soul soil
-    ground_mix = floor_mix((-huge, -0.5, 'minecraft:tuff'), (-0.5, 0.15, 'minecraft:mud'),
-                           (0.15, 0.3, 'minecraft:packed_mud'), (0.3, 0.55, 'minecraft:deepslate'),
-                           (0.55, 0.7, 'minecraft:soul_soil'), (0.7, huge, 'minecraft:mud'))
+    # the ground: mostly mud, with deepslate, tuff and patches of soul soil
+    ground_mix = floor_mix((-huge, -0.5, 'minecraft:tuff'), (-0.5, 0.3, 'minecraft:mud'),
+                           (0.3, 0.55, 'minecraft:deepslate'), (0.55, 0.7, 'minecraft:soul_soil'),
+                           (0.7, huge, 'minecraft:mud'))
     underworld_stone = seq(
         # the Fire: magma, blackstone and basalt; basalt volcanoes
         on_biome('underworld_fire', seq(
@@ -897,14 +897,14 @@ def nether():
                  block('minecraft:powder_snow')),
             floor_top(block('minecraft:snow_block')),
             block('minecraft:deepslate'))),
-        # the Rift: dark planks, mud and bricks, cracks lit with magenta and light blue glass
+        # the Rift: mud, tuff, deepslate and bricks, cracks lit with magenta and light blue glass
         on_biome(['underworld_rift', 'underworld_rift_deep', 'underworld_rift_end'], seq(
             floor_top(seq(*[cond({'type': 'minecraft:noise_threshold', 'noise': c, 'min_threshold': -0.02,
                                   'max_threshold': 0.02},
                                  seq(cond(surface_noise(0.0, huge), block('minecraft:magenta_stained_glass')),
                                      block('minecraft:light_blue_stained_glass'))) for c in (crack_a, crack_b)],
-                          floor_mix((-huge, -0.3, 'minecraft:dark_oak_planks'), (-0.3, 0.2, 'minecraft:mud'),
-                                    (0.2, 0.5, 'minecraft:deepslate_bricks'), (0.5, huge, 'minecraft:packed_mud')))),
+                          floor_mix((-huge, -0.3, 'minecraft:tuff'), (-0.3, 0.2, 'minecraft:mud'),
+                                    (0.2, 0.5, 'minecraft:deepslate_bricks'), (0.5, huge, 'minecraft:deepslate')))),
             block('minecraft:deepslate_bricks'))),
         floor_top(ground_mix),
         cond(surface_noise(0.45, huge), block('minecraft:blackstone')),
