@@ -213,6 +213,11 @@ def check_pack():
         for m in re.finditer(r'"(min_inclusive|max_exclusive)": (-?[0-9.e+]+)', text):
             if abs(float(m.group(2))) > 1000000:
                 problems.append(f'{os.path.relpath(f, data_dir)}: {m.group(1)} {m.group(2)} is beyond +-1000000')
+    # block states written out as objects take 'id' and 'properties' in 26.3 (not 'Name'/'Properties')
+    for f in glob.glob(os.path.join(data_dir, '**', '*.json'), recursive=True):
+        with open(f) as h:
+            if '"Name":' in h.read():
+                problems.append(f'{os.path.relpath(f, data_dir)}: a block state with "Name" (26.3 wants "id")')
     # the pack must change the overworld and the nether
     for need in ('minecraft/dimension/overworld.json', 'minecraft/dimension/the_nether.json',
                  'minecraft/dimension_type/the_nether.json', 'minecraft/worldgen/noise_settings/overworld.json',
