@@ -184,7 +184,8 @@ final class Preview {
         List<int[]> ticketed = new ArrayList<>();
         java.util.Set<Long> seen = new java.util.HashSet<>();
         for (int d = 0; d <= VIEW_DISTANCE; d += 8) {
-            for (int side = -VIEW_DISTANCE; side <= VIEW_DISTANCE; side += 8) {
+            int wide = (int) (d * 0.75) + 16; // what the camera can see at this distance
+            for (int side = -wide; side <= wide; side += 8) {
                 int bx = (int) Math.floor(x + dirX * d - dirZ * side);
                 int bz = (int) Math.floor(z + dirZ * d + dirX * side);
                 int cx = bx >> 4;

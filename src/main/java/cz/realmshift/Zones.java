@@ -14,15 +14,11 @@ final class Zones {
     static final Map<String, Integer> START = new LinkedHashMap<>();
 
     static {
-        START.put("amplified", 75000);
-        START.put("mist", 76000);
-        START.put("great_sea", 77000);
-        START.put("classic", 78000);
-        String[] far = {"flowery_plains", "red_plains", "wavy_lands", "midnight_forest", "rainbow_forest",
-                "ravager_desert", "spikes", "floating", "sand", "chunks", "fabric", "decay", "furtherlands", "voidlands"};
-        START.put(far[0], 79500);
-        for (int k = 1; k < far.length; k++) {
-            START.put(far[k], 80500 + 1000 * (k - 1));
+        String[] zones = {"amplified", "mist", "great_sea", "classic", "flowery_plains", "red_plains", "wavy_lands",
+                "midnight_forest", "rainbow_forest", "ravager_desert", "spikes", "floating", "sand", "chunks", "fabric",
+                "decay", "furtherlands", "voidlands"};
+        for (int k = 0; k < zones.length; k++) {
+            START.put(zones[k], 75000 + 5000 * k);
         }
     }
 

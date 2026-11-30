@@ -14,9 +14,9 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * What a datapack can't do on its own: in the Midnight Forest and the Fabric the light dies (Darkness, so even
- * torches reach less far), and in the Mist it never stops snowing. The snow is per player (a real storm would
- * reach the whole world).
+ * What a datapack can't do on its own: in the Midnight Forest, the Fabric and the Mist you see only a few blocks
+ * (Blindness), and in the Mist it never stops snowing. The snow is per player (a real storm would reach the whole
+ * world).
  */
 final class Ambience {
 
@@ -42,10 +42,10 @@ final class Ambience {
         for (Player p : Bukkit.getOnlinePlayers()) {
             NamespacedKey biome = biome(p);
             boolean ours = biome.getNamespace().equals("realmshift");
-            if (ours && DARK_BIOMES.contains(biome.getKey())) {
-                p.addPotionEffect(new PotionEffect(PotionEffectType.DARKNESS, 60, 0, true, false, false));
-            }
             boolean inMist = ours && biome.getKey().startsWith("mist_");
+            if (ours && (inMist || DARK_BIOMES.contains(biome.getKey()))) {
+                p.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 60, 0, true, false, false));
+            }
             if (inMist && snowing.add(p.getUniqueId())) {
                 p.setPlayerWeather(WeatherType.DOWNFALL);
             } else if (!inMist && snowing.remove(p.getUniqueId())) {

@@ -9,25 +9,25 @@ Up to 75 000 blocks from 0 0 the overworld is vanilla. Behind that it corrupts, 
 | From | Ring |
 |---|---|
 | 75 000 | **The Amplified**: mountains up to the build limit and deep valleys |
-| 76 000 | **The Mist**: frozen land under a fog so thick you see 36 blocks, and it always snows |
-| 77 000 | **The Great Sea**: an ocean about 90 blocks deep, with only small sandy islands |
-| 78 000 | **The Far Lands**: the classic walls and towers |
-| 79 500 | **The Flowery Plains** |
-| 80 500 | **The Red Plains** |
-| 81 500 | **The Wavy Lands** |
-| 82 500 | **The Midnight Forest** |
-| 83 500 | **The Rainbow Forest** |
-| 84 500 | **The Ravager Desert** |
-| 85 500 | **The Spikes** |
-| 86 500 | **The Floating islands** |
-| 87 500 | **The Sand Far Lands** |
-| 88 500 | **The Chunks** |
-| 89 500 | **The Fabric** |
-| 90 500 | **The Decay** |
-| 91 500 | **The Furtherlands** |
-| 92 500 | **The Void**, forever |
+| 80 000 | **The Mist**: frozen land under thick fog  you see only a few blocks  and it always snows |
+| 85 000 | **The Great Sea**: an ocean about 90 blocks deep  with only a few small round islands |
+| 90 000 | **The Far Lands**: a grassy shore  then the iconic wall: from the bottom of the world to the top  full of holes and ledges; no water  lava or ores |
+| 95 000 | **The Flowery Plains** |
+| 100 000 | **The Red Plains**: red grass and red trees |
+| 105 000 | **The Wavy Lands**: waves of grass and dirt from the top of the world down to the void |
+| 110 000 | **The Midnight Forest**: you see only a few blocks |
+| 115 000 | **The Rainbow Forest** |
+| 120 000 | **The Ravager Desert**: big trees  and ravagers |
+| 125 000 | **The Spikes**: thin stone spikes up to the top of the world  snow |
+| 130 000 | **The Floating islands**: from the top of the world down to the void |
+| 135 000 | **The Sand Far Lands** |
+| 140 000 | **The Chunks**: whole chunks missing  down to the void |
+| 145 000 | **The Fabric**: you see only a few blocks |
+| 150 000 | **The Decay**: Far Lands breaking into a grid  then into the void |
+| 155 000 | **The Furtherlands**: a building standing in the void |
+| 160 000 | **The Void**: forever |
 
-Neighbouring rings blend into each other over about 50 blocks. From the Far Lands outwards no animals spawn.
+Neighbouring rings blend into each other over about 50 blocks, along borders that wobble (the Far Lands end cut off sheer). From the Far Lands outwards no animals spawn.
 
 ## The Underworld
 

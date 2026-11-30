@@ -18,7 +18,7 @@
     },
     "right": {
       "type": "minecraft:min",
-      "left": 66.0,
+      "left": 67.0,
       "right": {
         "type": "minecraft:add",
         "left": -25.0,
@@ -35,10 +35,10 @@
                 "xz_scale": 1.0,
                 "y_scale": 0.0
               },
-              "right": 0.25
+              "right": 0.36
             }
           },
-          "right": 700.0
+          "right": 900.0
         }
       }
     }

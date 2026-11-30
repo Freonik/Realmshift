@@ -98,11 +98,11 @@ if wait_for 'Done (' 900; then
   if wait_for 'Done (' 900; then
     sleep 2
     R1=no; R2=no
-    check_biome minecraft:overworld 81000 100 0 realmshift:red_plains existing_red && R1=yes
+    check_biome minecraft:overworld 102500 100 0 realmshift:red_plains existing_red && R1=yes
     check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' existing_under && R2=yes
-    preview overworld 32 93500 0
-    echo "EXISTING WORLD: overworld biomes $R1, underworld biome $R2, void ring $(st overworld 93500 0 void)% void $(st overworld 93500 0 water)% water"
-    echo "::notice::Existing world: corrupted biomes $R1, Underworld $R2, Void ring $(st overworld 93500 0 void)% empty"
+    preview overworld 32 162500 0
+    echo "EXISTING WORLD: overworld biomes $R1, underworld biome $R2, void ring $(st overworld 162500 0 void)% void $(st overworld 162500 0 water)% water"
+    echo "::notice::Existing world: corrupted biomes $R1, Underworld $R2, Void ring $(st overworld 162500 0 void)% empty"
     grep -n 'Realmshift\|realmshift' "$LOG" | tail -20 || true
   else
     fail "the existing world didn't start with Realmshift"
@@ -122,11 +122,12 @@ cp "$JAR" "$DIR/plugins/"
 start_server "$DIR"
 
 # middle of every ring (x, at z 0)
+# (each ring is 5000 blocks wide; the Far Lands' wall starts 400 blocks into their ring)
 declare -A MID=(
-  [amplified]=75500 [mist]=76500 [great_sea]=77500 [classic]=78750 [flowery_plains]=80000 [red_plains]=81000
-  [wavy_lands]=82000 [midnight_forest]=83000 [rainbow_forest]=84000 [ravager_desert]=85000 [spikes]=86000
-  [floating]=87000 [sand]=88000 [chunks]=89000 [fabric]=90000 [decay]=91000 [furtherlands]=92000
-  [voidlands]=93500)
+  [amplified]=77500 [mist]=82500 [great_sea]=87500 [classic]=92500 [flowery_plains]=97500 [red_plains]=102500
+  [wavy_lands]=107500 [midnight_forest]=112500 [rainbow_forest]=117500 [ravager_desert]=122500 [spikes]=127500
+  [floating]=132500 [sand]=137500 [chunks]=142500 [fabric]=147500 [decay]=152500 [furtherlands]=157500
+  [voidlands]=162500)
 RINGS="amplified mist great_sea classic flowery_plains red_plains wavy_lands midnight_forest rainbow_forest
   ravager_desert spikes floating sand chunks fabric decay furtherlands voidlands"
 r() { st overworld "${MID[$1]}" 0 "$2"; }
@@ -134,7 +135,7 @@ r() { st overworld "${MID[$1]}" 0 "$2"; }
 if ! wait_for 'Done (' 900; then
   fail "The server didn't start"
 else
-  grep -q '\[Realmshift\] Corrupted rings from 75000 blocks, the Void from 92500; the Underworld below the nether (y -128 to 0)' "$LOG" \
+  grep -q '\[Realmshift\] Corrupted rings from 75000 blocks, the Void from 160000; the Underworld below the nether (y -128 to 0)' "$LOG" \
     || fail "Realmshift didn't report the rings and the Underworld"
   cmd "datapack list enabled"
   wait_for 'enabled.*realmshift' 20 || fail "the Realmshift datapack isn't enabled"
@@ -150,46 +151,49 @@ else
   [ "$(r amplified water)" -le 25 ] || fail "the Amplified is mostly water ($(r amplified water)%)"
   [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
   # the Great Sea, a bigger piece: deep water, only small sandy islands
-  preview overworld 160 77500 0
+  preview overworld 160 87500 0
   [ "$(r great_sea water)" -ge 85 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
   [ "$(r great_sea max)" -le 70 ] || fail "the Great Sea has high islands (max $(r great_sea max))"
-  echo "GREAT SEA: $(grep -o 'Preview of overworld at 77500 0 written: .*' "$LOG" | tail -1)"
-  cmd "execute in minecraft:overworld run forceload add 77460 -40 77540 40"
+  echo "GREAT SEA: $(grep -o 'Preview of overworld at 87500 0 written: .*' "$LOG" | tail -1)"
+  cmd "execute in minecraft:overworld run forceload add 87460 -40 87540 40"
   sleep 5
-  cmd "execute in minecraft:overworld positioned 77500 0 0 if block ~ ~ ~ minecraft:water if block ~40 0 ~40 minecraft:water if block ~-40 0 ~-40 minecraft:water run say DEEP_SEA_OK"
+  cmd "execute in minecraft:overworld positioned 87500 0 0 if block ~ ~ ~ minecraft:water if block ~40 0 ~40 minecraft:water if block ~-40 0 ~-40 minecraft:water run say DEEP_SEA_OK"
   wait_for 'DEEP_SEA_OK' 30 || fail "the Great Sea isn't deep (no water at y 0)"
-  [ "$(r classic max)" -ge 200 ] || fail "the Far Lands walls don't rise high (max $(r classic max))"
-  [ "$(r wavy_lands max)" -ge 150 ] || fail "the Wavy Lands have no waves (max $(r wavy_lands max))"
-  [ "$(r spikes max)" -ge 180 ] || fail "the Spikes don't rise (max $(r spikes max))"
+  [ "$(r classic max)" -ge 300 ] || fail "the Far Lands wall doesn't reach the top (max $(r classic max))"
+  [ "$(r wavy_lands max)" -ge 200 ] || fail "the Wavy Lands have no waves up high (max $(r wavy_lands max))"
+  [ "$(r spikes max)" -ge 240 ] || fail "the Spikes don't rise (max $(r spikes max))"
+  [ "$(r spikes snow)" -ge 30 ] || fail "no snow on the Spikes ($(r spikes snow)%)"
   [ "$(r floating max)" -ge 140 ] || fail "no floating islands (max $(r floating max))"
   [ "$(r sand max)" -ge 200 ] || fail "the Sand Far Lands have no walls (max $(r sand max))"
-  [ "$(r chunks max)" -ge 110 ] || fail "the Chunks have no columns (max $(r chunks max))"
-  [ "$(r decay land)" -ge 50 ] || fail "the Decay is gone ($(r decay land)% land)"
-  [ "$(r furtherlands max)" -ge 140 ] || fail "the Furtherlands have no columns (max $(r furtherlands max))"
-  [ "$(r voidlands void)" -ge 50 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
+  [ "$(r chunks void)" -ge 10 ] || fail "no chunks are missing in the Chunks ($(r chunks void)% void)"
+  [ "$(r chunks land)" -ge 30 ] || fail "the Chunks are all gone ($(r chunks land)% land)"
+  [ "$(r decay void)" -ge 10 ] || fail "the Decay doesn't break apart ($(r decay void)% void)"
+  [ "$(r furtherlands max)" -ge 200 ] || fail "no building in the Furtherlands (max $(r furtherlands max))"
+  [ "$(r voidlands void)" -ge 85 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
   # the far rings are dry: no sea fills them below y 63
   for z in classic flowery_plains red_plains wavy_lands chunks fabric decay furtherlands voidlands; do
     [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"
   done
 
   # the biomes of each ring
-  check_biome minecraft:overworld 75500 100 0 '#minecraft:is_overworld' amplified || fail "no vanilla biome in the Amplified"
-  check_biome minecraft:overworld 76500 100 0 '#realmshift:mist' mist || fail "no Mist biome in the Mist"
-  check_biome minecraft:overworld 77500 40 0 '#minecraft:is_overworld' great_sea || fail "no vanilla biome in the Great Sea"
-  check_biome minecraft:overworld 78750 100 0 realmshift:far_lands classic || fail "no Far Lands biome in the Far Lands"
-  for z in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest ravager_desert spikes sand fabric decay \
-           furtherlands voidlands; do
+  check_biome minecraft:overworld 77500 100 0 '#minecraft:is_overworld' amplified || fail "no vanilla biome in the Amplified"
+  check_biome minecraft:overworld 82500 100 0 '#realmshift:mist' mist || fail "no Mist biome in the Mist"
+  check_biome minecraft:overworld 87500 40 0 '#minecraft:is_overworld' great_sea || fail "no vanilla biome in the Great Sea"
+  check_biome minecraft:overworld 92500 100 0 realmshift:far_lands classic || fail "no Far Lands biome in the Far Lands"
+  for z in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest ravager_desert spikes floating sand \
+           chunks fabric decay furtherlands voidlands; do
     check_biome minecraft:overworld "${MID[$z]}" 100 0 "realmshift:$z" "$z" || fail "no $z at ${MID[$z]}"
   done
-  check_biome minecraft:overworld 87000 100 0 minecraft:cherry_grove floating || fail "no cherry grove in the floating ring"
-  check_biome minecraft:overworld 89000 100 0 minecraft:meadow chunks || fail "no meadow in the Chunks"
-  # what a player sees walking into the Far Lands (from the Great Sea), and inside them
-  cmd "realmshift view farlands_ahead 77880 66 0 -90 -12"
-  wait_for "View farlands_ahead written" 300 || fail "the Far Lands view wasn't drawn"
-  cmd "realmshift view farlands_far 77760 66 0 -90 -22"
-  wait_for "View farlands_far written" 300 || fail "the far Far Lands view wasn't drawn"
-  cmd "realmshift view farlands_inside 78060 120 20 -90 0"
-  wait_for "View farlands_inside written" 300 || fail "the Far Lands inside view wasn't drawn"
+  # what a player sees: walking into the Far Lands (over their shore), inside them, and in the other rings
+  view() { cmd "realmshift view $1 $2 $3 $4 -90 $5"; wait_for "View $1 written" 300 || fail "the view $1 wasn't drawn"; }
+  view farlands_far 90080 72 0 -15
+  view farlands_ahead 90280 70 0 -10
+  view farlands_inside 90460 120 20 0
+  view farlands_end 94850 200 0 10
+  for z in amplified mist great_sea flowery_plains red_plains wavy_lands midnight_forest rainbow_forest ravager_desert \
+           spikes floating sand chunks fabric decay furtherlands voidlands; do
+    view "$z" $(( MID[$z] - 2200 )) 140 0 12
+  done
   # the first border: vanilla blending into the Amplified
   preview overworld 96 75000 0
 
@@ -199,7 +203,7 @@ else
   preview underworld 96 0 0
   [ "$(st underworld 0 0 lava)" -le 30 ] || fail "lava floods the Underworld ($(st underworld 0 0 lava)%)"
   [ "$(st underworld 0 0 void)" -le 50 ] || fail "the Underworld has no caverns ($(st underworld 0 0 void)% without a floor)"
-  [ "$(st overworld 93500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 93500 0 lava)%)"
+  [ "$(st overworld 162500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 162500 0 lava)%)"
   [ "$(st underworld 0 0 max)" -le -10 ] || fail "the Underworld's floors reach the nether ($(st underworld 0 0 max))"
   [ "$(st underworld 0 0 min)" -ge -128 ] || fail "the Underworld has no floor"
   # the Frost, the Fire and the maze: found by their biomes, rendered too

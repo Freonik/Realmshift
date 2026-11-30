@@ -280,9 +280,15 @@ FAR = ['flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'rainbow
        'spikes', 'floating', 'sand', 'chunks', 'fabric', 'decay', 'furtherlands', 'voidlands']
 ZONES = ['vanilla', 'amplified', 'mist', 'great_sea', 'classic'] + FAR
 CORRUPTION_START = 75000
-RINGS = [75000, 76000, 77000, 78000, 79500] + [80500 + 1000 * k for k in range(len(FAR) - 1)]
+RING_WIDTH = 5000
+RINGS = [CORRUPTION_START + RING_WIDTH * k for k in range(len(ZONES) - 1)]
 TRANSITION = 50.0
-SHARP_BORDERS = {78000: 2.0}  # the Great Sea ends at the Far Lands' wall
+FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
+FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
+FAR_LANDS_END = RINGS[ZONES.index('classic')]
+SHARP_BORDERS = {FAR_LANDS_END: 2.0}  # the Far Lands end cut off sheer
+# the borders are not perfect circles: a slow noise moves them in and out by up to ~this many blocks (corrupted)
+BORDER_WARP = 40.0
 assert len(RINGS) == len(ZONES) - 1
 
 # How the biome source tells the rings apart: every ring with biomes of its own has a temperature outside the
@@ -293,7 +299,7 @@ MIST_TEMPERATURE = 2.0
 FAR_TEMPERATURE = {z: round(1.4 + 0.03 * k, 4) for k, z in enumerate(FAR)}
 FAR_TEMPERATURE['classic'] = 1.37  # the Far Lands have one biome of their own too
 # far rings that use a vanilla biome instead of one of ours
-FAR_BIOME = {'floating': 'minecraft:cherry_grove', 'chunks': 'minecraft:meadow'}
+FAR_BIOME = {}
 
 
 # The Great Sea: about 4 times deeper than a vanilla sea (the floor around y -25) with only small sandy islands.
@@ -308,20 +314,23 @@ GREAT_SEA_BIOMES = ['minecraft:deep_frozen_ocean', 'minecraft:deep_cold_ocean', 
 def great_sea_terrain():
     g = 'great_sea'
     floor = add(GREAT_SEA_FLOOR, mul(noise(new_noise(g, 'sea_floor', -6, (1.0, 0.5)), 1.0, 0.0), 12.0))
-    # small islands: the rare peaks of a fast noise rise as sea mounts from the floor, a few blocks above the water
-    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -5, (1.0, 0.5)), 1.0, 0.0), 0.25))
-    island = mn(SEA_LEVEL + 3.0, add(GREAT_SEA_FLOOR, mul(peaks, 700.0)))
+    # few, round islands: the rare tops of a smooth noise, domes rising gently from the floor to a few blocks above
+    # the water
+    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -6, (1.0,)), 1.0, 0.0), 0.36))
+    island = mn(SEA_LEVEL + 4.0, add(GREAT_SEA_FLOOR, mul(peaks, 900.0)))
     put(df_file(g, 'height'), {'type': 'minecraft:cache', 'input': mx(floor, island)})
     return mul(sub(df(g, 'height'), y_value()), 0.02)
 
 
 def distance():
-    """The distance from 0,0 in blocks (the zones are rings around the centre), cached per column."""
+    """The distance from 0,0 in blocks (the zones are rings around the centre), moved in and out a little by a slow
+    noise so the borders between the rings wobble; cached per column."""
     path = f'data/{NS}/worldgen/density_function/zones/distance.json'
     if path not in files:
-        put(path, {'type': 'minecraft:cache', 'input': {
-            'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
-            'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [0, 0, 0]}}})
+        warp = new_noise('zones', 'border_warp', -7, (1.0, 0.5))
+        exact = {'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
+                 'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [0, 0, 0]}}
+        put(path, {'type': 'minecraft:cache', 'input': add(exact, mul(noise(warp, 1.0, 0.0), BORDER_WARP * 2))})
     return f'{NS}:zones/distance'
 
 
@@ -369,62 +378,65 @@ def coordinate(axis):
             'to_coordinate': 1000000, 'to_value': 1000000.0}
 
 
-def far_lands_wall(g):
+def far_lands_wall(g, name='far_lands', bias=-0.02, top=318):
     """The real Far Lands: a wall of stone from the bottom to the top of the world, full of holes and ledges, that runs on and on
     outwards. Like in old Minecraft, its pattern only changes across the way out and up, never along it: where x is
     the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
-    n = new_noise(g, 'far_lands', -4, (1.0, 0.6, 0.3, 0.15))
+    n = new_noise(g, name, -4, (1.0, 0.6, 0.3, 0.15))
 
     def stretched(across):
         return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.45, 'shift_x': across,
                 'shift_z': 0.0}
     x, z = coordinate('x'), coordinate('z')
     pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z), stretched(x))
-    return mn(add(pattern, 0.06), gradient(312, 1.0, 318, -1.0))  # a flat top at the top of the world
+    return mn(add(pattern, bias), gradient(top - 6, 1.0, top, -1.0))  # a flat top at the top of the world
 
 
-def far_terrain(g, classic_base):
+def far_terrain(g):
     """The terrain of the classic Far Lands and the rings behind them, as named functions (ring -> id)."""
-    w = walls(g)
     t = {}
 
     def named(name, f):
         put(df_file(g, 'zone/' + name), f)
         t[name] = df(g, 'zone/' + name)
 
-    named('classic', mx(classic_base, far_lands_wall(g)))
+    # the Far Lands: a strip of grassy shore, then the wall rises sheer, from the bottom of the world to the top
+    shore = heightmap(g, 'shore', 68, 5, -6)
+    named('classic', {'type': 'minecraft:interval_select', 'input': distance(),
+                      'thresholds': [FAR_LANDS_START + FAR_LANDS_SHORE], 'functions': [shore, far_lands_wall(g)]})
     named('flowery_plains', heightmap(g, 'flowery_ground', 72, 5))
     named('red_plains', heightmap(g, 'red_ground', 70, 8))
+    # the Wavy Lands: ribbons of grass and dirt stacked from the top of the world down to the void, no ground
     ribbons = []
-    for k in range(4):
+    for k in range(10):
         n = new_noise(g, f'wave_{k}', -5, (1.0, 0.3))
-        height = add(mul(noise(n, 1.0, 0.0), 28.0), 90.0 + 38 * k)
+        height = add(mul(noise(n, 1.0, 0.0), 24.0), -40.0 + 34 * k)
         ribbons.append(mul(sub(3.0, absf(sub(y_value(), height))), 0.05))
-    named('wavy_lands', mx(heightmap(g, 'wavy_ground', 60, 4), *ribbons))
+    named('wavy_lands', mx(*ribbons))
     named('midnight_forest', heightmap(g, 'midnight_ground', 76, 14, -6))
     named('rainbow_forest', heightmap(g, 'rainbow_ground', 74, 12, -6))
     named('ravager_desert', heightmap(g, 'ravager_dunes', 66, 7, -6))
-    spike_n = new_noise(g, 'spikes', -4, (1.0, 0.5))
-    named('spikes', mx(heightmap(g, 'spikes_ground', 68, 6), sub(noise(spike_n, 1.0, 0.0), gradient(68, 0.28, 300, 0.95))))
+    # the Spikes: many thin stone spikes up to the top of the world
+    spike_n = new_noise(g, 'spikes', -3, (1.0, 0.4))
+    named('spikes', mx(heightmap(g, 'spikes_ground', 66, 4),
+                       mn(sub(noise(spike_n, 1.0, 0.0), gradient(66, 0.05, 318, 0.75)), gradient(300, 1.0, 318, -1.0))))
+    # the floating islands: from the top of the world down to the void, no ground
     isl_n = new_noise(g, 'islands', -6)
-    named('floating', mx(heightmap(g, 'floating_ground', 62, 10), mn(sub(noise(isl_n, 1.0, 2.5), 0.3), band(120, 220, 25))))
-    named('sand', mx(heightmap(g, 'sand_ground', 66, 12, -6), w))
-    col_n = new_noise(g, 'chunk_columns', -4, (1.0,))
-    named('chunks', mx(heightmap(g, 'chunk_floor', 40, 4),
-                       mn(heightmap(g, 'chunk_heights', 110, 60, -6), mul(sub(noise(col_n, 1.0, 0.0), -0.1), 3.0))))
+    named('floating', mn(sub(noise(isl_n, 1.0, 2.5), 0.32), band(-50, 300, 10)))
+    # the Sand Far Lands: Far Lands of sand and sandstone
+    named('sand', far_lands_wall(g, 'sand_far_lands', 0.0, 260))
+    # the Chunks: land down to the bottom of the world; the plugin takes whole chunks out (Drain.java)
+    named('chunks', heightmap(g, 'chunk_ground', 70, 10, -6))
     fa = new_noise(g, 'fiber_a', -5, (1.0,))
     fb = new_noise(g, 'fiber_b', -5, (1.0,))
     fibers = mn(sub(0.14, add(absf(noise(fa, 1.0, 1.0)), absf(noise(fb, 1.0, 1.0)))), band(45, 240, 15))
     named('fabric', mx(heightmap(g, 'fabric_floor', 40, 2), fibers))
-    holes_n = new_noise(g, 'decay_holes', -5, (1.0, 0.6, 0.3))
-    named('decay', sub(heightmap(g, 'decay_ground', 90, 30), mul(mx(0.0, sub(noise(holes_n, 1.0, 1.0), -0.1)), 3.0)))
-    fcol_n = new_noise(g, 'further_columns', -5, (1.0, 0.5))
-    fisl_n = new_noise(g, 'further_islands', -5)
-    named('furtherlands', mx(heightmap(g, 'further_floor', 8, 6),
-                             mn(heightmap(g, 'further_heights', 150, 70, -6), mul(sub(noise(fcol_n, 1.0, 0.0), 0.15), 3.0)),
-                             mn(sub(noise(fisl_n, 1.0, 1.5), 0.55), band(130, 250, 20))))
+    # the Decay: Far Lands that the plugin breaks into a grid, ever thinner, down to the void (Drain.java)
+    named('decay', far_lands_wall(g, 'decay_wall', 0.04, 300))
+    # the Furtherlands: the void, with a building the plugin puts into it (Drain.java)
+    named('furtherlands', -1.0)
     void_n = new_noise(g, 'void_islands', -6)
-    named('voidlands', mn(sub(noise(void_n, 1.0, 2.0), 0.62), band(60, 180, 20)))
+    named('voidlands', mn(sub(noise(void_n, 1.0, 2.0), 0.78), band(60, 180, 20)))
     return t
 
 
@@ -472,6 +484,31 @@ def biome_copy(vanilla, sky=None, fog=None, effects=None, particles=None, music=
     return b
 
 
+def far_copy(vanilla, **kw):
+    """A far ring's biome: a vanilla one without lakes, springs and caves (the far rings have no water or lava)."""
+    b = biome_copy(vanilla, **kw)
+    for step in (1, 8):  # lakes, fluid springs
+        b['features'][step] = []
+    b['carvers'] = []
+    return b
+
+
+def big_tree(name, log, leaves):
+    """A big tree (the fancy oak's shape) of other blocks, placed now and then."""
+    tree = vload('worldgen', 'feature', 'fancy_oak.json')
+    tree['trunk_provider'] = {'id': log, 'properties': {'axis': 'y'}}
+    tree['foliage_provider'] = {'id': leaves} if leaves.endswith('_block') else \
+        {'id': leaves, 'properties': {'distance': '7', 'persistent': 'false', 'waterlogged': 'false'}}
+    put(f'data/{NS}/worldgen/feature/far/{name}.json', tree)
+    put(f'data/{NS}/worldgen/placed_feature/far/{name}.json', {'feature': f'{NS}:far/{name}', 'placement': [
+        {'type': 'minecraft:count', 'count': {'type': 'minecraft:weighted_list', 'distribution': [
+            {'data': 0, 'weight': 3}, {'data': 1, 'weight': 2}]}},
+        {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'},
+        {'type': 'minecraft:biome'}]})
+    return f'{NS}:far/{name}'
+
+
 def far_biomes():
     """Our biomes for the Far Lands and the rings behind them."""
     silent = {}
@@ -481,35 +518,40 @@ def far_biomes():
     far_lands['features'] = [step if i in keep else [] for i, step in enumerate(far_lands['features'])]
     far_lands['carvers'] = []
     put(f'data/{NS}/worldgen/biome/far_lands.json', far_lands)
-    put(f'data/{NS}/worldgen/biome/flowery_plains.json', biome_copy(
+    put(f'data/{NS}/worldgen/biome/flowery_plains.json', far_copy(
         'sunflower_plains', sky='#8fd0ff', effects={'grass_color': '#7ad45a', 'foliage_color': '#6bc24a'},
         extra_vegetation=['minecraft:flower_flower_forest', 'minecraft:flower_meadow', 'minecraft:forest_flowers']))
-    put(f'data/{NS}/worldgen/biome/red_plains.json', biome_copy(
+    put(f'data/{NS}/worldgen/biome/red_plains.json', far_copy(
         'plains', sky='#c9645a', fog='#b0473f', particles=('minecraft:crimson_spore', 0.02),
         effects={'grass_color': '#b33a2e', 'foliage_color': '#a3302a', 'water_color': '#a8322b'},
-        extra_vegetation=['minecraft:crimson_fungi', 'minecraft:crimson_forest_vegetation']))
-    put(f'data/{NS}/worldgen/biome/wavy_lands.json', biome_copy(
+        extra_vegetation=[big_tree('red_tree', 'minecraft:dark_oak_log', 'minecraft:nether_wart_block')]))
+    put(f'data/{NS}/worldgen/biome/wavy_lands.json', far_copy(
         'plains', sky='#86c5ff', effects={'grass_color': '#5fd36a', 'foliage_color': '#4fc05a'}))
-    put(f'data/{NS}/worldgen/biome/midnight_forest.json', biome_copy(
+    put(f'data/{NS}/worldgen/biome/midnight_forest.json', far_copy(
         'dark_forest', sky='#000000', fog='#000000', music=silent))
-    put(f'data/{NS}/worldgen/biome/rainbow_forest.json', biome_copy(
+    put(f'data/{NS}/worldgen/biome/rainbow_forest.json', far_copy(
         'flower_forest', sky='#a6e8ff', effects={'grass_color': '#5cff7a', 'foliage_color': '#ff5ad1'}))
-    put(f'data/{NS}/worldgen/biome/ravager_desert.json', biome_copy(
-        'desert', sky='#e8c07a', fog='#d9b06a',
-        extra_monsters=[('minecraft:ravager', 1, 1, 12), ('minecraft:pillager', 1, 3, 20)]))
-    put(f'data/{NS}/worldgen/biome/spikes.json', biome_copy('plains'))
-    put(f'data/{NS}/worldgen/biome/sand.json', biome_copy('desert', sky='#f3dca0'))
+    ravager = far_copy('desert', sky='#e8c07a', fog='#d9b06a',
+                       extra_vegetation=[big_tree('desert_tree', 'minecraft:acacia_log', 'minecraft:acacia_leaves')])
+    # mostly ravagers
+    ravager['attributes']['minecraft:gameplay/natural_mob_spawns']['argument']['spawns_by_category']['monster'] = []
+    add_monsters(ravager, [('minecraft:ravager', 1, 2, 80), ('minecraft:pillager', 1, 3, 15), ('minecraft:husk', 1, 2, 10)])
+    put(f'data/{NS}/worldgen/biome/ravager_desert.json', ravager)
+    # the Spikes: snowing, snow on top of the stone; nothing else
+    spikes = far_copy('snowy_plains')
+    spikes['features'] = [step if i == 10 else [] for i, step in enumerate(spikes['features'])]
+    put(f'data/{NS}/worldgen/biome/spikes.json', spikes)
+    put(f'data/{NS}/worldgen/biome/floating.json', far_copy('cherry_grove'))
+    put(f'data/{NS}/worldgen/biome/sand.json', far_copy('desert', sky='#f3dca0'))
+    put(f'data/{NS}/worldgen/biome/chunks.json', far_copy('meadow'))
     put(f'data/{NS}/worldgen/biome/fabric.json', biome_copy(
         'plains', sky='#000000', fog='#000000', music=silent, no_features=True,
         particles=('minecraft:ash', 0.03)))
-    put(f'data/{NS}/worldgen/biome/decay.json', biome_copy(
+    put(f'data/{NS}/worldgen/biome/decay.json', far_copy(
         'plains', sky='#8e8a80', fog='#8a8378', particles=('minecraft:white_ash', 0.01),
         effects={'grass_color': '#7d7a5a', 'foliage_color': '#6f6b4c'}))
-    put(f'data/{NS}/worldgen/biome/furtherlands.json', biome_copy(
-        'plains', sky='#5d6f8f', fog='#7385a3', effects={'grass_color': '#5f9a6a', 'foliage_color': '#4e8a5c'}))
-    put(f'data/{NS}/worldgen/biome/voidlands.json', biome_copy(
-        'plains', sky='#05040a', fog='#0b0912', particles=('minecraft:reverse_portal', 0.004),
-        effects={'grass_color': '#3c3550', 'foliage_color': '#322b46'}))
+    put(f'data/{NS}/worldgen/biome/furtherlands.json', biome_copy('plains', no_features=True))
+    put(f'data/{NS}/worldgen/biome/voidlands.json', far_copy('plains'))
 
 
 # The Mist's biomes: the snowy vanilla ones under a thick fog. (vanilla biome, humidity, continentalness, erosion)
@@ -529,7 +571,7 @@ MIST_FOG = '#cdd5de'
 
 def mist_biomes():
     for b, _, _, _ in MIST_BIOMES:
-        attrs = {'minecraft:visual/fog_start_distance': 0.0, 'minecraft:visual/fog_end_distance': 36.0,
+        attrs = {'minecraft:visual/fog_start_distance': 0.0, 'minecraft:visual/fog_end_distance': 16.0,
                  'minecraft:visual/cloud_color': '#ccd8dde3'}
         put(f'data/{NS}/worldgen/biome/mist_{b}.json', biome_copy(b, sky=MIST_FOG, fog=MIST_FOG, attributes=attrs))
 
@@ -576,7 +618,7 @@ def overworld():
                                                 else 'overworld/final_density')])
 
     terrain = {'amplified': final('amplified'), 'mist': final('mist'), 'great_sea': great_sea_terrain()}
-    terrain.update(far_terrain('farlands', final('farlands')))
+    terrain.update(far_terrain('farlands'))
 
     # the corrupted terrain, interpolated as a whole; within the vanilla terrain it is a constant and costs nothing
     corrupted = zone_blend(RINGS[1:], [terrain[z] for z in ZONES[1:]])
@@ -615,8 +657,8 @@ def overworld():
     r['ridges'] = router('ridges', 0.0)
     r['depth'] = router('depth', 0.0)
     surface = zone_select(RINGS, [vanilla['aquifers']['surface_level']] + [preliminary(c) for c in
-                                                                           ('amplified', 'mist', 'great_sea', 'classic')]
-                          + [preliminary('classic')] * len(FAR))
+                                                                           ('amplified', 'mist', 'great_sea')]
+                          + [-64.0] * (1 + len(FAR)))  # from the Far Lands on: every ledge and island gets its surface
     assert vr['chunk_surface_level'] == 'minecraft:overworld/chunk_surface_level'
     r['chunk_surface_level'] = interp(surface, 16, 1)
     # the far rings stay dry: their aquifers are never flooded and lie under a surface far above them, so no sea
@@ -638,20 +680,28 @@ def overworld():
     for c in ['red', 'orange', 'yellow', 'lime', 'light_blue', 'blue', 'purple']:
         stripes.append(cond(surface_noise(lo, lo + 0.12), block(f'minecraft:{c}_concrete')))
         lo += 0.26
+    grassy = seq(cond(ON_FLOOR, block('minecraft:grass_block')), cond(UNDER_FLOOR, block('minecraft:dirt')),
+                 block('minecraft:stone'))
     sandy = seq(cond(ON_FLOOR, block('minecraft:sand')), cond(UNDER_FLOOR, block('minecraft:sandstone')))
     put(f'data/{NS}/worldgen/material_rule/overworld.json', seq(
         'minecraft:bedrock_floor',
         on_biome('fabric', block('minecraft:black_concrete')),
-        on_biome('red_plains', seq(cond(ON_FLOOR, block('minecraft:crimson_nylium')),
-                                   cond(UNDER_FLOOR, block('minecraft:netherrack')))),
-        on_biome('rainbow_forest', cond(ON_FLOOR, seq(*stripes))),
-        on_biome(['ravager_desert', 'sand'], sandy),
+        on_biome('wavy_lands', seq(cond(ON_FLOOR, block('minecraft:grass_block')), block('minecraft:dirt'))),
+        on_biome('rainbow_forest', cond(ON_FLOOR, seq(*stripes, block('minecraft:grass_block')))),
+        on_biome('ravager_desert', sandy),
+        on_biome('sand', seq(cond(ON_FLOOR, block('minecraft:sand')), cond(UNDER_FLOOR, block('minecraft:sand')),
+                             block('minecraft:sandstone'))),
+        on_biome('spikes', seq(cond(ON_FLOOR, block('minecraft:snow_block')), block('minecraft:stone'))),
         on_biome(['mist_frozen_peaks', 'mist_snowy_slopes'], cond(ON_FLOOR, block('minecraft:snow_block'))),
-        # the Great Sea's islands are sand (a deep ocean never has land this high otherwise)
-        # the Far Lands: stone, with grass and dirt on every ledge (no deepslate, no ore veins)
-        on_biome('far_lands', seq(cond(ON_FLOOR, block('minecraft:grass_block')),
-                                  cond(UNDER_FLOOR, block('minecraft:dirt')), block('minecraft:stone'))),
+        # the Far Lands: stone, with grass and dirt on every ledge (no deepslate, no ore veins), a sandy shore
+        on_biome('far_lands', seq(cond(negate(y_above(SEA_LEVEL + 3)), sandy), grassy)),
+        on_biome('decay', grassy),
+        on_biome(['flowery_plains', 'red_plains', 'midnight_forest', 'floating', 'chunks', 'voidlands'],
+                 seq(cond(ON_FLOOR, block('minecraft:grass_block')), cond(UNDER_FLOOR, block('minecraft:dirt')))),
+        # the Great Sea's islands: sand, with a little grass on top (a deep ocean never has land this high
+        # otherwise)
         on_biome(GREAT_SEA_BIOMES, cond(y_above(SEA_LEVEL - 6), seq(
+            cond(y_above(SEA_LEVEL + 2), cond(ON_FLOOR, block('minecraft:grass_block'))),
             cond(ON_FLOOR, block('minecraft:sand')), cond(UNDER_FLOOR, block('minecraft:sand')),
             block('minecraft:sandstone')))),
         'minecraft:overworld'))

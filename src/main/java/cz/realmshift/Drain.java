@@ -23,7 +23,12 @@ final class Drain extends BlockPopulator {
     /** Below this y the overworld's generator puts lava instead of air. */
     private static final int OVERWORLD_LAVA_TOP = -54;
     /** From the Far Lands outwards there is no lava at the bottom (minus a margin). */
-    private static final double FAR_RINGS = Zones.START.get("classic") - 1 - 24;
+    private static final double FAR_RINGS = Zones.START.get("classic") - 100; // (the borders wobble by ~40)
+    private static final NamespacedKey CHUNKS = new NamespacedKey("realmshift", "chunks");
+    private static final NamespacedKey DECAY = new NamespacedKey("realmshift", "decay");
+    private static final NamespacedKey FURTHERLANDS = new NamespacedKey("realmshift", "furtherlands");
+    /** In the Chunks, this share of chunks is missing. */
+    private static final int MISSING_CHUNKS_PERCENT = 40;
     /** The Underworld keeps its lava below this y. */
     private static final int UNDERWORLD_LAVA_LAKES = -128;
     private static final int FIRE_LAVA_LAKES = -104;
@@ -84,6 +89,82 @@ final class Drain extends BlockPopulator {
         }
         if (nether) {
             frost(random, x0, z0, region);
+        } else {
+            farRings(info, chunkX, chunkZ, region);
+        }
+    }
+
+    /**
+     * What a density function can't do, because it needs whole chunks or a grid: the Chunks lose whole chunks down
+     * to the void, the Decay breaks into a grid that gets thinner outwards until only the void is left, and the
+     * Furtherlands get their building.
+     */
+    private static void farRings(WorldInfo info, int chunkX, int chunkZ, LimitedRegion region) {
+        int x0 = chunkX << 4;
+        int z0 = chunkZ << 4;
+        NamespacedKey biome = region.getBiome(x0 + 8, 100, z0 + 8).getKey();
+        int minY = info.getMinHeight();
+        int maxY = info.getMaxHeight();
+        if (biome.equals(CHUNKS)) {
+            long h = (chunkX * 341873128712L + chunkZ * 132897987541L) * 0x5DEECE66DL;
+            if (Math.floorMod(h >>> 17, 100) < MISSING_CHUNKS_PERCENT) {
+                clear(region, x0, z0, minY, maxY, (x, z) -> true);
+            }
+        } else if (biome.equals(DECAY)) {
+            double d = Math.hypot(x0 + 8, z0 + 8);
+            double start = Zones.START.get("decay");
+            double progress = Math.min(1, Math.max(0, (d - start) / (Zones.START.get("furtherlands") - start)));
+            int gap = (int) Math.round(progress * 9); // of every 8 blocks this many are gone (9: all of them)
+            if (gap > 0) {
+                clear(region, x0, z0, minY, maxY, (x, z) -> (x & 7) < gap || (z & 7) < gap);
+            }
+        } else if (biome.equals(FURTHERLANDS)) {
+            building(region, x0, z0, minY, maxY);
+        }
+    }
+
+    private interface Columns {
+        boolean test(int x, int z);
+    }
+
+    private static void clear(LimitedRegion region, int x0, int z0, int minY, int maxY, Columns which) {
+        for (int x = x0; x < x0 + 16; x++) {
+            for (int z = z0; z < z0 + 16; z++) {
+                if (!which.test(x, z)) {
+                    continue;
+                }
+                for (int y = minY; y < maxY; y++) {
+                    if (!region.getType(x, y, z).isAir()) {
+                        region.setType(x, y, z, Material.AIR);
+                    }
+                }
+            }
+        }
+    }
+
+    /** A huge empty building standing in the void: floors every 40 blocks with wide openings, on a grid of pillars. */
+    private static void building(LimitedRegion region, int x0, int z0, int minY, int maxY) {
+        for (int x = x0; x < x0 + 16; x++) {
+            for (int z = z0; z < z0 + 16; z++) {
+                int gx = Math.floorMod(x, 32);
+                int gz = Math.floorMod(z, 32);
+                boolean pillar = gx < 3 && gz < 3;
+                boolean opening = gx >= 10 && gx < 22 && gz >= 10 && gz < 22;
+                for (int y = minY + 24; y < maxY - 16; y++) {
+                    int level = Math.floorMod(y, 40);
+                    Material m = null;
+                    if (pillar) {
+                        m = Material.POLISHED_ANDESITE;
+                    } else if (level < 2 && !opening) {
+                        m = level == 0 ? Material.STONE_BRICKS : Material.SMOOTH_STONE;
+                    } else if (level == 2 && (gx == 3 || gz == 3) && !opening) {
+                        m = Material.STONE_BRICK_WALL;
+                    }
+                    if (m != null) {
+                        region.setType(x, y, z, m);
+                    }
+                }
+            }
         }
     }
 

@@ -117,37 +117,16 @@
       },
       "modifier": "overlay"
     },
-    "minecraft:visual/sky_color": "#05040a",
-    "minecraft:visual/fog_color": "#0b0912",
-    "minecraft:visual/ambient_particles": {
-      "argument": [
-        {
-          "particle": {
-            "type": "minecraft:reverse_portal"
-          },
-          "probability": 0.004
-        }
-      ],
-      "modifier": "append"
-    }
+    "minecraft:visual/sky_color": "#78a7ff"
   },
-  "carvers": [
-    "minecraft:cave",
-    "minecraft:cave_extra_underground",
-    "minecraft:canyon"
-  ],
+  "carvers": [],
   "downfall": 0.4,
   "effects": {
-    "water_color": "#3f76e4",
-    "grass_color": "#3c3550",
-    "foliage_color": "#322b46"
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
-    [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
-    ],
+    [],
     [
       "minecraft:amethyst_geode"
     ],
@@ -189,10 +168,7 @@
       "minecraft:disk_gravel"
     ],
     [],
-    [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
-    ],
+    [],
     [
       "minecraft:glow_lichen",
       "minecraft:patch_tall_grass_2",

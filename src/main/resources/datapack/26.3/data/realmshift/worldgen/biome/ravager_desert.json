@@ -36,63 +36,13 @@
           ],
           "monster": [
             {
-              "type": "minecraft:spider",
-              "count": 4,
-              "weight": 100
-            },
-            {
-              "type": "minecraft:zombie",
-              "count": 4,
-              "weight": 19
-            },
-            {
-              "type": "minecraft:zombie_villager",
-              "count": 1,
-              "weight": 1
-            },
-            {
-              "type": "minecraft:skeleton",
-              "count": 4,
-              "weight": 50
-            },
-            {
-              "type": "minecraft:creeper",
-              "count": 4,
-              "weight": 100
-            },
-            {
-              "type": "minecraft:slime",
-              "count": 4,
-              "weight": 100
-            },
-            {
-              "type": "minecraft:enderman",
+              "type": "minecraft:ravager",
               "count": {
                 "type": "minecraft:uniform",
-                "max_inclusive": 4,
-                "min_inclusive": 1
+                "min_inclusive": 1,
+                "max_inclusive": 2
               },
-              "weight": 10
-            },
-            {
-              "type": "minecraft:witch",
-              "count": 1,
-              "weight": 5
-            },
-            {
-              "type": "minecraft:husk",
-              "count": 4,
               "weight": 80
-            },
-            {
-              "type": "minecraft:parched",
-              "count": 4,
-              "weight": 50
-            },
-            {
-              "type": "minecraft:ravager",
-              "count": 1,
-              "weight": 12
             },
             {
               "type": "minecraft:pillager",
@@ -101,7 +51,16 @@
                 "min_inclusive": 1,
                 "max_inclusive": 3
               },
-              "weight": 20
+              "weight": 15
+            },
+            {
+              "type": "minecraft:husk",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 10
             }
           ],
           "underground_water_creature": [
@@ -123,21 +82,14 @@
     "minecraft:visual/sky_color": "#e8c07a",
     "minecraft:visual/fog_color": "#d9b06a"
   },
-  "carvers": [
-    "minecraft:cave",
-    "minecraft:cave_extra_underground",
-    "minecraft:canyon"
-  ],
+  "carvers": [],
   "downfall": 0.0,
   "effects": {
     "water_color": "#3f76e4"
   },
   "features": [
     [],
-    [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
-    ],
+    [],
     [
       "minecraft:amethyst_geode"
     ],
@@ -183,10 +135,7 @@
       "minecraft:disk_gravel"
     ],
     [],
-    [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
-    ],
+    [],
     [
       "minecraft:glow_lichen",
       "minecraft:flower_default",
@@ -197,7 +146,8 @@
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_desert",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_cactus_desert"
+      "minecraft:patch_cactus_desert",
+      "realmshift:far/desert_tree"
     ],
     [
       "minecraft:freeze_top_layer"

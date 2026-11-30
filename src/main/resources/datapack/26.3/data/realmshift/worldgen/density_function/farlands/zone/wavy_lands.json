@@ -7,24 +7,234 @@
       "left": {
         "type": "minecraft:max",
         "left": {
-          "type": "minecraft:add",
+          "type": "minecraft:max",
           "left": {
-            "type": "minecraft:gradient",
-            "axis": "y",
-            "from_coordinate": -64,
-            "from_value": 2.48,
-            "to_coordinate": 320,
-            "to_value": -5.2
+            "type": "minecraft:max",
+            "left": {
+              "type": "minecraft:max",
+              "left": {
+                "type": "minecraft:max",
+                "left": {
+                  "type": "minecraft:max",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:sub",
+                      "left": 3.0,
+                      "right": {
+                        "type": "minecraft:abs",
+                        "input": {
+                          "type": "minecraft:sub",
+                          "left": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": -128,
+                            "from_value": -128.0,
+                            "to_coordinate": 320,
+                            "to_value": 320.0
+                          },
+                          "right": {
+                            "type": "minecraft:add",
+                            "left": {
+                              "type": "minecraft:mul",
+                              "left": {
+                                "type": "minecraft:noise",
+                                "noise": "realmshift:farlands/wave_0",
+                                "xz_scale": 1.0,
+                                "y_scale": 0.0
+                              },
+                              "right": 24.0
+                            },
+                            "right": -40.0
+                          }
+                        }
+                      }
+                    },
+                    "right": 0.05
+                  },
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:sub",
+                      "left": 3.0,
+                      "right": {
+                        "type": "minecraft:abs",
+                        "input": {
+                          "type": "minecraft:sub",
+                          "left": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": -128,
+                            "from_value": -128.0,
+                            "to_coordinate": 320,
+                            "to_value": 320.0
+                          },
+                          "right": {
+                            "type": "minecraft:add",
+                            "left": {
+                              "type": "minecraft:mul",
+                              "left": {
+                                "type": "minecraft:noise",
+                                "noise": "realmshift:farlands/wave_1",
+                                "xz_scale": 1.0,
+                                "y_scale": 0.0
+                              },
+                              "right": 24.0
+                            },
+                            "right": -6.0
+                          }
+                        }
+                      }
+                    },
+                    "right": 0.05
+                  }
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": 3.0,
+                    "right": {
+                      "type": "minecraft:abs",
+                      "input": {
+                        "type": "minecraft:sub",
+                        "left": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": -128,
+                          "from_value": -128.0,
+                          "to_coordinate": 320,
+                          "to_value": 320.0
+                        },
+                        "right": {
+                          "type": "minecraft:add",
+                          "left": {
+                            "type": "minecraft:mul",
+                            "left": {
+                              "type": "minecraft:noise",
+                              "noise": "realmshift:farlands/wave_2",
+                              "xz_scale": 1.0,
+                              "y_scale": 0.0
+                            },
+                            "right": 24.0
+                          },
+                          "right": 28.0
+                        }
+                      }
+                    }
+                  },
+                  "right": 0.05
+                }
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:sub",
+                  "left": 3.0,
+                  "right": {
+                    "type": "minecraft:abs",
+                    "input": {
+                      "type": "minecraft:sub",
+                      "left": {
+                        "type": "minecraft:gradient",
+                        "axis": "y",
+                        "from_coordinate": -128,
+                        "from_value": -128.0,
+                        "to_coordinate": 320,
+                        "to_value": 320.0
+                      },
+                      "right": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:noise",
+                            "noise": "realmshift:farlands/wave_3",
+                            "xz_scale": 1.0,
+                            "y_scale": 0.0
+                          },
+                          "right": 24.0
+                        },
+                        "right": 62.0
+                      }
+                    }
+                  }
+                },
+                "right": 0.05
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 3.0,
+                "right": {
+                  "type": "minecraft:abs",
+                  "input": {
+                    "type": "minecraft:sub",
+                    "left": {
+                      "type": "minecraft:gradient",
+                      "axis": "y",
+                      "from_coordinate": -128,
+                      "from_value": -128.0,
+                      "to_coordinate": 320,
+                      "to_value": 320.0
+                    },
+                    "right": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "realmshift:farlands/wave_4",
+                          "xz_scale": 1.0,
+                          "y_scale": 0.0
+                        },
+                        "right": 24.0
+                      },
+                      "right": 96.0
+                    }
+                  }
+                }
+              },
+              "right": 0.05
+            }
           },
           "right": {
             "type": "minecraft:mul",
             "left": {
-              "type": "minecraft:noise",
-              "noise": "realmshift:farlands/wavy_ground",
-              "xz_scale": 1.0,
-              "y_scale": 0.0
+              "type": "minecraft:sub",
+              "left": 3.0,
+              "right": {
+                "type": "minecraft:abs",
+                "input": {
+                  "type": "minecraft:sub",
+                  "left": {
+                    "type": "minecraft:gradient",
+                    "axis": "y",
+                    "from_coordinate": -128,
+                    "from_value": -128.0,
+                    "to_coordinate": 320,
+                    "to_value": 320.0
+                  },
+                  "right": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:noise",
+                        "noise": "realmshift:farlands/wave_5",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      },
+                      "right": 24.0
+                    },
+                    "right": 130.0
+                  }
+                }
+              }
             },
-            "right": 0.08
+            "right": 0.05
           }
         },
         "right": {
@@ -50,13 +260,13 @@
                     "type": "minecraft:mul",
                     "left": {
                       "type": "minecraft:noise",
-                      "noise": "realmshift:farlands/wave_0",
+                      "noise": "realmshift:farlands/wave_6",
                       "xz_scale": 1.0,
                       "y_scale": 0.0
                     },
-                    "right": 28.0
+                    "right": 24.0
                   },
-                  "right": 90.0
+                  "right": 164.0
                 }
               }
             }
@@ -87,13 +297,13 @@
                   "type": "minecraft:mul",
                   "left": {
                     "type": "minecraft:noise",
-                    "noise": "realmshift:farlands/wave_1",
+                    "noise": "realmshift:farlands/wave_7",
                     "xz_scale": 1.0,
                     "y_scale": 0.0
                   },
-                  "right": 28.0
+                  "right": 24.0
                 },
-                "right": 128.0
+                "right": 198.0
               }
             }
           }
@@ -124,13 +334,13 @@
                 "type": "minecraft:mul",
                 "left": {
                   "type": "minecraft:noise",
-                  "noise": "realmshift:farlands/wave_2",
+                  "noise": "realmshift:farlands/wave_8",
                   "xz_scale": 1.0,
                   "y_scale": 0.0
                 },
-                "right": 28.0
+                "right": 24.0
               },
-              "right": 166.0
+              "right": 232.0
             }
           }
         }
@@ -161,13 +371,13 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:noise",
-                "noise": "realmshift:farlands/wave_3",
+                "noise": "realmshift:farlands/wave_9",
                 "xz_scale": 1.0,
                 "y_scale": 0.0
               },
-              "right": 28.0
+              "right": 24.0
             },
-            "right": 204.0
+            "right": 266.0
           }
         }
       }

@@ -1,62 +1,21 @@
 {
-  "type": "minecraft:max",
+  "type": "minecraft:add",
   "left": {
-    "type": "minecraft:add",
-    "left": {
-      "type": "minecraft:gradient",
-      "axis": "y",
-      "from_coordinate": -64,
-      "from_value": 2.08,
-      "to_coordinate": 320,
-      "to_value": -5.6000000000000005
-    },
-    "right": {
-      "type": "minecraft:mul",
-      "left": {
-        "type": "minecraft:noise",
-        "noise": "realmshift:farlands/chunk_floor",
-        "xz_scale": 1.0,
-        "y_scale": 0.0
-      },
-      "right": 0.08
-    }
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": -64,
+    "from_value": 2.68,
+    "to_coordinate": 320,
+    "to_value": -5.0
   },
   "right": {
-    "type": "minecraft:min",
+    "type": "minecraft:mul",
     "left": {
-      "type": "minecraft:add",
-      "left": {
-        "type": "minecraft:gradient",
-        "axis": "y",
-        "from_coordinate": -64,
-        "from_value": 3.48,
-        "to_coordinate": 320,
-        "to_value": -4.2
-      },
-      "right": {
-        "type": "minecraft:mul",
-        "left": {
-          "type": "minecraft:noise",
-          "noise": "realmshift:farlands/chunk_heights",
-          "xz_scale": 1.0,
-          "y_scale": 0.0
-        },
-        "right": 1.2
-      }
+      "type": "minecraft:noise",
+      "noise": "realmshift:farlands/chunk_ground",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
     },
-    "right": {
-      "type": "minecraft:mul",
-      "left": {
-        "type": "minecraft:sub",
-        "left": {
-          "type": "minecraft:noise",
-          "noise": "realmshift:farlands/chunk_columns",
-          "xz_scale": 1.0,
-          "y_scale": 0.0
-        },
-        "right": -0.1
-      },
-      "right": 3.0
-    }
+    "right": 0.2
   }
 }

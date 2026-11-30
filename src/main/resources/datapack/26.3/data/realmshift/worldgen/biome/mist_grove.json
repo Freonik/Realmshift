@@ -107,7 +107,7 @@
     "minecraft:visual/sky_color": "#cdd5de",
     "minecraft:visual/fog_color": "#cdd5de",
     "minecraft:visual/fog_start_distance": 0.0,
-    "minecraft:visual/fog_end_distance": 36.0,
+    "minecraft:visual/fog_end_distance": 16.0,
     "minecraft:visual/cloud_color": "#ccd8dde3"
   },
   "carvers": [
