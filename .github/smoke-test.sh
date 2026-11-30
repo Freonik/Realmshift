@@ -200,8 +200,8 @@ else
   done
   check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' underworld || fail "the Underworld biome isn't there"
   check_biome minecraft:the_nether 0 64 0 '#minecraft:is_nether' nether || fail "no nether biome above the Underworld"
-  cmd "execute in minecraft:the_nether if block 0 0 0 minecraft:bedrock if block 0 -128 0 minecraft:bedrock run say BEDROCK_OK"
-  wait_for 'BEDROCK_OK' 20 || fail "no bedrock between the nether and the Underworld, or at its bottom"
+  cmd "execute in minecraft:the_nether if block 0 0 0 minecraft:bedrock unless block 0 -128 0 minecraft:bedrock if block 0 -60 0 minecraft:air run say BEDROCK_OK"
+  wait_for 'BEDROCK_OK' 20 || fail "the nether's bedrock floor, the air below it or the Underworld's open bottom is wrong"
   if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi
 
   grep -q '\[Realmshift\] SMP rules on: 2 lives, ban 48 h, mob caps 5/2, no vaults, chat within 52 blocks, deaths nearby only, hidden advancements, no private messages' "$LOG" || fail "the SMP rules aren't on"
