@@ -10,7 +10,7 @@ Up to 75 000 blocks from 0 0 the overworld is vanilla. Behind that it corrupts, 
 |---|---|
 | 75 000 | **The Amplified**: mountains up to the build limit and deep valleys |
 | 76 000 | **The Mist**: frozen land under a fog so thick you see 36 blocks, and it always snows |
-| 77 000 | **The Great Sea**: an endless ocean with islands and archipelagos |
+| 77 000 | **The Great Sea**: an ocean about 90 blocks deep, with only small sandy islands |
 | 78 000 | **The Far Lands**: the classic walls and towers |
 | 79 500 | **The Flowery Plains** |
 | 80 500 | **The Red Plains** |

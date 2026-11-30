@@ -294,6 +294,25 @@ FAR_TEMPERATURE = {z: round(1.4 + 0.03 * k, 4) for k, z in enumerate(FAR)}
 FAR_BIOME = {'floating': 'minecraft:cherry_grove', 'chunks': 'minecraft:meadow'}
 
 
+# The Great Sea: about 4 times deeper than a vanilla sea (the floor around y -25) with only small sandy islands.
+# Its biomes are the deep oceans: the router gives a deep ocean's continentalness and no warm temperatures.
+SEA_LEVEL = 63
+GREAT_SEA_FLOOR = -25.0
+GREAT_SEA_ROUTER = {'continents': -0.8, 'depth': 0.0}
+GREAT_SEA_BIOMES = ['minecraft:deep_frozen_ocean', 'minecraft:deep_cold_ocean', 'minecraft:deep_ocean',
+                    'minecraft:deep_lukewarm_ocean']
+
+
+def great_sea_terrain():
+    g = 'great_sea'
+    floor = add(GREAT_SEA_FLOOR, mul(noise(new_noise(g, 'sea_floor', -6, (1.0, 0.5)), 1.0, 0.0), 12.0))
+    # small islands: the rare peaks of a fast noise rise steeply from the floor, a few blocks above the water
+    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -5, (1.0, 0.5)), 1.0, 0.0), 0.38))
+    island = mn(SEA_LEVEL + 3.0, add(GREAT_SEA_FLOOR, mul(peaks, 1500.0)))
+    put(df_file(g, 'height'), {'type': 'minecraft:cache', 'input': mx(floor, island)})
+    return mul(sub(df(g, 'height'), y_value()), 0.02)
+
+
 def distance():
     """The distance from 0,0 in blocks (the zones are rings around the centre), cached per column."""
     path = f'data/{NS}/worldgen/density_function/zones/distance.json'
@@ -518,7 +537,7 @@ def overworld():
     mist = rewire('overworld', 'mist')
     reshape('mist', 'overworld/continents', 0.7, 0.25)        # mostly land, a few frozen seas
     sea = rewire('overworld', 'great_sea')
-    reshape('great_sea', 'overworld/continents', 0.6, -0.45)  # an endless ocean with islands
+    # (the Great Sea keeps only the climate of its copy: its sea floor and islands are its own, below)
     far = rewire('overworld', 'farlands')
     reshape('farlands', 'overworld/continents', 0.6, 0.35)
     copies = {'amplified': amp, 'mist': mist, 'great_sea': sea, 'classic': far}
@@ -527,7 +546,7 @@ def overworld():
         return without_beardifier(files[df_file(c, 'overworld_amplified/final_density' if c == 'amplified'
                                                 else 'overworld/final_density')])
 
-    terrain = {'amplified': final('amplified'), 'mist': final('mist'), 'great_sea': final('great_sea')}
+    terrain = {'amplified': final('amplified'), 'mist': final('mist'), 'great_sea': great_sea_terrain()}
     terrain.update(far_terrain('farlands', final('farlands')))
 
     # the corrupted terrain, interpolated as a whole; within the vanilla terrain it is a constant and costs nothing
@@ -543,14 +562,17 @@ def overworld():
         for z in ('amplified', 'mist', 'great_sea', 'classic'):
             if z == 'mist' and mist_value is not None:
                 values.append(mist_value)
+            elif z == 'great_sea' and key in GREAT_SEA_ROUTER:
+                values.append(GREAT_SEA_ROUTER[key])
             else:
                 values.append(copies[z]['noise_router'][key])
         if key == 'temperature':
             values = [v if isinstance(v, float) else clamp(v, -1.0, 1.0) for v in values]
+            values[3] = clamp(copies['great_sea']['noise_router'][key], -1.0, 0.5)  # no warm oceans (not deep)
         return zone_select(RINGS, values + [far_value(z) if callable(far_value) else far_value for z in FAR])
 
     def preliminary(c):
-        return copies[c]['aquifers']['surface_level']
+        return f'{NS}:great_sea/height' if c == 'great_sea' else copies[c]['aquifers']['surface_level']
 
     s = copy.deepcopy(vanilla)
     r = s['noise_router']
@@ -570,7 +592,10 @@ def overworld():
     # fills the void below y 63 (the sea level is the same everywhere in a world). Below y -54 the generator puts
     # lava into every open space; the plugin takes it out of the far rings (Drain.java)
     aq = s['aquifers']
-    aq['fluid_level_floodedness'] = zone_select(RINGS, [aq['fluid_level_floodedness']] * 5 + [-1.0] * len(FAR))
+    # (the Great Sea is flooded everywhere below the sea level, so its deep water has no dry pockets)
+    floods = [aq['fluid_level_floodedness']] * 5
+    floods[3] = 1.0
+    aq['fluid_level_floodedness'] = zone_select(RINGS, floods + [-1.0] * len(FAR))
     aq['surface_level'] = zone_select(RINGS, surface['functions'][:5] + [1000.0] * len(FAR))
     s['material_rule'] = f'{NS}:overworld'
     put('data/minecraft/worldgen/noise_settings/overworld.json', s)
@@ -590,6 +615,10 @@ def overworld():
         on_biome('rainbow_forest', cond(ON_FLOOR, seq(*stripes))),
         on_biome(['ravager_desert', 'sand'], sandy),
         on_biome(['mist_frozen_peaks', 'mist_snowy_slopes'], cond(ON_FLOOR, block('minecraft:snow_block'))),
+        # the Great Sea's islands are sand (a deep ocean never has land this high otherwise)
+        on_biome(GREAT_SEA_BIOMES, cond(y_above(SEA_LEVEL - 6), seq(
+            cond(ON_FLOOR, block('minecraft:sand')), cond(UNDER_FLOOR, block('minecraft:sand')),
+            block('minecraft:sandstone')))),
         'minecraft:overworld'))
 
     far_biomes()

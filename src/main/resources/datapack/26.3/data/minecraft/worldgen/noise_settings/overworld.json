@@ -65,12 +65,7 @@
           "xz_scale": 1.0,
           "y_scale": 0.67
         },
-        {
-          "type": "minecraft:noise",
-          "noise": "minecraft:aquifer_fluid_level_floodedness",
-          "xz_scale": 1.0,
-          "y_scale": 0.67
-        },
+        1.0,
         {
           "type": "minecraft:noise",
           "noise": "minecraft:aquifer_fluid_level_floodedness",
@@ -132,7 +127,7 @@
         "minecraft:overworld/preliminary_surface_level",
         "realmshift:amplified/overworld_amplified/preliminary_surface_level",
         "realmshift:mist/overworld/preliminary_surface_level",
-        "realmshift:great_sea/overworld/preliminary_surface_level",
+        "realmshift:great_sea/height",
         "realmshift:farlands/overworld/preliminary_surface_level",
         1000.0,
         1000.0,
@@ -248,7 +243,7 @@
           "minecraft:overworld/preliminary_surface_level",
           "realmshift:amplified/overworld_amplified/preliminary_surface_level",
           "realmshift:mist/overworld/preliminary_surface_level",
-          "realmshift:great_sea/overworld/preliminary_surface_level",
+          "realmshift:great_sea/height",
           "realmshift:farlands/overworld/preliminary_surface_level",
           "realmshift:farlands/overworld/preliminary_surface_level",
           "realmshift:farlands/overworld/preliminary_surface_level",
@@ -294,7 +289,7 @@
         "minecraft:overworld/continents",
         "realmshift:amplified/overworld/continents",
         "realmshift:mist/overworld/continents",
-        "realmshift:great_sea/overworld/continents",
+        -0.8,
         "realmshift:farlands/overworld/continents",
         0.0,
         0.0,
@@ -339,7 +334,7 @@
         "minecraft:overworld/depth",
         "realmshift:amplified/overworld_amplified/depth",
         0.0,
-        "realmshift:great_sea/overworld/depth",
+        0.0,
         "realmshift:farlands/overworld/depth",
         0.0,
         0.0,
@@ -801,7 +796,7 @@
           "type": "minecraft:clamp",
           "input": "realmshift:great_sea/overworld/temperature",
           "min": -1.0,
-          "max": 1.0
+          "max": 0.5
         },
         {
           "type": "minecraft:clamp",
