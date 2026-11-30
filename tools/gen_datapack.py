@@ -306,9 +306,9 @@ GREAT_SEA_BIOMES = ['minecraft:deep_frozen_ocean', 'minecraft:deep_cold_ocean', 
 def great_sea_terrain():
     g = 'great_sea'
     floor = add(GREAT_SEA_FLOOR, mul(noise(new_noise(g, 'sea_floor', -6, (1.0, 0.5)), 1.0, 0.0), 12.0))
-    # small islands: the rare peaks of a fast noise rise steeply from the floor, a few blocks above the water
-    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -5, (1.0, 0.5)), 1.0, 0.0), 0.38))
-    island = mn(SEA_LEVEL + 3.0, add(GREAT_SEA_FLOOR, mul(peaks, 1500.0)))
+    # small islands: the rare peaks of a fast noise rise as sea mounts from the floor, a few blocks above the water
+    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -5, (1.0, 0.5)), 1.0, 0.0), 0.25))
+    island = mn(SEA_LEVEL + 3.0, add(GREAT_SEA_FLOOR, mul(peaks, 700.0)))
     put(df_file(g, 'height'), {'type': 'minecraft:cache', 'input': mx(floor, island)})
     return mul(sub(df(g, 'height'), y_value()), 0.02)
 

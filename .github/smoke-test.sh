@@ -154,6 +154,8 @@ else
   [ "$(r great_sea water)" -ge 85 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
   [ "$(r great_sea max)" -le 70 ] || fail "the Great Sea has high islands (max $(r great_sea max))"
   echo "GREAT SEA: $(grep -o 'Preview of overworld at 77500 0 written: .*' "$LOG" | tail -1)"
+  cmd "execute in minecraft:overworld run forceload add 77460 -40 77540 40"
+  sleep 5
   cmd "execute in minecraft:overworld positioned 77500 0 0 if block ~ ~ ~ minecraft:water if block ~40 0 ~40 minecraft:water if block ~-40 0 ~-40 minecraft:water run say DEEP_SEA_OK"
   wait_for 'DEEP_SEA_OK' 30 || fail "the Great Sea isn't deep (no water at y 0)"
   [ "$(r classic max)" -ge 200 ] || fail "the Far Lands walls don't rise high (max $(r classic max))"
