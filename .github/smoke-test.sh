@@ -187,6 +187,17 @@ else
   [ "$(st overworld 93500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 93500 0 lava)%)"
   [ "$(st underworld 0 0 max)" -le -10 ] || fail "the Underworld's floors reach the nether ($(st underworld 0 0 max))"
   [ "$(st underworld 0 0 min)" -ge -128 ] || fail "the Underworld has no floor"
+  # the Frost, the Fire and the maze: found by their biomes, rendered too
+  for b in underworld_frost underworld_fire underworld_maze; do
+    cmd "execute in minecraft:the_nether positioned 0 -60 0 run locate biome realmshift:$b"
+    if wait_for "nearest realmshift:$b is at" 180; then
+      read -r BX BZ < <(grep -o "nearest realmshift:$b is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/')
+      preview underworld 64 "$BX" "$BZ"
+      echo "$b at $BX $BZ: $(grep -o "Preview of underworld at $BX $BZ written: .*" "$LOG" | tail -1)"
+    else
+      fail "no $b in the Underworld"
+    fi
+  done
   check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' underworld || fail "the Underworld biome isn't there"
   check_biome minecraft:the_nether 0 64 0 '#minecraft:is_nether' nether || fail "no nether biome above the Underworld"
   cmd "execute in minecraft:the_nether if block 0 0 0 minecraft:bedrock if block 0 -128 0 minecraft:bedrock run say BEDROCK_OK"
