@@ -14,7 +14,7 @@ import java.util.Random;
  * y -54 with lava, and in the nether every open space below its lava sea (y 32): without this the Void would have
  * a lava sea at its bottom and the Underworld would be full of lava. Runs once per chunk, while it is generated.
  * The Underworld keeps lava only in the Fire, as lava lakes on its floor (up to
- * y -100).
+ * y -101).
  */
 final class Drain extends BlockPopulator {
 
@@ -24,7 +24,7 @@ final class Drain extends BlockPopulator {
     private static final double FAR_RINGS = Zones.START.get("flowery_plains") - 25 - 24;
     /** The Underworld keeps its lava below this y. */
     private static final int UNDERWORLD_LAVA_LAKES = -128;
-    private static final int FIRE_LAVA_LAKES = -100;
+    private static final int FIRE_LAVA_LAKES = -101;
     private static final NamespacedKey FIRE = new NamespacedKey("realmshift", "underworld_fire");
 
     private final boolean nether;

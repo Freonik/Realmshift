@@ -20,9 +20,7 @@
       "modifier": "append"
     }
   },
-  "carvers": [
-    "realmshift:underworld/chasm"
-  ],
+  "carvers": [],
   "downfall": 0.0,
   "effects": {
     "water_color": "#3f2a52"
@@ -34,26 +32,13 @@
     [],
     [],
     [],
-    [
-      "minecraft:ore_tuff",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_medium",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried"
-    ],
+    [],
     [],
     [],
     [
-      "minecraft:glow_lichen"
+      "realmshift:underworld/boulders",
+      "realmshift:underworld/spruces",
+      "realmshift:underworld/giant_spruces"
     ],
     []
   ],

@@ -610,21 +610,65 @@ def overworld():
 
 UNDERWORLD_TOP = 0     # the nether's bedrock floor starts here; the Underworld is everything below
 NETHER_MIN_Y = -128
+FLOOR_Y = -100         # the Underworld's floor
+FLOOR = float(FLOOR_Y)
+# the parts of the Underworld by the nether's temperature noise: Frost | maze | plain | maze | Fire
+FROST_EDGE = 0.42
+MAZE_OUT = 0.32
+MAZE_IN = 0.32
+FIRE = 0.42
 
 
 def nether():
-    """The Nether as vanilla, with the Underworld below its bedrock floor: huge deepslate caverns from y -128 to
-    the floor, under a deepslate roof. Nothing spawns there and its blocks can't be broken (the plugin)."""
+    """The Nether as vanilla, with the Underworld below its bedrock floor.
+
+    The Underworld: from the underside of the nether's bedrock about 100 blocks of open air down to a flat floor of
+    soul sand and soul soil (y -100), cut by ravines - some are traps a few blocks deep above the bottom, some go
+    down into the void (there is no bedrock below). Where the nether's temperature noise is cold lies the Frost
+    (snow, boulders, spruces and powder snow that leads into the void), where it is hot the Fire (lava lakes,
+    volcanoes, red crystals). Both are reached through a maze. Nothing spawns there and its blocks can't be broken
+    (the plugin)."""
     g = 'underworld'
     vanilla = vload('worldgen', 'noise_settings', 'nether.json')
     v_final = without_beardifier(vanilla['noise_router']['final_density'])
-    # caverns: big blobs of air from a slow 3D noise, roughened by a faster one
-    big = new_noise(g, 'caverns', -7, (1.0, 0.5, 0.25))
-    rough = new_noise(g, 'cavern_detail', -4, (1.0, 0.5))
-    shape = add(add(mul(noise(big, 1.0, 1.6), 2.0), mul(noise(rough, 1.0, 1.0), 0.4)), -0.15)
-    # a solid floor fading in below y -96 and a solid roof from y -16 up to the nether's floor
-    caves = mx(shape, gradient(NETHER_MIN_Y, 2.5, NETHER_MIN_Y + 32, -1.5), gradient(-36, -1.5, -16, 2.5))
-    put(df_file(g, 'final_density'), interp(caves))
+
+    # the parts of the Underworld, by the same noise that picks the biomes
+    temperature = noise('minecraft:nether/temperature', 0.25, 0.0)
+
+    def part(lo, hi, edge=0.03):
+        """1 where lo < temperature < hi, fading to 0 over `edge` outside."""
+        return clamp01(mn(mul(sub(temperature, lo - edge), 1.0 / edge), mul(sub(hi + edge, temperature), 1.0 / edge)))
+    fire = part(FIRE, 10.0)
+    k = 0.1  # density per block
+
+    def flat_at(height):
+        """Solid below `height` (a function or a number), air above."""
+        return add(gradient(NETHER_MIN_Y, -NETHER_MIN_Y * k, 0, 0.0), mul(height, k)) if not isinstance(height, float) \
+            else gradient(NETHER_MIN_Y, (height - NETHER_MIN_Y) * k, 0, height * k)
+
+    bumps = new_noise(g, 'floor', -5, (1.0, 0.5))
+    lakes = new_noise(g, 'lava_lakes', -5, (1.0, 0.5))
+    volcanoes = new_noise(g, 'volcanoes', -6, (1.0, 0.3))
+    height = add(FLOOR, mul(noise(bumps, 1.0, 0.0), 2.0))
+    # the Fire: hollows for the lava lakes and volcano cones
+    height = sub(height, mul(fire, mul(clamp01(mul(sub(noise(lakes, 1.0, 0.0), 0.25), 8.0)), 5.0)))
+    height = add(height, mul(fire, mul(mx(0.0, sub(noise(volcanoes, 1.0, 0.0), 0.45)), 160.0)))
+    floor = flat_at(height)
+    # ravines: thin lines of a noise, here and there (a slower noise gates them)
+    gate_n = new_noise(g, 'ravine_gate', -7, (1.0,))
+
+    def ravine(name, octave, width):
+        n = new_noise(g, name, octave, (1.0, 0.5))
+        return add(mul(sub(absf(noise(n, 1.0, 0.0)), width), 40.0), mul(mx(0.0, sub(0.15, noise(gate_n, 1.0, 0.0))), 100.0))
+    floor = mn(floor, ravine('void_ravines', -6, 0.035))                                     # down into the void
+    floor = mn(floor, mx(ravine('trap_ravines', -5, 0.03), gradient(-124, 1.0, -122, -1.0)))  # traps, 4 blocks left
+    # the maze between the plain and the Frost and the Fire: walls 8 blocks high, with openings
+    wa, wb, doors = (new_noise(g, n, -4, (1.0,)) for n in ('maze_a', 'maze_b', 'maze_doors'))
+    walls = sub(0.06, mn(absf(noise(wa, 1.0, 0.0)), absf(noise(wb, 1.0, 0.0))))
+    walls = sub(walls, mul(mx(0.0, sub(noise(doors, 1.0, 0.0), 0.3)), 2.0))
+    maze = mn(mul(walls, 20.0), mul(sub(mx(part(-FROST_EDGE, -MAZE_OUT, 0.005), part(MAZE_IN, FIRE, 0.005)), 0.5), 4.0),
+              band(FLOOR - 4, FLOOR + 8, 1))
+    put(df_file(g, 'final_density'), interp(mx(floor, maze)))
     below = (-1000000.0, float(UNDERWORLD_TOP))
 
     def split(underworld, nether_):
@@ -639,62 +683,71 @@ def nether():
     r['depth'] = split(2.0, 0.0)
     r['ridges'] = split(2.0, 0.0)
     # (the nether's generator fills every open space below its lava sea with lava, the Underworld too: the plugin
-    # takes that lava out again while the chunk is generated, see Drain.java)
+    # takes that lava out again while the chunk is generated, except in the Fire's lakes, see Drain.java)
     s['material_rule'] = f'{NS}:nether'
     put('data/minecraft/worldgen/noise_settings/nether.json', s)
 
-    # bedrock at the bottom (y -128) and the roof (127) as before, the nether's floor at y 0-4 as before (the same
-    # pattern), then the Underworld's stone, then vanilla's nether
+    # the nether's roof (127) and floor at y 0-4 as before (the same pattern), then the Underworld, then vanilla's
+    # nether. No bedrock at the Underworld's bottom: the ravines lead into the void.
     nether_floor = cond({'type': 'minecraft:vertical_gradient', 'random_name': 'minecraft:bedrock_floor',
                          'true_at_and_below': {'absolute': UNDERWORLD_TOP},
                          'false_at_and_above': {'absolute': UNDERWORLD_TOP + 5}}, block('minecraft:bedrock'))
+    huge = 1.7976931348623157e308
+
     def floor_mix(*blocks):
         """Floor blocks in patches, by the surface noise: [(min, max, block), ...]."""
         return seq(*[cond(surface_noise(lo, hi), block(b)) for lo, hi, b in blocks])
-    big = 1.7976931348623157e308
+    pits = new_noise(g, 'powder_pits', -4, (1.0, 0.5))
     underworld_stone = seq(
-        # the Frost: snow, hidden powder snow and ice
+        on_biome('underworld_maze', block('minecraft:deepslate_bricks')),
+        # the Frost: snow; powder snow pits down to the void
         on_biome('underworld_frost', seq(
-            cond(ON_FLOOR, floor_mix((-big, -0.35, 'minecraft:powder_snow'), (-0.35, 0.4, 'minecraft:snow_block'),
-                                     (0.4, big, 'minecraft:packed_ice'))),
-            cond(UNDER_FLOOR, block('minecraft:packed_ice')),
-            cond(ON_CEILING, block('minecraft:blue_ice')))),
-        # the Fire: magma and blackstone around lava lakes
+            cond({'type': 'minecraft:noise_threshold', 'noise': pits, 'min_threshold': 0.42, 'max_threshold': huge},
+                 block('minecraft:powder_snow')),
+            cond(ON_FLOOR, block('minecraft:snow_block')),
+            cond(UNDER_FLOOR, block('minecraft:dirt')),
+            block('minecraft:deepslate'))),
+        # the Fire: magma and blackstone around the lava lakes, basalt volcanoes
         on_biome('underworld_fire', seq(
-            cond(ON_FLOOR, floor_mix((-big, 0.1, 'minecraft:magma_block'), (0.1, big, 'minecraft:blackstone'))),
-            cond(ON_CEILING, block('minecraft:basalt')),
+            cond(ON_FLOOR, floor_mix((-huge, -0.2, 'minecraft:magma_block'), (-0.2, 0.3, 'minecraft:blackstone'),
+                                     (0.3, huge, 'minecraft:basalt'))),
+            cond({'type': 'minecraft:y_above', 'add_stone_depth': False, 'anchor': {'absolute': FLOOR_Y + 4},
+                  'surface_depth_multiplier': 0}, block('minecraft:basalt')),
             block('minecraft:blackstone'))),
-        # the rest: grey and black, with soul sand and soul soil on the floors
-        cond(ON_FLOOR, floor_mix((-big, -0.4, 'minecraft:soul_sand'), (0.25, big, 'minecraft:soul_soil'))),
-        cond(ON_CEILING, block('minecraft:blackstone')),
-        cond(surface_noise(0.45, big), block('minecraft:blackstone')),
+        # the plain: soul sand and soul soil over grey and black stone
+        cond(ON_FLOOR, floor_mix((-huge, 0.0, 'minecraft:soul_sand'), (0.0, huge, 'minecraft:soul_soil'))),
+        cond(UNDER_FLOOR, block('minecraft:soul_soil')),
+        cond(surface_noise(0.45, huge), block('minecraft:blackstone')),
         block('minecraft:deepslate'))
     put(f'data/{NS}/worldgen/material_rule/nether.json', seq(
-        'minecraft:bedrock_floor',
         'minecraft:bedrock_roof',
         cond(y_above(UNDERWORLD_TOP), nether_floor),
         cond(negate(y_above(UNDERWORLD_TOP)), underworld_stone),
         'minecraft:nether'))
 
-    # features: deepslate ores, geodes and sculk, kept inside the Underworld
-    def capped_copy(name):
-        placed = vload('worldgen', 'placed_feature', name + '.json')
-        for p in placed['placement']:
-            if p['type'] == 'minecraft:height_range':
-                p['height']['max_inclusive'] = {'absolute': UNDERWORLD_TOP - 18}
-        put(f'data/{NS}/worldgen/placed_feature/{g}/{name}.json', placed)
+    def on_floor_placement(count):
+        """count per chunk, on the Underworld's floor (searched downwards from below the nether's bedrock)."""
+        return [{'type': 'minecraft:count', 'count': count}, {'type': 'minecraft:in_square'},
+                {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform',
+                                                              'min_inclusive': {'absolute': FLOOR_Y + 30},
+                                                              'max_inclusive': {'absolute': FLOOR_Y + 40}}},
+                {'type': 'minecraft:environment_scan', 'direction_of_search': 'down', 'max_steps': 60,
+                 'allowed_search_condition': {'type': 'minecraft:matching_block_tag', 'tag': 'minecraft:air'},
+                 'target_condition': {'type': 'minecraft:has_sturdy_face', 'direction': 'up'}},
+                {'type': 'minecraft:offset', 'x': 0, 'y': 1, 'z': 0},
+                {'type': 'minecraft:biome'}]
+
+    def placed(name, feature, placement):
+        put(f'data/{NS}/worldgen/placed_feature/{g}/{name}.json', {'feature': feature, 'placement': placement})
         return f'{NS}:{g}/{name}'
-    ores = ['minecraft:ore_tuff', 'minecraft:ore_coal_lower', 'minecraft:ore_iron_middle', 'minecraft:ore_iron_small',
-            'minecraft:ore_gold', 'minecraft:ore_gold_lower', 'minecraft:ore_redstone', 'minecraft:ore_redstone_lower',
-            'minecraft:ore_diamond', 'minecraft:ore_diamond_medium', 'minecraft:ore_diamond_large',
-            'minecraft:ore_diamond_buried', 'minecraft:ore_lapis', 'minecraft:ore_lapis_buried']
-    # chasms and ravines, kept inside the Underworld
-    canyon = vload('worldgen', 'carver', 'canyon.json')
-    canyon['probability'] = 0.03
-    canyon['y'] = {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': NETHER_MIN_Y + 24},
-                   'max_inclusive': {'absolute': -40}}
-    put(f'data/{NS}/worldgen/carver/{g}/chasm.json', canyon)
-    # red crystals in the Fire: geodes of red glass in blackstone
+    # the Frost: boulders and spruces, some of them giant
+    put(f'data/{NS}/worldgen/feature/{g}/boulder.json', {
+        'type': 'minecraft:block_blob', 'state': 'minecraft:cobblestone',
+        'can_place_on': {'type': 'minecraft:matching_blocks', 'blocks': ['minecraft:snow_block', 'minecraft:dirt']}})
+    frost = [placed('boulders', f'{NS}:{g}/boulder', on_floor_placement(1)),
+             placed('spruces', 'minecraft:spruce', on_floor_placement(3)),
+             placed('giant_spruces', 'minecraft:mega_pine', on_floor_placement(1))]
+    # the Fire: red crystals, geodes of red glass in the floor
     geode = vload('worldgen', 'feature', 'amethyst_geode.json')
     geode['blocks'].update({
         'inner_layer_provider': {'id': 'minecraft:red_stained_glass'},
@@ -706,12 +759,12 @@ def nether():
     put(f'data/{NS}/worldgen/feature/{g}/red_crystals.json', geode)
     crystals = vload('worldgen', 'placed_feature', 'amethyst_geode.json')
     crystals['feature'] = f'{NS}:{g}/red_crystals'
-    crystals['placement'][0]['chance'] = 4
-    crystals['placement'][2]['height'] = {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': NETHER_MIN_Y + 20},
-                                          'max_inclusive': {'absolute': -30}}
+    crystals['placement'][0]['chance'] = 3
+    crystals['placement'][2]['height'] = {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': FLOOR_Y - 12},
+                                          'max_inclusive': {'absolute': FLOOR_Y - 2}}
     put(f'data/{NS}/worldgen/placed_feature/{g}/red_crystals.json', crystals)
 
-    def underworld_biome(name, fog, particle, features):
+    def underworld_biome(name, fog, particle, decoration=(), underground=()):
         biome = copy.deepcopy(vload('worldgen', 'biome', 'plains.json'))
         a = biome['attributes']
         a.pop('minecraft:gameplay/natural_mob_spawns', None)  # nothing spawns
@@ -720,24 +773,26 @@ def nether():
                                                              'sound': 'minecraft:music.overworld.deep_dark'}}
         a['minecraft:visual/fog_color'] = fog
         a['minecraft:visual/ambient_particles'] = particles_attr(particle[0], particle[1])
-        biome['carvers'] = [f'{NS}:{g}/chasm']
+        biome['carvers'] = []
         biome['downfall'] = 0.0
         biome['effects'] = {'water_color': '#3f2a52'}
-        biome['features'] = [[], [], features[0], [], [], [], ores, features[1], [], ['minecraft:glow_lichen'], []]
+        biome['features'] = [[], [], list(underground), [], [], [], [], [], [], list(decoration), []]
         biome['has_precipitation'] = False
         biome['temperature'] = 0.9
         put(f'data/{NS}/worldgen/biome/{name}.json', biome)
 
-    sculk = [capped_copy('sculk_vein'), capped_copy('sculk_patch_deep_dark')]
-    underworld_biome('underworld', '#1d1024', ('minecraft:ash', 0.02), (['minecraft:amethyst_geode'], sculk))
-    underworld_biome('underworld_frost', '#9fb4c8', ('minecraft:snowflake', 0.01), ([], []))
-    underworld_biome('underworld_fire', '#4a120a', ('minecraft:lava', 0.004), ([f'{NS}:{g}/red_crystals'], []))
-    put(f'data/{NS}/tags/worldgen/biome/underworld.json',
-        {'values': [f'{NS}:underworld', f'{NS}:underworld_frost', f'{NS}:underworld_fire']})
+    underworld_biome('underworld', '#1d1024', ('minecraft:ash', 0.02))
+    underworld_biome('underworld_maze', '#1a1a22', ('minecraft:ash', 0.01))
+    underworld_biome('underworld_frost', '#9fb4c8', ('minecraft:snowflake', 0.01), decoration=frost)
+    underworld_biome('underworld_fire', '#4a120a', ('minecraft:lava', 0.004), underground=[f'{NS}:{g}/red_crystals'])
+    put(f'data/{NS}/tags/worldgen/biome/underworld.json', {'values': [
+        f'{NS}:underworld', f'{NS}:underworld_maze', f'{NS}:underworld_frost', f'{NS}:underworld_fire']})
 
     biomes = list(vanilla_biome_parameters('nether'))
     # the Underworld's parts by the nether's temperature noise: the Frost where it is cold, the Fire where hot
-    for name, t in (('underworld_frost', (-2.0, -0.35)), ('underworld', (-0.35, 0.35)), ('underworld_fire', (0.35, 2.0))):
+    for name, t in (('underworld_frost', (-2.0, -FROST_EDGE)), ('underworld_maze', (-FROST_EDGE, -MAZE_OUT)),
+                    ('underworld', (-MAZE_OUT, MAZE_IN)), ('underworld_maze', (MAZE_IN, FIRE)),
+                    ('underworld_fire', (FIRE, 2.0))):
         biomes.append(entry(f'{NS}:{name}', t, humidity=(-2.0, 2.0), continentalness=(-2.0, 2.0),
                             erosion=(-2.0, 2.0), weirdness=2.0, depth=2.0))
     put('data/minecraft/dimension/the_nether.json', {
