@@ -897,14 +897,19 @@ def nether():
                  block('minecraft:powder_snow')),
             floor_top(block('minecraft:snow_block')),
             block('minecraft:deepslate'))),
-        # the Rift: mud, tuff, deepslate and bricks, cracks lit with magenta and light blue glass
+        # the Rift: mud, tuff, deepslate and bricks, cracks lit with magenta and light blue glass over veins of
+        # froglights
         on_biome(['underworld_rift', 'underworld_rift_deep', 'underworld_rift_end'], seq(
-            floor_top(seq(*[cond({'type': 'minecraft:noise_threshold', 'noise': c, 'min_threshold': -0.02,
-                                  'max_threshold': 0.02},
-                                 seq(cond(surface_noise(0.0, huge), block('minecraft:magenta_stained_glass')),
-                                     block('minecraft:light_blue_stained_glass'))) for c in (crack_a, crack_b)],
-                          floor_mix((-huge, -0.3, 'minecraft:tuff'), (-0.3, 0.2, 'minecraft:mud'),
-                                    (0.2, 0.5, 'minecraft:deepslate_bricks'), (0.5, huge, 'minecraft:deepslate')))),
+            # (glass on top, froglight veins below it)
+            *[cond({'type': 'minecraft:noise_threshold', 'noise': c, 'min_threshold': -0.02, 'max_threshold': 0.02},
+                   seq(floor_top(seq(cond(surface_noise(0.0, huge), block('minecraft:magenta_stained_glass')),
+                                     block('minecraft:light_blue_stained_glass')), 1),
+                       floor_top(seq(cond(surface_noise(0.0, huge),
+                                          block({'Name': 'minecraft:pearlescent_froglight', 'Properties': {'axis': 'y'}})),
+                                     block({'Name': 'minecraft:verdant_froglight', 'Properties': {'axis': 'y'}})), 7)))
+              for c in (crack_a, crack_b)],
+            floor_top(floor_mix((-huge, -0.3, 'minecraft:tuff'), (-0.3, 0.2, 'minecraft:mud'),
+                                (0.2, 0.5, 'minecraft:deepslate_bricks'), (0.5, huge, 'minecraft:deepslate'))),
             block('minecraft:deepslate_bricks'))),
         floor_top(ground_mix),
         cond(surface_noise(0.45, huge), block('minecraft:blackstone')),
