@@ -618,6 +618,7 @@ FROST_EDGE = 0.42
 MAZE_OUT = 0.32
 MAZE_IN = 0.32
 FIRE = 0.42
+MAZE_WALLS = 50.0    # how high the maze walls are, above the floor
 # the Rift, by its own slow noise: holes from RIFT_START, nothing left from RIFT_VOID; its biome from RIFT_BIOME
 RIFT_START = 0.3
 RIFT_VOID = 0.55
@@ -669,12 +670,12 @@ def nether():
         return add(mul(sub(absf(noise(n, 1.0, 0.0)), width), 40.0), mul(mx(0.0, sub(0.15, noise(gate_n, 1.0, 0.0))), 100.0))
     floor = mn(floor, ravine('void_ravines', -6, 0.035))                                     # down into the void
     floor = mn(floor, mx(ravine('trap_ravines', -5, 0.03), gradient(-124, 1.0, -122, -1.0)))  # traps, 4 blocks left
-    # the maze between the plain and the Frost and the Fire: walls 8 blocks high, with openings
+    # the maze between the plain and the Frost and the Fire: walls 50 blocks high (no way over them), with openings
     wa, wb, doors = (new_noise(g, n, -4, (1.0,)) for n in ('maze_a', 'maze_b', 'maze_doors'))
     walls = sub(0.06, mn(absf(noise(wa, 1.0, 0.0)), absf(noise(wb, 1.0, 0.0))))
     walls = sub(walls, mul(mx(0.0, sub(noise(doors, 1.0, 0.0), 0.3)), 2.0))
     maze = mn(mul(walls, 20.0), mul(sub(mx(part(-FROST_EDGE, -MAZE_OUT, 0.005), part(MAZE_IN, FIRE, 0.005)), 0.5), 4.0),
-              flat_at(add(plain, 8.0)))
+              flat_at(add(plain, MAZE_WALLS)))
     # the Rift: here and there the Underworld breaks apart - first holes, then pieces, then only the void
     rift_n = new_noise(g, 'rift', -9, (1.0, 0.5))
     put(df_file(g, 'rift'), {'type': 'minecraft:cache', 'input': noise(rift_n, 1.0, 0.0)})

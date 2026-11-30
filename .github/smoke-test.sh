@@ -194,6 +194,9 @@ else
       read -r BX BZ < <(grep -o "nearest realmshift:$b is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/')
       preview underworld 64 "$BX" "$BZ"
       echo "$b at $BX $BZ: $(grep -o "Preview of underworld at $BX $BZ written: .*" "$LOG" | tail -1)"
+      if [ "$b" = underworld_maze ]; then
+        [ "$(st underworld "$BX" "$BZ" max)" -ge -60 ] || fail "the maze walls are low (max $(st underworld "$BX" "$BZ" max))"
+      fi
     else
       fail "no $b in the Underworld"
     fi
