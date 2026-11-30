@@ -11,10 +11,14 @@
         "left": {
           "type": "minecraft:add",
           "left": {
-            "type": "minecraft:noise",
-            "noise": "realmshift:underworld/caverns",
-            "xz_scale": 1.0,
-            "y_scale": 1.6
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:noise",
+              "noise": "realmshift:underworld/caverns",
+              "xz_scale": 1.0,
+              "y_scale": 1.6
+            },
+            "right": 2.0
           },
           "right": {
             "type": "minecraft:mul",
@@ -24,10 +28,10 @@
               "xz_scale": 1.0,
               "y_scale": 1.0
             },
-            "right": 0.25
+            "right": 0.4
           }
         },
-        "right": 0.12
+        "right": 0.05
       },
       "right": {
         "type": "minecraft:gradient",

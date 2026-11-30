@@ -621,7 +621,7 @@ def nether():
     # caverns: big blobs of air from a slow 3D noise, roughened by a faster one
     big = new_noise(g, 'caverns', -7, (1.0, 0.5, 0.25))
     rough = new_noise(g, 'cavern_detail', -4, (1.0, 0.5))
-    shape = add(add(noise(big, 1.0, 1.6), mul(noise(rough, 1.0, 1.0), 0.25)), 0.12)
+    shape = add(add(mul(noise(big, 1.0, 1.6), 2.0), mul(noise(rough, 1.0, 1.0), 0.4)), 0.05)
     # a solid floor fading in below y -96 and a solid roof from y -16 up to the nether's floor
     caves = mx(shape, gradient(NETHER_MIN_Y, 2.5, NETHER_MIN_Y + 32, -1.5), gradient(-36, -1.5, -16, 2.5))
     put(df_file(g, 'final_density'), interp(caves))
