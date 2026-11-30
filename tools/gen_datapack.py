@@ -612,6 +612,7 @@ UNDERWORLD_TOP = 0     # the nether's bedrock floor starts here; the Underworld 
 NETHER_MIN_Y = -128
 FLOOR_Y = -100         # the Underworld's floor
 FLOOR = float(FLOOR_Y)
+HILLS = 7.0          # how high the hills of the floor go (blocks, up and down)
 # the parts of the Underworld by the nether's temperature noise: Frost | maze | plain | maze | Fire
 FROST_EDGE = 0.42
 MAZE_OUT = 0.32
@@ -626,7 +627,7 @@ RIFT_BIOME = 0.4
 def nether():
     """The Nether as vanilla, with the Underworld below its bedrock floor.
 
-    The Underworld: from the underside of the nether's bedrock about 100 blocks of open air down to a flat floor of
+    The Underworld: from the underside of the nether's bedrock about 100 blocks of open air down to a hilly floor of
     soul sand and soul soil (y -100), cut by ravines - some are traps a few blocks deep above the bottom, some go
     down into the void (there is no bedrock below). Where the nether's temperature noise is cold lies the Frost
     (snow, boulders, spruces and powder snow that leads into the void), where it is hot the Fire (lava lakes,
@@ -650,10 +651,12 @@ def nether():
         return add(gradient(NETHER_MIN_Y, -NETHER_MIN_Y * k, 0, 0.0), mul(height, k)) if not isinstance(height, float) \
             else gradient(NETHER_MIN_Y, (height - NETHER_MIN_Y) * k, 0, height * k)
 
-    bumps = new_noise(g, 'floor', -5, (1.0, 0.5))
+    hills = new_noise(g, 'hills', -6, (1.0, 0.5))
     lakes = new_noise(g, 'lava_lakes', -5, (1.0, 0.5))
     volcanoes = new_noise(g, 'volcanoes', -6, (1.0, 0.3))
-    height = add(FLOOR, mul(noise(bumps, 1.0, 0.0), 2.0))
+    # gentle hills, like plains
+    plain = add(FLOOR, mul(noise(hills, 1.0, 0.0), HILLS))
+    height = plain
     # the Fire: hollows for the lava lakes and volcano cones
     height = sub(height, mul(fire, mul(clamp01(mul(sub(noise(lakes, 1.0, 0.0), 0.25), 8.0)), 5.0)))
     height = add(height, mul(fire, mul(mx(0.0, sub(noise(volcanoes, 1.0, 0.0), 0.45)), 260.0)))
@@ -671,7 +674,7 @@ def nether():
     walls = sub(0.06, mn(absf(noise(wa, 1.0, 0.0)), absf(noise(wb, 1.0, 0.0))))
     walls = sub(walls, mul(mx(0.0, sub(noise(doors, 1.0, 0.0), 0.3)), 2.0))
     maze = mn(mul(walls, 20.0), mul(sub(mx(part(-FROST_EDGE, -MAZE_OUT, 0.005), part(MAZE_IN, FIRE, 0.005)), 0.5), 4.0),
-              band(FLOOR - 4, FLOOR + 8, 1))
+              flat_at(add(plain, 8.0)))
     # the Rift: here and there the Underworld breaks apart - first holes, then pieces, then only the void
     rift_n = new_noise(g, 'rift', -9, (1.0, 0.5))
     put(df_file(g, 'rift'), {'type': 'minecraft:cache', 'input': noise(rift_n, 1.0, 0.0)})
@@ -711,8 +714,16 @@ def nether():
     pits = new_noise(g, 'powder_pits', -4, (1.0, 0.5))
     # (the floor's top is found by its height, not by the stone above it: when the surface is built, the Underworld
     # is still full of lava - the plugin drains it later - and lava doesn't count as open space)
-    def floor_top(rule):
-        return cond(y_above(FLOOR_Y - 4), rule)
+    def floor_top(rule, depth=3):
+        """The top `depth` blocks of the hills. Found from the hills' own noise, slice by slice: the stone above
+        can't tell (when the surface is built, the Underworld is still full of lava, which doesn't count as open)."""
+        lo, hi = FLOOR_Y - int(HILLS) - 2, FLOOR_Y + int(HILLS) + 2
+        slices = [cond(y_above(hi), rule)]
+        for h in range(lo, hi):
+            top = {'type': 'minecraft:noise_threshold', 'noise': hills, 'min_threshold': -huge,
+                   'max_threshold': (h + depth - FLOOR_Y) / HILLS}
+            slices.append(cond(y_above(h), cond(negate(y_above(h + 1)), cond(top, rule))))
+        return seq(*slices)
     underworld_stone = seq(
         on_biome('underworld_maze', block('minecraft:deepslate_bricks')),
         # the Frost: snow; powder snow pits down to the void
@@ -723,7 +734,7 @@ def nether():
             block('minecraft:deepslate'))),
         # the Fire: magma, blackstone and basalt; basalt volcanoes
         on_biome('underworld_fire', seq(
-            cond(y_above(FLOOR_Y + 4), block('minecraft:basalt')),
+            cond(y_above(FLOOR_Y + int(HILLS) + 3), block('minecraft:basalt')),
             floor_top(floor_mix((-huge, -0.2, 'minecraft:magma_block'), (-0.2, 0.3, 'minecraft:blackstone'),
                                 (0.3, huge, 'minecraft:basalt'))),
             block('minecraft:blackstone'))),

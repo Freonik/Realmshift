@@ -33,11 +33,11 @@
                       "type": "minecraft:mul",
                       "left": {
                         "type": "minecraft:noise",
-                        "noise": "realmshift:underworld/floor",
+                        "noise": "realmshift:underworld/hills",
                         "xz_scale": 1.0,
                         "y_scale": 0.0
                       },
-                      "right": 2.0
+                      "right": 7.0
                     }
                   },
                   "right": {
@@ -392,22 +392,36 @@
           }
         },
         "right": {
-          "type": "minecraft:min",
+          "type": "minecraft:add",
           "left": {
             "type": "minecraft:gradient",
             "axis": "y",
-            "from_coordinate": -105.0,
-            "from_value": -1.0,
-            "to_coordinate": -104.0,
-            "to_value": 0.5
+            "from_coordinate": -128,
+            "from_value": 12.8,
+            "to_coordinate": 0,
+            "to_value": 0.0
           },
           "right": {
-            "type": "minecraft:gradient",
-            "axis": "y",
-            "from_coordinate": -92.0,
-            "from_value": 0.5,
-            "to_coordinate": -91.0,
-            "to_value": -1.0
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:add",
+                "left": -100.0,
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:underworld/hills",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  },
+                  "right": 7.0
+                }
+              },
+              "right": 8.0
+            },
+            "right": 0.1
           }
         }
       }
