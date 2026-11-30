@@ -1,0 +1,43 @@
+name: Vanilla reports
+
+# Runs the vanilla server's data generator and keeps its reports (the exact biome parameters of the overworld and
+# the nether, which are only in the game's code) on the vanilla-reports branch. The datapack generator reads them.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/vanilla-reports.yml' ]
+
+permissions:
+  contents: write
+
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Vanilla 26.3 server
+        run: |
+          MANIFEST=$(curl -fsSL https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
+          VERSION_URL=$(echo "$MANIFEST" | jq -r '.versions[] | select(.id == "26.3") | .url')
+          SERVER_URL=$(curl -fsSL "$VERSION_URL" | jq -r '.downloads.server.url')
+          curl -fsSL -o server.jar "$SERVER_URL"
+
+      - name: Data generator reports
+        run: |
+          java -DbundlerMainClass=net.minecraft.data.Main -jar server.jar --reports --output generated
+          find generated -maxdepth 3 | head -50
+
+      - name: Keep them on the vanilla-reports branch
+        run: |
+          mkdir out
+          cp -r generated/reports out/
+          cd out
+          git init -q -b vanilla-reports
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Vanilla 26.3 data generator reports"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" vanilla-reports
