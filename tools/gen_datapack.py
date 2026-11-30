@@ -370,14 +370,14 @@ def far_lands_wall(g):
     """The real Far Lands: a wall of stone from the ground to y ~260, full of holes and shelves, that runs on and on
     outwards. Like in old Minecraft, its pattern only changes across the way out and up, never along it: where x is
     the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
-    n = new_noise(g, 'far_lands', -5, (1.0, 0.5, 0.25))
+    n = new_noise(g, 'far_lands', -4, (1.0, 0.6, 0.3))
 
     def stretched(across):
-        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 1.4, 'shift_x': across,
+        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.7, 'shift_x': across,
                 'shift_z': 0.0}
     x, z = coordinate('x'), coordinate('z')
     pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z), stretched(x))
-    return mn(add(pattern, 0.22), gradient(230, 1.0, 290, -1.0))
+    return mn(add(pattern, 0.03), gradient(230, 1.0, 290, -1.0))
 
 
 def far_terrain(g, classic_base):

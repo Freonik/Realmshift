@@ -161,7 +161,7 @@
           "type": "minecraft:noise",
           "noise": "realmshift:farlands/far_lands",
           "xz_scale": 0.0,
-          "y_scale": 1.4,
+          "y_scale": 0.7,
           "shift_x": {
             "type": "minecraft:gradient",
             "axis": "z",
@@ -176,7 +176,7 @@
           "type": "minecraft:noise",
           "noise": "realmshift:farlands/far_lands",
           "xz_scale": 0.0,
-          "y_scale": 1.4,
+          "y_scale": 0.7,
           "shift_x": {
             "type": "minecraft:gradient",
             "axis": "x",
@@ -188,7 +188,7 @@
           "shift_z": 0.0
         }
       },
-      "right": 0.22
+      "right": 0.03
     },
     "right": {
       "type": "minecraft:gradient",
