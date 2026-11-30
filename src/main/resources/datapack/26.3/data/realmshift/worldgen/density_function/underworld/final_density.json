@@ -37,7 +37,7 @@
                         "xz_scale": 1.0,
                         "y_scale": 0.0
                       },
-                      "right": 7.0
+                      "right": 16.0
                     }
                   },
                   "right": {
@@ -416,7 +416,7 @@
                     "xz_scale": 1.0,
                     "y_scale": 0.0
                   },
-                  "right": 7.0
+                  "right": 16.0
                 }
               },
               "right": 8.0

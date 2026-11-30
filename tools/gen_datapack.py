@@ -612,7 +612,7 @@ UNDERWORLD_TOP = 0     # the nether's bedrock floor starts here; the Underworld 
 NETHER_MIN_Y = -128
 FLOOR_Y = -100         # the Underworld's floor
 FLOOR = float(FLOOR_Y)
-HILLS = 7.0          # how high the hills of the floor go (blocks, up and down)
+HILLS = 16.0         # how strong the hills of the floor are (the noise mostly stays within +-0.4: about 6 blocks up and down)
 # the parts of the Underworld by the nether's temperature noise: Frost | maze | plain | maze | Fire
 FROST_EDGE = 0.42
 MAZE_OUT = 0.32

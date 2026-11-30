@@ -88,13 +88,355 @@
                         "type": "minecraft:y_above",
                         "add_stone_depth": false,
                         "anchor": {
-                          "absolute": -91
+                          "absolute": -82
                         },
                         "surface_depth_multiplier": 0
                       },
                       "then_run": {
                         "type": "minecraft:block",
                         "result_state": "minecraft:snow_block"
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -118
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -117
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.9375
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -117
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -116
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.875
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -116
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -115
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.8125
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -115
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -114
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.75
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -114
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -113
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.6875
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -113
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -112
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.625
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -112
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -111
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.5625
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -111
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -110
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.5
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -110
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -109
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.4375
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
                       }
                     },
                     {
@@ -126,7 +468,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.8571428571428571
+                            "max_threshold": -0.375
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -164,7 +506,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.7142857142857143
+                            "max_threshold": -0.3125
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -202,7 +544,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.5714285714285714
+                            "max_threshold": -0.25
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -240,7 +582,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.42857142857142855
+                            "max_threshold": -0.1875
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -278,7 +620,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.2857142857142857
+                            "max_threshold": -0.125
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -316,7 +658,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.14285714285714285
+                            "max_threshold": -0.0625
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -392,7 +734,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.14285714285714285
+                            "max_threshold": 0.0625
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -430,7 +772,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.2857142857142857
+                            "max_threshold": 0.125
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -468,7 +810,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.42857142857142855
+                            "max_threshold": 0.1875
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -506,7 +848,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.5714285714285714
+                            "max_threshold": 0.25
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -544,7 +886,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.7142857142857143
+                            "max_threshold": 0.3125
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -582,7 +924,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.8571428571428571
+                            "max_threshold": 0.375
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -620,7 +962,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.0
+                            "max_threshold": 0.4375
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -658,7 +1000,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.1428571428571428
+                            "max_threshold": 0.5
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -696,7 +1038,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.2857142857142858
+                            "max_threshold": 0.5625
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -734,7 +1076,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.4285714285714286
+                            "max_threshold": 0.625
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -772,7 +1114,349 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.5714285714285714
+                            "max_threshold": 0.6875
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -91
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -90
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.75
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -90
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -89
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.8125
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -89
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -88
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.875
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -88
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -87
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.9375
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -87
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -86
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -86
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -85
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.0625
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -85
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -84
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.125
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -84
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -83
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.1875
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:snow_block"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -83
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -82
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.25
                           },
                           "then_run": {
                             "type": "minecraft:block",
@@ -805,7 +1489,7 @@
                     "type": "minecraft:y_above",
                     "add_stone_depth": false,
                     "anchor": {
-                      "absolute": -90
+                      "absolute": -81
                     },
                     "surface_depth_multiplier": 0
                   },
@@ -823,7 +1507,7 @@
                         "type": "minecraft:y_above",
                         "add_stone_depth": false,
                         "anchor": {
-                          "absolute": -91
+                          "absolute": -82
                         },
                         "surface_depth_multiplier": 0
                       },
@@ -878,6 +1562,708 @@
                         "type": "minecraft:y_above",
                         "add_stone_depth": false,
                         "anchor": {
+                          "absolute": -118
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -117
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.9375
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -117
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -116
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.875
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -116
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -115
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.8125
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -115
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -114
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.75
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -114
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -113
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.6875
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -113
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -112
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.625
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -112
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -111
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.5625
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -111
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -110
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.5
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -110
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -109
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": -0.4375
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
                           "absolute": -109
                         },
                         "surface_depth_multiplier": 0
@@ -901,7 +2287,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.8571428571428571
+                            "max_threshold": -0.375
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -979,7 +2365,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.7142857142857143
+                            "max_threshold": -0.3125
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1057,7 +2443,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.5714285714285714
+                            "max_threshold": -0.25
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1135,7 +2521,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.42857142857142855
+                            "max_threshold": -0.1875
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1213,7 +2599,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.2857142857142857
+                            "max_threshold": -0.125
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1291,7 +2677,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": -0.14285714285714285
+                            "max_threshold": -0.0625
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1447,7 +2833,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.14285714285714285
+                            "max_threshold": 0.0625
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1525,7 +2911,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.2857142857142857
+                            "max_threshold": 0.125
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1603,7 +2989,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.42857142857142855
+                            "max_threshold": 0.1875
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1681,7 +3067,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.5714285714285714
+                            "max_threshold": 0.25
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1759,7 +3145,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.7142857142857143
+                            "max_threshold": 0.3125
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1837,7 +3223,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 0.8571428571428571
+                            "max_threshold": 0.375
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1915,7 +3301,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.0
+                            "max_threshold": 0.4375
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -1993,7 +3379,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.1428571428571428
+                            "max_threshold": 0.5
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -2071,7 +3457,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.2857142857142858
+                            "max_threshold": 0.5625
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -2149,7 +3535,7 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.4285714285714286
+                            "max_threshold": 0.625
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -2227,7 +3613,709 @@
                             "type": "minecraft:noise_threshold",
                             "noise": "realmshift:underworld/hills",
                             "min_threshold": -1.7976931348623157e+308,
-                            "max_threshold": 1.5714285714285714
+                            "max_threshold": 0.6875
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -91
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -90
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.75
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -90
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -89
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.8125
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -89
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -88
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.875
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -88
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -87
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.9375
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -87
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -86
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -86
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -85
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.0625
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -85
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -84
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.125
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -84
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -83
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.1875
+                          },
+                          "then_run": {
+                            "type": "minecraft:sequence",
+                            "sequence": [
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -1.7976931348623157e+308,
+                                  "max_threshold": -0.2
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:magma_block"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": -0.2,
+                                  "max_threshold": 0.3
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:blackstone"
+                                }
+                              },
+                              {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "minecraft:surface",
+                                  "min_threshold": 0.3,
+                                  "max_threshold": 1.7976931348623157e+308
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": "minecraft:basalt"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "minecraft:y_above",
+                        "add_stone_depth": false,
+                        "anchor": {
+                          "absolute": -83
+                        },
+                        "surface_depth_multiplier": 0
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "add_stone_depth": false,
+                            "anchor": {
+                              "absolute": -82
+                            },
+                            "surface_depth_multiplier": 0
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "realmshift:underworld/hills",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 1.25
                           },
                           "then_run": {
                             "type": "minecraft:sequence",
@@ -2294,7 +4382,7 @@
                   "type": "minecraft:y_above",
                   "add_stone_depth": false,
                   "anchor": {
-                    "absolute": -91
+                    "absolute": -82
                   },
                   "surface_depth_multiplier": 0
                 },
@@ -2336,6 +4424,591 @@
                   "type": "minecraft:y_above",
                   "add_stone_depth": false,
                   "anchor": {
+                    "absolute": -118
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -117
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.9375
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -117
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -116
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.875
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -116
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -115
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.8125
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -115
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -114
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.75
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -114
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -113
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.6875
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -113
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -112
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.625
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -112
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -111
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.5625
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -111
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -110
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.5
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -110
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -109
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": -0.4375
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
                     "absolute": -109
                   },
                   "surface_depth_multiplier": 0
@@ -2359,7 +5032,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": -0.8571428571428571
+                      "max_threshold": -0.375
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -2424,7 +5097,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": -0.7142857142857143
+                      "max_threshold": -0.3125
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -2489,7 +5162,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": -0.5714285714285714
+                      "max_threshold": -0.25
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -2554,7 +5227,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": -0.42857142857142855
+                      "max_threshold": -0.1875
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -2619,7 +5292,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": -0.2857142857142857
+                      "max_threshold": -0.125
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -2684,7 +5357,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": -0.14285714285714285
+                      "max_threshold": -0.0625
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -2814,7 +5487,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 0.14285714285714285
+                      "max_threshold": 0.0625
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -2879,7 +5552,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 0.2857142857142857
+                      "max_threshold": 0.125
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -2944,7 +5617,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 0.42857142857142855
+                      "max_threshold": 0.1875
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -3009,7 +5682,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 0.5714285714285714
+                      "max_threshold": 0.25
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -3074,7 +5747,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 0.7142857142857143
+                      "max_threshold": 0.3125
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -3139,7 +5812,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 0.8571428571428571
+                      "max_threshold": 0.375
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -3204,7 +5877,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 1.0
+                      "max_threshold": 0.4375
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -3269,7 +5942,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 1.1428571428571428
+                      "max_threshold": 0.5
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -3334,7 +6007,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 1.2857142857142858
+                      "max_threshold": 0.5625
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -3399,7 +6072,7 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 1.4285714285714286
+                      "max_threshold": 0.625
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
@@ -3464,7 +6137,592 @@
                       "type": "minecraft:noise_threshold",
                       "noise": "realmshift:underworld/hills",
                       "min_threshold": -1.7976931348623157e+308,
-                      "max_threshold": 1.5714285714285714
+                      "max_threshold": 0.6875
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -91
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -90
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 0.75
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -90
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -89
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 0.8125
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -89
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -88
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 0.875
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -88
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -87
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 0.9375
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -87
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -86
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 1.0
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -86
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -85
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 1.0625
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -85
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -84
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 1.125
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -84
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -83
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 1.1875
+                    },
+                    "then_run": {
+                      "type": "minecraft:sequence",
+                      "sequence": [
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": -1.7976931348623157e+308,
+                            "max_threshold": 0.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_sand"
+                          }
+                        },
+                        {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "minecraft:surface",
+                            "min_threshold": 0.0,
+                            "max_threshold": 1.7976931348623157e+308
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": "minecraft:soul_soil"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecraft:condition",
+                "if_true": {
+                  "type": "minecraft:y_above",
+                  "add_stone_depth": false,
+                  "anchor": {
+                    "absolute": -83
+                  },
+                  "surface_depth_multiplier": 0
+                },
+                "then_run": {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "minecraft:y_above",
+                      "add_stone_depth": false,
+                      "anchor": {
+                        "absolute": -82
+                      },
+                      "surface_depth_multiplier": 0
+                    }
+                  },
+                  "then_run": {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "minecraft:noise_threshold",
+                      "noise": "realmshift:underworld/hills",
+                      "min_threshold": -1.7976931348623157e+308,
+                      "max_threshold": 1.25
                     },
                     "then_run": {
                       "type": "minecraft:sequence",
