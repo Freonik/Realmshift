@@ -135,7 +135,7 @@ r() { st overworld "${MID[$1]}" 0 "$2"; }
 if ! wait_for 'Done (' 900; then
   fail "The server didn't start"
 else
-  grep -q '\[Realmshift\] Corrupted rings from 75000 blocks, the Void from 160000; the Underworld below the nether (y -288 to 0)' "$LOG" \
+  grep -q '\[Realmshift\] Corrupted rings from 75000 blocks, the Void from 160000; the Underworld below the nether (y -368 to 0)' "$LOG" \
     || fail "Realmshift didn't report the rings and the Underworld"
   cmd "datapack list enabled"
   wait_for 'enabled.*realmshift' 20 || fail "the Realmshift datapack isn't enabled"
@@ -201,7 +201,7 @@ else
   [ "$(st underworld 0 0 void)" -le 50 ] || fail "the Underworld has no caverns ($(st underworld 0 0 void)% without a floor)"
   [ "$(st overworld 162500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 162500 0 lava)%)"
   [ "$(st underworld 0 0 max)" -le -10 ] || fail "the Underworld's floors reach the nether ($(st underworld 0 0 max))"
-  [ "$(st underworld 0 0 avg)" -le -230 ] || fail "the Underworld's floor isn't 250 blocks down (avg $(st underworld 0 0 avg))"
+  [ "$(st underworld 0 0 avg)" -le -240 ] || fail "the Underworld's floor isn't 325 blocks down (avg $(st underworld 0 0 avg))"
   # the Frost, the Fire and the maze: found by their biomes, rendered too
   for b in underworld_frost underworld_fire underworld_maze; do
     cmd "execute in minecraft:the_nether positioned 0 -60 0 run locate biome realmshift:$b"
@@ -210,7 +210,7 @@ else
       preview underworld 64 "$BX" "$BZ"
       echo "$b at $BX $BZ: $(grep -o "Preview of underworld at $BX $BZ written: .*" "$LOG" | tail -1)"
       if [ "$b" = underworld_maze ]; then
-        [ "$(st underworld "$BX" "$BZ" max)" -ge -215 ] || fail "the maze walls are low (max $(st underworld "$BX" "$BZ" max))"
+        [ "$(st underworld "$BX" "$BZ" max)" -ge -270 ] || fail "the maze walls are low (max $(st underworld "$BX" "$BZ" max))"
       fi
     else
       fail "no $b in the Underworld"
@@ -218,12 +218,12 @@ else
   done
   # the plain far out, the breaking edge and the void behind it (the Frost, the Fire and the maze only in the middle)
   preview underworld 64 10000 0
-  [ "$(st underworld 10000 0 avg)" -le -230 ] || fail "no plain at 10000 in the Underworld"
+  [ "$(st underworld 10000 0 avg)" -le -305 ] || fail "no plain at 10000 in the Underworld"
   preview underworld 64 25000 0
   [ "$(st underworld 25000 0 void)" -ge 10 ] || fail "the Underworld doesn't break apart at 25000 ($(st underworld 25000 0 void)% void)"
   preview underworld 32 31000 0
   [ "$(st underworld 31000 0 void)" -ge 95 ] || fail "the Underworld goes on past 30000 ($(st underworld 31000 0 void)% void)"
-  check_biome minecraft:the_nether 10000 -240 0 realmshift:underworld plain_10000 || fail "not the plain at 10000"
+  check_biome minecraft:the_nether 10000 -315 0 realmshift:underworld plain_10000 || fail "not the plain at 10000"
   check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' underworld || fail "the Underworld biome isn't there"
   check_biome minecraft:the_nether 0 64 0 '#minecraft:is_nether' nether || fail "no nether biome above the Underworld"
   cmd "execute in minecraft:the_nether if block 0 0 0 minecraft:bedrock if block 0 -60 0 minecraft:air if block 0 -200 0 minecraft:air run say BEDROCK_OK"

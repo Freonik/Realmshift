@@ -28,10 +28,10 @@
                           "left": {
                             "type": "minecraft:gradient",
                             "axis": "y",
-                            "from_coordinate": -128,
-                            "from_value": -128.0,
-                            "to_coordinate": 320,
-                            "to_value": 320.0
+                            "from_coordinate": -1024,
+                            "from_value": -1024.0,
+                            "to_coordinate": 1024,
+                            "to_value": 1024.0
                           },
                           "right": {
                             "type": "minecraft:add",
@@ -64,10 +64,10 @@
                           "left": {
                             "type": "minecraft:gradient",
                             "axis": "y",
-                            "from_coordinate": -128,
-                            "from_value": -128.0,
-                            "to_coordinate": 320,
-                            "to_value": 320.0
+                            "from_coordinate": -1024,
+                            "from_value": -1024.0,
+                            "to_coordinate": 1024,
+                            "to_value": 1024.0
                           },
                           "right": {
                             "type": "minecraft:add",
@@ -101,10 +101,10 @@
                         "left": {
                           "type": "minecraft:gradient",
                           "axis": "y",
-                          "from_coordinate": -128,
-                          "from_value": -128.0,
-                          "to_coordinate": 320,
-                          "to_value": 320.0
+                          "from_coordinate": -1024,
+                          "from_value": -1024.0,
+                          "to_coordinate": 1024,
+                          "to_value": 1024.0
                         },
                         "right": {
                           "type": "minecraft:add",
@@ -138,10 +138,10 @@
                       "left": {
                         "type": "minecraft:gradient",
                         "axis": "y",
-                        "from_coordinate": -128,
-                        "from_value": -128.0,
-                        "to_coordinate": 320,
-                        "to_value": 320.0
+                        "from_coordinate": -1024,
+                        "from_value": -1024.0,
+                        "to_coordinate": 1024,
+                        "to_value": 1024.0
                       },
                       "right": {
                         "type": "minecraft:add",
@@ -175,10 +175,10 @@
                     "left": {
                       "type": "minecraft:gradient",
                       "axis": "y",
-                      "from_coordinate": -128,
-                      "from_value": -128.0,
-                      "to_coordinate": 320,
-                      "to_value": 320.0
+                      "from_coordinate": -1024,
+                      "from_value": -1024.0,
+                      "to_coordinate": 1024,
+                      "to_value": 1024.0
                     },
                     "right": {
                       "type": "minecraft:add",
@@ -212,10 +212,10 @@
                   "left": {
                     "type": "minecraft:gradient",
                     "axis": "y",
-                    "from_coordinate": -128,
-                    "from_value": -128.0,
-                    "to_coordinate": 320,
-                    "to_value": 320.0
+                    "from_coordinate": -1024,
+                    "from_value": -1024.0,
+                    "to_coordinate": 1024,
+                    "to_value": 1024.0
                   },
                   "right": {
                     "type": "minecraft:add",
@@ -249,10 +249,10 @@
                 "left": {
                   "type": "minecraft:gradient",
                   "axis": "y",
-                  "from_coordinate": -128,
-                  "from_value": -128.0,
-                  "to_coordinate": 320,
-                  "to_value": 320.0
+                  "from_coordinate": -1024,
+                  "from_value": -1024.0,
+                  "to_coordinate": 1024,
+                  "to_value": 1024.0
                 },
                 "right": {
                   "type": "minecraft:add",
@@ -286,10 +286,10 @@
               "left": {
                 "type": "minecraft:gradient",
                 "axis": "y",
-                "from_coordinate": -128,
-                "from_value": -128.0,
-                "to_coordinate": 320,
-                "to_value": 320.0
+                "from_coordinate": -1024,
+                "from_value": -1024.0,
+                "to_coordinate": 1024,
+                "to_value": 1024.0
               },
               "right": {
                 "type": "minecraft:add",
@@ -323,10 +323,10 @@
             "left": {
               "type": "minecraft:gradient",
               "axis": "y",
-              "from_coordinate": -128,
-              "from_value": -128.0,
-              "to_coordinate": 320,
-              "to_value": 320.0
+              "from_coordinate": -1024,
+              "from_value": -1024.0,
+              "to_coordinate": 1024,
+              "to_value": 1024.0
             },
             "right": {
               "type": "minecraft:add",
@@ -360,10 +360,10 @@
           "left": {
             "type": "minecraft:gradient",
             "axis": "y",
-            "from_coordinate": -128,
-            "from_value": -128.0,
-            "to_coordinate": 320,
-            "to_value": 320.0
+            "from_coordinate": -1024,
+            "from_value": -1024.0,
+            "to_coordinate": 1024,
+            "to_value": 1024.0
           },
           "right": {
             "type": "minecraft:add",

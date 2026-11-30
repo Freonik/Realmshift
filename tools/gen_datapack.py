@@ -248,7 +248,7 @@ def without_beardifier(f):
 
 def y_value():
     """The block's own y."""
-    return gradient(-128, -128.0, 320, 320.0)
+    return gradient(-1024, -1024.0, 1024, 1024.0)
 
 
 def band(y0, y1, edge=20):
@@ -724,13 +724,14 @@ def overworld():
 # ---------------------------------------------------------------- the nether and the underworld
 
 UNDERWORLD_TOP = 0     # the nether's bedrock floor starts here; the Underworld is everything below
-NETHER_MIN_Y = -288
-FLOOR_Y = -250         # the Underworld's floor: 250 blocks of air below the nether's bedrock
+NETHER_MIN_Y = -368
+FLOOR_Y = -325         # the Underworld's floor: 325 blocks of air below the nether's bedrock
 FLOOR = float(FLOOR_Y)
 HILLS = 16.0         # how strong the hills of the floor are (the noise mostly stays within +-0.4: about 6 blocks up and down)
-CORE = 300.0         # the Frost and the Fire: within this distance from 0,0
-MAZE_R = 600.0       # the maze: from CORE to here
-MAZE_WALLS = 50.0    # how high the maze walls are, above the floor
+MAZE_R = 700.0       # the maze: everything within this distance from 0,0 ...
+POCKET_X = 400.0     # ... except the Frost around (-400, 0) and the Fire around (400, 0)
+POCKET_R = 200.0
+MAZE_WALLS = 75.0    # how high the maze walls are, above the floor
 PLAIN_END = 20000.0  # the plain of soul sand and soul soil: up to here
 VOID_START = 30000.0  # breaking apart up to here, then only the void
 
@@ -752,9 +753,16 @@ def nether():
     # in the middle, walled in by the maze; around it the plain out to 20,000 blocks; then it breaks apart until
     # only the void is left from 30,000 on. The Frost, the Fire and the maze are there only once.
     d = distance()
-    x = coordinate('x')
     big = 1000000.0
-    core_fire = range_choice(d, -big, CORE, range_choice(x, 0.0, big, 1.0, 0.0), 0.0)
+
+    def distance_to(px):
+        return {'type': 'minecraft:cache', 'input': {
+            'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
+            'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [px, 0, 0]}}}
+    put(df_file(g, 'to_frost'), distance_to(-POCKET_X))
+    put(df_file(g, 'to_fire'), distance_to(POCKET_X))
+    d_frost, d_fire = df(g, 'to_frost'), df(g, 'to_fire')
+    core_fire = range_choice(d_fire, -big, POCKET_R, 1.0, 0.0)
     k = 0.1  # density per block
 
     def flat_at(height):
@@ -783,18 +791,18 @@ def nether():
     floor = mn(floor, ravine('void_ravines', -6, 0.035))                       # down into the void
     floor = mn(floor, mx(ravine('trap_ravines', -5, 0.03),                     # traps, 4 blocks left
                          gradient(NETHER_MIN_Y + 4, 1.0, NETHER_MIN_Y + 6, -1.0)))
-    # the maze, a ring around the middle: walls 50 blocks high (no way over them) with openings; a closed wall
-    # around it and around the middle, with a few gaps; a wall between the Frost and the Fire
+    # the maze, around and between the Frost and the Fire: walls 75 blocks high (no way over them) with openings;
+    # closed walls around the maze and around the Frost and the Fire, each with a few gaps
     wa, wb, doors = (new_noise(g, n, -4, (1.0,)) for n in ('maze_a', 'maze_b', 'maze_doors'))
     walls = sub(0.1, mn(absf(noise(wa, 1.0, 0.0)), absf(noise(wb, 1.0, 0.0))))
     walls = sub(walls, mul(mx(0.0, sub(noise(doors, 1.0, 0.0), 0.3)), 2.0))
-    inside = range_choice(d, CORE, MAZE_R, mul(walls, 20.0), -1.0)
+    pockets = mx(range_choice(d_frost, -big, POCKET_R + 3, 1.0, 0.0), range_choice(d_fire, -big, POCKET_R + 3, 1.0, 0.0))
+    inside = sub(range_choice(d, -big, MAZE_R, mul(walls, 20.0), -1.0), mul(pockets, 100.0))
     gaps = new_noise(g, 'maze_gates', -4, (1.0,))
 
-    def ring_wall(radius):
-        return sub(sub(2.5, absf(sub(d, radius))), mul(mx(0.0, sub(noise(gaps, 1.0, 0.0), 0.45)), 30.0))
-    divider = range_choice(d, -big, CORE, sub(2.0, absf(x)), -1.0)
-    maze = mn(mx(inside, ring_wall(CORE), ring_wall(MAZE_R), divider),
+    def ring_wall(dist, radius):
+        return sub(sub(2.5, absf(sub(dist, radius))), mul(mx(0.0, sub(noise(gaps, 1.0, 0.0), 0.45)), 30.0))
+    maze = mn(mx(inside, ring_wall(d, MAZE_R), ring_wall(d_frost, POCKET_R), ring_wall(d_fire, POCKET_R)),
               sub(add(plain, MAZE_WALLS), y_value()))  # straight up to a sharp top
     # the edge: from 20,000 blocks the Underworld breaks apart - holes, then pieces - and from 30,000 there is
     # only the void
@@ -803,8 +811,8 @@ def nether():
     crumble = range_choice(d, VOID_START, big, -1.0, mul(sub(noise(frag, 1.0, 0.0), sub(mul(decay, 1.7), 0.75)), 40.0))
     put(df_file(g, 'final_density'), interp(mn(mx(floor, maze), crumble)))
     # the biome source: the part of the Underworld by a temperature code (the nether's own noise above y 0)
-    zone = range_choice(d, -big, CORE, range_choice(x, 0.0, big, 1.6, -1.6),
-                        range_choice(d, CORE, MAZE_R + 3, -0.8, range_choice(d, PLAIN_END, big, 0.8, 0.0)))
+    zone = range_choice(d_frost, -big, POCKET_R, -1.6, range_choice(d_fire, -big, POCKET_R, 1.6,
+                        range_choice(d, -big, MAZE_R + 3, -0.8, range_choice(d, PLAIN_END, big, 0.8, 0.0))))
     below = (-1000000.0, float(UNDERWORLD_TOP))
 
     def split(underworld, nether_):

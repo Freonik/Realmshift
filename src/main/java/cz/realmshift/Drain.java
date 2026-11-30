@@ -16,7 +16,7 @@ import java.util.Random;
  * y -54 with lava, and in the nether every open space below its lava sea (y 32): without this the Void would have
  * a lava sea at its bottom and the Underworld would be full of lava. Runs once per chunk, while it is generated.
  * The Underworld keeps lava only in the Fire, as lava lakes on its floor (up to
- * y -254).
+ * y -329).
  */
 final class Drain extends BlockPopulator {
 
@@ -30,12 +30,12 @@ final class Drain extends BlockPopulator {
     /** In the Chunks, this share of chunks is missing. */
     private static final int MISSING_CHUNKS_PERCENT = 40;
     /** The Underworld keeps its lava below this y. */
-    private static final int UNDERWORLD_LAVA_LAKES = -288;
-    private static final int FIRE_LAVA_LAKES = -254;
+    private static final int UNDERWORLD_LAVA_LAKES = -368;
+    private static final int FIRE_LAVA_LAKES = -329;
     private static final NamespacedKey FIRE = new NamespacedKey("realmshift", "underworld_fire");
     private static final NamespacedKey FROST = new NamespacedKey("realmshift", "underworld_frost");
     /** The Underworld's floor lies below this. */
-    private static final int FLOOR_SEARCH = -220;
+    private static final int FLOOR_SEARCH = -295;
 
     private final boolean nether;
 

@@ -13,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "min_inclusive": {
-          "absolute": -262
+          "absolute": -337
         },
         "max_inclusive": {
-          "absolute": -252
+          "absolute": -327
         }
       }
     },

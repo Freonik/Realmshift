@@ -74,8 +74,8 @@
   "legacy_random_source": true,
   "material_rule": "realmshift:nether",
   "noise": {
-    "height": 416,
-    "min_y": -288
+    "height": 496,
+    "min_y": -368
   },
   "noise_router": {
     "chunk_surface_level": 0.0,
@@ -85,10 +85,10 @@
       "input": {
         "type": "minecraft:gradient",
         "axis": "y",
-        "from_coordinate": -128,
-        "from_value": -128.0,
-        "to_coordinate": 320,
-        "to_value": 320.0
+        "from_coordinate": -1024,
+        "from_value": -1024.0,
+        "to_coordinate": 1024,
+        "to_value": 1024.0
       },
       "min_inclusive": -1000000.0,
       "max_exclusive": 0.0,
@@ -103,10 +103,10 @@
         "input": {
           "type": "minecraft:gradient",
           "axis": "y",
-          "from_coordinate": -128,
-          "from_value": -128.0,
-          "to_coordinate": 320,
-          "to_value": 320.0
+          "from_coordinate": -1024,
+          "from_value": -1024.0,
+          "to_coordinate": 1024,
+          "to_value": 1024.0
         },
         "min_inclusive": -1000000.0,
         "max_exclusive": 0.0,
@@ -161,10 +161,10 @@
       "input": {
         "type": "minecraft:gradient",
         "axis": "y",
-        "from_coordinate": -128,
-        "from_value": -128.0,
-        "to_coordinate": 320,
-        "to_value": 320.0
+        "from_coordinate": -1024,
+        "from_value": -1024.0,
+        "to_coordinate": 1024,
+        "to_value": 1024.0
       },
       "min_inclusive": -1000000.0,
       "max_exclusive": 0.0,
@@ -176,46 +176,39 @@
       "input": {
         "type": "minecraft:gradient",
         "axis": "y",
-        "from_coordinate": -128,
-        "from_value": -128.0,
-        "to_coordinate": 320,
-        "to_value": 320.0
+        "from_coordinate": -1024,
+        "from_value": -1024.0,
+        "to_coordinate": 1024,
+        "to_value": 1024.0
       },
       "min_inclusive": -1000000.0,
       "max_exclusive": 0.0,
       "when_in_range": {
         "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
+        "input": "realmshift:underworld/to_frost",
         "min_inclusive": -1000000.0,
-        "max_exclusive": 300.0,
-        "when_in_range": {
-          "type": "minecraft:range_choice",
-          "input": {
-            "type": "minecraft:gradient",
-            "axis": "x",
-            "from_coordinate": -1000000,
-            "from_value": -1000000.0,
-            "to_coordinate": 1000000,
-            "to_value": 1000000.0
-          },
-          "min_inclusive": 0.0,
-          "max_exclusive": 1000000.0,
-          "when_in_range": 1.6,
-          "when_out_of_range": -1.6
-        },
+        "max_exclusive": 200.0,
+        "when_in_range": -1.6,
         "when_out_of_range": {
           "type": "minecraft:range_choice",
-          "input": "realmshift:zones/distance",
-          "min_inclusive": 300.0,
-          "max_exclusive": 603.0,
-          "when_in_range": -0.8,
+          "input": "realmshift:underworld/to_fire",
+          "min_inclusive": -1000000.0,
+          "max_exclusive": 200.0,
+          "when_in_range": 1.6,
           "when_out_of_range": {
             "type": "minecraft:range_choice",
             "input": "realmshift:zones/distance",
-            "min_inclusive": 20000.0,
-            "max_exclusive": 1000000.0,
-            "when_in_range": 0.8,
-            "when_out_of_range": 0.0
+            "min_inclusive": -1000000.0,
+            "max_exclusive": 703.0,
+            "when_in_range": -0.8,
+            "when_out_of_range": {
+              "type": "minecraft:range_choice",
+              "input": "realmshift:zones/distance",
+              "min_inclusive": 20000.0,
+              "max_exclusive": 1000000.0,
+              "when_in_range": 0.8,
+              "when_out_of_range": 0.0
+            }
           }
         }
       },
