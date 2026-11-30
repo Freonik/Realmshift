@@ -131,6 +131,15 @@ final class Preview {
             }
         }
 
+        // and a cut across it (along z), one pixel per block
+        BufferedImage front = new BufferedImage(size, h, BufferedImage.TYPE_INT_RGB);
+        for (int iz = 0; iz < size; iz++) {
+            for (int y = minY; y < world.getMaxHeight(); y++) {
+                Material m = world.getBlockAt(centerX, y, centerZ + iz - radius).getType();
+                front.setRGB(iz, h - 1 - (y - minY), m.isAir() ? air : color(m));
+            }
+        }
+
         File dir = new File(plugin.getDataFolder(), "previews");
         if (!dir.isDirectory() && !dir.mkdirs()) {
             throw new IOException("can't create " + dir);
@@ -140,6 +149,7 @@ final class Preview {
         File sideFile = new File(dir, name + "-side.png");
         ImageIO.write(top, "png", topFile);
         ImageIO.write(side, "png", sideFile);
+        ImageIO.write(front, "png", new File(dir, name + "-front.png"));
         long all = (long) size * size;
         String stats = String.format("land %d%% water %d%% lava %d%% void %d%% snow %d%% height min %d avg %d max %d"
                         + " solid-in-cut %d%%", land * 100 / all, water * 100 / all, lava * 100 / all, empty * 100 / all,
