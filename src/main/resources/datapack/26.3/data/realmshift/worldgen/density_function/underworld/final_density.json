@@ -16,7 +16,7 @@
         "axis": "y",
         "from_coordinate": -128,
         "from_value": 2.5,
-        "to_coordinate": -104,
+        "to_coordinate": -96,
         "to_value": -1.5
       }
     },

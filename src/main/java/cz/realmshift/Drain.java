@@ -13,8 +13,8 @@ import java.util.Random;
  * Takes out the lava the terrain generator puts into air where it shouldn't. Minecraft fills every open space below
  * y -54 with lava, and in the nether every open space below its lava sea (y 32): without this the Void would have
  * a lava sea at its bottom and the Underworld would be full of lava. Runs once per chunk, while it is generated.
- * The Underworld keeps the lava at its very bottom (below y -112), as lava lakes on its floor - in the Fire up to
- * y -90.
+ * The Underworld keeps lava only in the Fire, as lava lakes on its floor (up to
+ * y -100).
  */
 final class Drain extends BlockPopulator {
 
@@ -23,8 +23,8 @@ final class Drain extends BlockPopulator {
     /** The far rings (Flowery Plains onwards) have no lava sea at the bottom; minus the blend and a margin. */
     private static final double FAR_RINGS = Zones.START.get("flowery_plains") - 25 - 24;
     /** The Underworld keeps its lava below this y. */
-    private static final int UNDERWORLD_LAVA_LAKES = -112;
-    private static final int FIRE_LAVA_LAKES = -90;
+    private static final int UNDERWORLD_LAVA_LAKES = -128;
+    private static final int FIRE_LAVA_LAKES = -100;
     private static final NamespacedKey FIRE = new NamespacedKey("realmshift", "underworld_fire");
 
     private final boolean nether;
