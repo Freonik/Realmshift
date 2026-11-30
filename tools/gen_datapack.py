@@ -282,6 +282,7 @@ ZONES = ['vanilla', 'amplified', 'mist', 'great_sea', 'classic'] + FAR
 CORRUPTION_START = 75000
 RINGS = [75000, 76000, 77000, 78000, 79500] + [80500 + 1000 * k for k in range(len(FAR) - 1)]
 TRANSITION = 50.0
+SHARP_BORDERS = {78000: 2.0}  # the Great Sea ends at the Far Lands' wall
 assert len(RINGS) == len(ZONES) - 1
 
 # How the biome source tells the rings apart: every ring with biomes of its own has a temperature outside the
@@ -331,11 +332,12 @@ def zone_select(rings, functions):
 
 
 def zone_blend(rings, functions):
-    """The terrain of each ring, blending smoothly into the next one across a 50 block strip at each border."""
+    """The terrain of each ring, blending smoothly into the next one across a 50 block strip at each border (the Far
+    Lands rise as a sheer wall instead)."""
     assert len(functions) == len(rings) + 1
-    half = TRANSITION / 2
     thresholds, parts = [], [functions[0]]
     for k, border in enumerate(rings):
+        half = SHARP_BORDERS.get(border, TRANSITION) / 2
         start = border - half
         t = clamp01(mul(sub(distance(), start), 1.0 / (2 * half)))
         rest = clamp01(mul(sub(start + 2 * half, distance()), 1.0 / (2 * half)))  # 1 - t

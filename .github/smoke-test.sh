@@ -184,7 +184,7 @@ else
   check_biome minecraft:overworld 87000 100 0 minecraft:cherry_grove floating || fail "no cherry grove in the floating ring"
   check_biome minecraft:overworld 89000 100 0 minecraft:meadow chunks || fail "no meadow in the Chunks"
   # what a player sees walking into the Far Lands (from the Great Sea), and inside them
-  cmd "realmshift view farlands_ahead 77870 70 0 -90 -8"
+  cmd "realmshift view farlands_ahead 77880 66 0 -90 -12"
   wait_for "View farlands_ahead written" 300 || fail "the Far Lands view wasn't drawn"
   cmd "realmshift view farlands_inside 78060 120 20 -90 0"
   wait_for "View farlands_inside written" 300 || fail "the Far Lands inside view wasn't drawn"

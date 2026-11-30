@@ -285,7 +285,7 @@ final class Preview {
                     int c = colors.computeIfAbsent(m, Preview::color);
                     double light = face == 1 ? (dy < 0 ? 1.0 : 0.55) : face == 0 ? 0.8 : 0.68;
                     double fog = Math.min(1, t / VIEW_DISTANCE);
-                    fog = fog * fog;
+                    fog = fog * fog * 0.7;
                     rgb = mix(scale(c, light), sky, fog);
                     break;
                 }
