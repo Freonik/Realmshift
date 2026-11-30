@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.entity.SpawnCategory;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.entity.Player;
@@ -49,6 +50,7 @@ final class Underworld implements Listener {
 
     private final JavaPlugin plugin;
     private boolean enabled;
+    private boolean animalsOff;
 
     Underworld(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -61,6 +63,7 @@ final class Underworld implements Listener {
 
     void reload() {
         enabled = plugin.getConfig().getBoolean("underworld.protect", true);
+        animalsOff = plugin.getConfig().getBoolean("far-lands-without-animals", true);
     }
 
     static boolean isUnderworld(World world, int y) {
@@ -206,6 +209,22 @@ final class Underworld implements Listener {
     }
 
     // ---------------------------------------------------------------- nothing spawns
+
+    /** From the Far Lands outwards no animals spawn by themselves (natural spawns and with new chunks). */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onAnimalSpawn(CreatureSpawnEvent e) {
+        Location l = e.getLocation();
+        if (!animalsOff || e.getEntity().getSpawnCategory() != SpawnCategory.ANIMAL
+                || l.getWorld().getEnvironment() != World.Environment.NORMAL
+                || Math.hypot(l.getX(), l.getZ()) < Zones.START.get("classic")) {
+            return;
+        }
+        switch (e.getSpawnReason()) {
+            case NATURAL, CHUNK_GEN, DEFAULT -> e.setCancelled(true);
+            default -> {
+            }
+        }
+    }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onSpawn(CreatureSpawnEvent e) {

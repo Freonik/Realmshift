@@ -20,7 +20,11 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.server.ServerLoadEvent;
+import org.bukkit.event.world.WorldInitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
@@ -32,7 +36,7 @@ import java.util.Locale;
  * comes from the bundled datapack (see {@link RealmshiftBootstrap}); this class adds what a datapack can't do and
  * the server rules.
  */
-public final class Realmshift extends JavaPlugin {
+public final class Realmshift extends JavaPlugin implements Listener {
 
     private static final List<String> PREVIEW_WORLDS = List.of("overworld", "nether", "underworld");
 
@@ -51,6 +55,27 @@ public final class Realmshift extends JavaPlugin {
         smp.start();
         underworld = new Underworld(this);
         underworld.start();
+        // the plugin loads before the worlds (load: STARTUP), so the lava drain is there for their first chunks
+        getServer().getPluginManager().registerEvents(this, this);
+        for (World w : Bukkit.getWorlds()) {
+            addDrain(w);
+        }
+    }
+
+    @EventHandler
+    public void onWorldInit(WorldInitEvent event) {
+        addDrain(event.getWorld());
+    }
+
+    private void addDrain(World world) {
+        Drain drain = Drain.of(world);
+        if (drain != null && world.getPopulators().stream().noneMatch(p -> p instanceof Drain)) {
+            world.getPopulators().add(drain);
+        }
+    }
+
+    @EventHandler
+    public void onServerLoad(ServerLoadEvent event) {
         World nether = Bukkit.getWorld(Underworld.NETHER);
         getLogger().info("Corrupted rings from " + Zones.START.get("amplified") + " blocks, the Void from "
                 + Zones.START.get("voidlands") + "; the Underworld "

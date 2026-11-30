@@ -52,7 +52,7 @@ stop_server() {
   echo "stop" >&3 2>/dev/null || true
   for _ in $(seq 1 120); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
   kill -9 "$PID" 2>/dev/null || true
-  exec 3>&- 2>/dev/null || true
+  exec 3>&-
 }
 wait_for() {   # wait_for <pattern> <seconds>
   for _ in $(seq 1 "$2"); do
@@ -99,7 +99,7 @@ if wait_for 'Done (' 900; then
     sleep 2
     R1=no; R2=no
     check_biome minecraft:overworld 81000 100 0 realmshift:red_plains existing_red && R1=yes
-    check_biome minecraft:the_nether 0 -60 0 realmshift:underworld existing_under && R2=yes
+    check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' existing_under && R2=yes
     preview overworld 32 93500 0
     echo "EXISTING WORLD: overworld biomes $R1, underworld biome $R2, void ring $(st overworld 93500 0 void)% void $(st overworld 93500 0 water)% water"
     echo "::notice::Existing world: corrupted biomes $R1, Underworld $R2, Void ring $(st overworld 93500 0 void)% empty"
@@ -182,10 +182,12 @@ else
   preview nether 96 0 0
   [ "$(st nether 0 0 lava)" -ge 3 ] || fail "the nether lost its lava sea ($(st nether 0 0 lava)% lava)"
   preview underworld 96 0 0
-  [ "$(st underworld 0 0 lava)" -le 1 ] || fail "lava floods the Underworld ($(st underworld 0 0 lava)%)"
+  [ "$(st underworld 0 0 lava)" -le 30 ] || fail "lava floods the Underworld ($(st underworld 0 0 lava)%)"
+  [ "$(st underworld 0 0 void)" -le 50 ] || fail "the Underworld has no caverns ($(st underworld 0 0 void)% without a floor)"
+  [ "$(st overworld 93500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 93500 0 lava)%)"
   [ "$(st underworld 0 0 max)" -le -10 ] || fail "the Underworld's floors reach the nether ($(st underworld 0 0 max))"
   [ "$(st underworld 0 0 min)" -ge -128 ] || fail "the Underworld has no floor"
-  check_biome minecraft:the_nether 0 -60 0 realmshift:underworld underworld || fail "the Underworld biome isn't there"
+  check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' underworld || fail "the Underworld biome isn't there"
   check_biome minecraft:the_nether 0 64 0 '#minecraft:is_nether' nether || fail "no nether biome above the Underworld"
   cmd "execute in minecraft:the_nether if block 0 0 0 minecraft:bedrock if block 0 -128 0 minecraft:bedrock run say BEDROCK_OK"
   wait_for 'BEDROCK_OK' 20 || fail "no bedrock between the nether and the Underworld, or at its bottom"

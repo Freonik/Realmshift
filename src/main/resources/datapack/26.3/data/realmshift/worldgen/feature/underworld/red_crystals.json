@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:geode",
+  "blocks": {
+    "alternate_inner_layer_provider": {
+      "id": "minecraft:redstone_block"
+    },
+    "cannot_replace": "#minecraft:features_cannot_replace",
+    "filling_provider": {
+      "id": "minecraft:air"
+    },
+    "inner_layer_provider": {
+      "id": "minecraft:red_stained_glass"
+    },
+    "inner_placements": [
+      "minecraft:red_stained_glass"
+    ],
+    "invalid_blocks": "#minecraft:geode_invalid_blocks",
+    "middle_layer_provider": {
+      "id": "minecraft:blackstone"
+    },
+    "outer_layer_provider": {
+      "id": "minecraft:basalt"
+    }
+  },
+  "crack": {
+    "generate_crack_chance": 1.0
+  },
+  "invalid_blocks_threshold": 1,
+  "layers": {},
+  "outer_wall_distance": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 6,
+    "min_inclusive": 4
+  },
+  "use_alternate_layer0_chance": 0.083
+}

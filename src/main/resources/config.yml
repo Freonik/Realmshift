@@ -10,6 +10,9 @@
 underworld:
   protect: true
 
+# no animals spawn by themselves from the Far Lands (78,000 blocks) outwards
+far-lands-without-animals: true
+
 # The server rules, Unstable SMP style.
 smp:
   enabled: true

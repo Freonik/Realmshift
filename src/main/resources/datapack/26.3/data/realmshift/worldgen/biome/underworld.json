@@ -20,7 +20,9 @@
       "modifier": "append"
     }
   },
-  "carvers": [],
+  "carvers": [
+    "realmshift:underworld/chasm"
+  ],
   "downfall": 0.0,
   "effects": {
     "water_color": "#3f2a52"

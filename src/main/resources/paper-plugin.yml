@@ -5,7 +5,7 @@ bootstrapper: cz.realmshift.RealmshiftBootstrap
 api-version: '26.3'
 description: The overworld corrupts from 75,000 blocks on (Amplified, Mist, Great Sea, Far Lands, ... the Void) and the Underworld lies below the nether
 authors: [ filip ]
-load: POSTWORLD
+load: STARTUP
 
 # Commands are registered in code (Brigadier).
 permissions:

@@ -27,11 +27,11 @@ Up to 75 000 blocks from 0 0 the overworld is vanilla. Behind that it corrupts, 
 | 91 500 | **The Furtherlands** |
 | 92 500 | **The Void**, forever |
 
-Neighbouring rings blend into each other over about 50 blocks.
+Neighbouring rings blend into each other over about 50 blocks. From the Far Lands outwards no animals spawn.
 
 ## The Underworld
 
-Below the nether's bedrock floor the nether now goes on down to y -128: the Underworld, huge deepslate caverns with sculk, under a second bedrock floor. Its blocks can't be broken or placed and nothing spawns there.
+Below the nether's bedrock floor the nether now goes on down to y -128: the Underworld, caverns, chasms and ravines above a second bedrock floor. Mostly grey and black, with soul sand and soul soil; in places a frozen part (snow, ice, powder snow you sink into) and a part on fire (magma, blackstone, lava lakes and red crystals). Its blocks can't be broken or placed and nothing spawns there.
 
 ## Installing
 
