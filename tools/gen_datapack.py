@@ -617,6 +617,10 @@ FROST_EDGE = 0.42
 MAZE_OUT = 0.32
 MAZE_IN = 0.32
 FIRE = 0.42
+# the Rift, by its own slow noise: holes from RIFT_START, nothing left from RIFT_VOID; its biome from RIFT_BIOME
+RIFT_START = 0.3
+RIFT_VOID = 0.55
+RIFT_BIOME = 0.4
 
 
 def nether():
@@ -668,7 +672,13 @@ def nether():
     walls = sub(walls, mul(mx(0.0, sub(noise(doors, 1.0, 0.0), 0.3)), 2.0))
     maze = mn(mul(walls, 20.0), mul(sub(mx(part(-FROST_EDGE, -MAZE_OUT, 0.005), part(MAZE_IN, FIRE, 0.005)), 0.5), 4.0),
               band(FLOOR - 4, FLOOR + 8, 1))
-    put(df_file(g, 'final_density'), interp(mx(floor, maze)))
+    # the Rift: here and there the Underworld breaks apart - first holes, then pieces, then only the void
+    rift_n = new_noise(g, 'rift', -9, (1.0, 0.5))
+    put(df_file(g, 'rift'), {'type': 'minecraft:cache', 'input': noise(rift_n, 1.0, 0.0)})
+    decay = clamp01(mul(sub(df(g, 'rift'), RIFT_START), 1.0 / (RIFT_VOID - RIFT_START)))
+    frag = new_noise(g, 'rift_pieces', -4, (1.0, 0.5))
+    crumble = mul(sub(noise(frag, 1.0, 0.0), sub(mul(decay, 1.7), 0.75)), 40.0)
+    put(df_file(g, 'final_density'), interp(mn(mx(floor, maze), crumble)))
     below = (-1000000.0, float(UNDERWORLD_TOP))
 
     def split(underworld, nether_):
@@ -681,6 +691,7 @@ def nether():
     r['final_density'] = add(split(df(g, 'final_density'), v_final), BEARDIFIER)
     # the biome source tells the Underworld apart by depth and weirdness (0 in the whole nether)
     r['depth'] = split(2.0, 0.0)
+    r['continents'] = split(df(g, 'rift'), 0.0)  # the biome source finds the Rift by this
     r['ridges'] = split(2.0, 0.0)
     # (the nether's generator fills every open space below its lava sea with lava, the Underworld too: the plugin
     # takes that lava out again while the chunk is generated, except in the Fire's lakes, see Drain.java)
@@ -762,19 +773,23 @@ def nether():
         put(f'data/{NS}/worldgen/biome/{name}.json', biome)
 
     underworld_biome('underworld', '#1d1024', ('minecraft:ash', 0.02))
+    underworld_biome('underworld_rift', '#07060b', ('minecraft:reverse_portal', 0.01))
     underworld_biome('underworld_maze', '#1a1a22', ('minecraft:ash', 0.01))
     underworld_biome('underworld_frost', '#9fb4c8', ('minecraft:snowflake', 0.01))
     underworld_biome('underworld_fire', '#4a120a', ('minecraft:lava', 0.004), underground=[f'{NS}:{g}/red_crystals'])
     put(f'data/{NS}/tags/worldgen/biome/underworld.json', {'values': [
-        f'{NS}:underworld', f'{NS}:underworld_maze', f'{NS}:underworld_frost', f'{NS}:underworld_fire']})
+        f'{NS}:underworld', f'{NS}:underworld_maze', f'{NS}:underworld_frost', f'{NS}:underworld_fire',
+        f'{NS}:underworld_rift']})
 
     biomes = list(vanilla_biome_parameters('nether'))
     # the Underworld's parts by the nether's temperature noise: the Frost where it is cold, the Fire where hot
     for name, t in (('underworld_frost', (-2.0, -FROST_EDGE)), ('underworld_maze', (-FROST_EDGE, -MAZE_OUT)),
                     ('underworld', (-MAZE_OUT, MAZE_IN)), ('underworld_maze', (MAZE_IN, FIRE)),
                     ('underworld_fire', (FIRE, 2.0))):
-        biomes.append(entry(f'{NS}:{name}', t, humidity=(-2.0, 2.0), continentalness=(-2.0, 2.0),
+        biomes.append(entry(f'{NS}:{name}', t, humidity=(-2.0, 2.0), continentalness=(-2.0, RIFT_BIOME),
                             erosion=(-2.0, 2.0), weirdness=2.0, depth=2.0))
+    biomes.append(entry(f'{NS}:underworld_rift', (-2.0, 2.0), humidity=(-2.0, 2.0), continentalness=(RIFT_BIOME, 2.0),
+                        erosion=(-2.0, 2.0), weirdness=2.0, depth=2.0))
     put('data/minecraft/dimension/the_nether.json', {
         'type': 'minecraft:the_nether',
         'generator': {'type': 'minecraft:noise', 'settings': 'minecraft:nether',

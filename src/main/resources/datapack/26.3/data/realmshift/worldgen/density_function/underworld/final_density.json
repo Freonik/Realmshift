@@ -3,39 +3,104 @@
   "cell_size_xz": 4,
   "cell_size_y": 8,
   "input": {
-    "type": "minecraft:max",
+    "type": "minecraft:min",
     "left": {
-      "type": "minecraft:min",
+      "type": "minecraft:max",
       "left": {
         "type": "minecraft:min",
         "left": {
-          "type": "minecraft:add",
+          "type": "minecraft:min",
           "left": {
-            "type": "minecraft:gradient",
-            "axis": "y",
-            "from_coordinate": -128,
-            "from_value": 12.8,
-            "to_coordinate": 0,
-            "to_value": 0.0
-          },
-          "right": {
-            "type": "minecraft:mul",
+            "type": "minecraft:add",
             "left": {
-              "type": "minecraft:add",
+              "type": "minecraft:gradient",
+              "axis": "y",
+              "from_coordinate": -128,
+              "from_value": 12.8,
+              "to_coordinate": 0,
+              "to_value": 0.0
+            },
+            "right": {
+              "type": "minecraft:mul",
               "left": {
-                "type": "minecraft:sub",
+                "type": "minecraft:add",
                 "left": {
-                  "type": "minecraft:add",
-                  "left": -100.0,
+                  "type": "minecraft:sub",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": -100.0,
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:noise",
+                        "noise": "realmshift:underworld/floor",
+                        "xz_scale": 1.0,
+                        "y_scale": 0.0
+                      },
+                      "right": 2.0
+                    }
+                  },
                   "right": {
                     "type": "minecraft:mul",
                     "left": {
-                      "type": "minecraft:noise",
-                      "noise": "realmshift:underworld/floor",
-                      "xz_scale": 1.0,
-                      "y_scale": 0.0
+                      "type": "minecraft:clamp",
+                      "input": {
+                        "type": "minecraft:min",
+                        "left": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:sub",
+                            "left": {
+                              "type": "minecraft:noise",
+                              "noise": "minecraft:nether/temperature",
+                              "xz_scale": 0.25,
+                              "y_scale": 0.0
+                            },
+                            "right": 0.39
+                          },
+                          "right": 33.333333333333336
+                        },
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:sub",
+                            "left": 10.03,
+                            "right": {
+                              "type": "minecraft:noise",
+                              "noise": "minecraft:nether/temperature",
+                              "xz_scale": 0.25,
+                              "y_scale": 0.0
+                            }
+                          },
+                          "right": 33.333333333333336
+                        }
+                      },
+                      "min": 0.0,
+                      "max": 1.0
                     },
-                    "right": 2.0
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:clamp",
+                        "input": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:sub",
+                            "left": {
+                              "type": "minecraft:noise",
+                              "noise": "realmshift:underworld/lava_lakes",
+                              "xz_scale": 1.0,
+                              "y_scale": 0.0
+                            },
+                            "right": 0.25
+                          },
+                          "right": 8.0
+                        },
+                        "min": 0.0,
+                        "max": 1.0
+                      },
+                      "right": 5.0
+                    }
                   }
                 },
                 "right": {
@@ -79,30 +144,175 @@
                   "right": {
                     "type": "minecraft:mul",
                     "left": {
-                      "type": "minecraft:clamp",
-                      "input": {
-                        "type": "minecraft:mul",
+                      "type": "minecraft:max",
+                      "left": 0.0,
+                      "right": {
+                        "type": "minecraft:sub",
                         "left": {
-                          "type": "minecraft:sub",
-                          "left": {
-                            "type": "minecraft:noise",
-                            "noise": "realmshift:underworld/lava_lakes",
-                            "xz_scale": 1.0,
-                            "y_scale": 0.0
-                          },
-                          "right": 0.25
+                          "type": "minecraft:noise",
+                          "noise": "realmshift:underworld/volcanoes",
+                          "xz_scale": 1.0,
+                          "y_scale": 0.0
                         },
-                        "right": 8.0
-                      },
-                      "min": 0.0,
-                      "max": 1.0
+                        "right": 0.45
+                      }
                     },
-                    "right": 5.0
+                    "right": 260.0
+                  }
+                }
+              },
+              "right": 0.1
+            }
+          },
+          "right": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": {
+                  "type": "minecraft:abs",
+                  "input": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:underworld/void_ravines",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                },
+                "right": 0.035
+              },
+              "right": 40.0
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:max",
+                "left": 0.0,
+                "right": {
+                  "type": "minecraft:sub",
+                  "left": 0.15,
+                  "right": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:underworld/ravine_gate",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                }
+              },
+              "right": 100.0
+            }
+          }
+        },
+        "right": {
+          "type": "minecraft:max",
+          "left": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": {
+                  "type": "minecraft:abs",
+                  "input": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:underworld/trap_ravines",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                },
+                "right": 0.03
+              },
+              "right": 40.0
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:max",
+                "left": 0.0,
+                "right": {
+                  "type": "minecraft:sub",
+                  "left": 0.15,
+                  "right": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:underworld/ravine_gate",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                }
+              },
+              "right": 100.0
+            }
+          },
+          "right": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": -124,
+            "from_value": 1.0,
+            "to_coordinate": -122,
+            "to_value": -1.0
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:min",
+          "left": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:sub",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 0.06,
+                "right": {
+                  "type": "minecraft:min",
+                  "left": {
+                    "type": "minecraft:abs",
+                    "input": {
+                      "type": "minecraft:noise",
+                      "noise": "realmshift:underworld/maze_a",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.0
+                    }
+                  },
+                  "right": {
+                    "type": "minecraft:abs",
+                    "input": {
+                      "type": "minecraft:noise",
+                      "noise": "realmshift:underworld/maze_b",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.0
+                    }
                   }
                 }
               },
               "right": {
                 "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:max",
+                  "left": 0.0,
+                  "right": {
+                    "type": "minecraft:sub",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "realmshift:underworld/maze_doors",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.0
+                    },
+                    "right": 0.3
+                  }
+                },
+                "right": 2.0
+              }
+            },
+            "right": 20.0
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:sub",
+              "left": {
+                "type": "minecraft:max",
                 "left": {
                   "type": "minecraft:clamp",
                   "input": {
@@ -117,15 +327,15 @@
                           "xz_scale": 0.25,
                           "y_scale": 0.0
                         },
-                        "right": 0.39
+                        "right": -0.425
                       },
-                      "right": 33.333333333333336
+                      "right": 200.0
                     },
                     "right": {
                       "type": "minecraft:mul",
                       "left": {
                         "type": "minecraft:sub",
-                        "left": 10.03,
+                        "left": -0.315,
                         "right": {
                           "type": "minecraft:noise",
                           "noise": "minecraft:nether/temperature",
@@ -133,281 +343,109 @@
                           "y_scale": 0.0
                         }
                       },
-                      "right": 33.333333333333336
+                      "right": 200.0
                     }
                   },
                   "min": 0.0,
                   "max": 1.0
                 },
                 "right": {
-                  "type": "minecraft:mul",
-                  "left": {
-                    "type": "minecraft:max",
-                    "left": 0.0,
-                    "right": {
-                      "type": "minecraft:sub",
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:min",
+                    "left": {
+                      "type": "minecraft:mul",
                       "left": {
-                        "type": "minecraft:noise",
-                        "noise": "realmshift:underworld/volcanoes",
-                        "xz_scale": 1.0,
-                        "y_scale": 0.0
+                        "type": "minecraft:sub",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/temperature",
+                          "xz_scale": 0.25,
+                          "y_scale": 0.0
+                        },
+                        "right": 0.315
                       },
-                      "right": 0.45
+                      "right": 200.0
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:sub",
+                        "left": 0.425,
+                        "right": {
+                          "type": "minecraft:noise",
+                          "noise": "minecraft:nether/temperature",
+                          "xz_scale": 0.25,
+                          "y_scale": 0.0
+                        }
+                      },
+                      "right": 200.0
                     }
                   },
-                  "right": 260.0
+                  "min": 0.0,
+                  "max": 1.0
                 }
-              }
+              },
+              "right": 0.5
             },
-            "right": 0.1
+            "right": 4.0
           }
         },
         "right": {
-          "type": "minecraft:add",
+          "type": "minecraft:min",
           "left": {
-            "type": "minecraft:mul",
-            "left": {
-              "type": "minecraft:sub",
-              "left": {
-                "type": "minecraft:abs",
-                "input": {
-                  "type": "minecraft:noise",
-                  "noise": "realmshift:underworld/void_ravines",
-                  "xz_scale": 1.0,
-                  "y_scale": 0.0
-                }
-              },
-              "right": 0.035
-            },
-            "right": 40.0
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": -105.0,
+            "from_value": -1.0,
+            "to_coordinate": -104.0,
+            "to_value": 0.5
           },
           "right": {
-            "type": "minecraft:mul",
-            "left": {
-              "type": "minecraft:max",
-              "left": 0.0,
-              "right": {
-                "type": "minecraft:sub",
-                "left": 0.15,
-                "right": {
-                  "type": "minecraft:noise",
-                  "noise": "realmshift:underworld/ravine_gate",
-                  "xz_scale": 1.0,
-                  "y_scale": 0.0
-                }
-              }
-            },
-            "right": 100.0
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": -92.0,
+            "from_value": 0.5,
+            "to_coordinate": -91.0,
+            "to_value": -1.0
           }
-        }
-      },
-      "right": {
-        "type": "minecraft:max",
-        "left": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": {
-              "type": "minecraft:sub",
-              "left": {
-                "type": "minecraft:abs",
-                "input": {
-                  "type": "minecraft:noise",
-                  "noise": "realmshift:underworld/trap_ravines",
-                  "xz_scale": 1.0,
-                  "y_scale": 0.0
-                }
-              },
-              "right": 0.03
-            },
-            "right": 40.0
-          },
-          "right": {
-            "type": "minecraft:mul",
-            "left": {
-              "type": "minecraft:max",
-              "left": 0.0,
-              "right": {
-                "type": "minecraft:sub",
-                "left": 0.15,
-                "right": {
-                  "type": "minecraft:noise",
-                  "noise": "realmshift:underworld/ravine_gate",
-                  "xz_scale": 1.0,
-                  "y_scale": 0.0
-                }
-              }
-            },
-            "right": 100.0
-          }
-        },
-        "right": {
-          "type": "minecraft:gradient",
-          "axis": "y",
-          "from_coordinate": -124,
-          "from_value": 1.0,
-          "to_coordinate": -122,
-          "to_value": -1.0
         }
       }
     },
     "right": {
-      "type": "minecraft:min",
+      "type": "minecraft:mul",
       "left": {
-        "type": "minecraft:min",
+        "type": "minecraft:sub",
         "left": {
-          "type": "minecraft:mul",
-          "left": {
-            "type": "minecraft:sub",
-            "left": {
-              "type": "minecraft:sub",
-              "left": 0.06,
-              "right": {
-                "type": "minecraft:min",
-                "left": {
-                  "type": "minecraft:abs",
-                  "input": {
-                    "type": "minecraft:noise",
-                    "noise": "realmshift:underworld/maze_a",
-                    "xz_scale": 1.0,
-                    "y_scale": 0.0
-                  }
-                },
-                "right": {
-                  "type": "minecraft:abs",
-                  "input": {
-                    "type": "minecraft:noise",
-                    "noise": "realmshift:underworld/maze_b",
-                    "xz_scale": 1.0,
-                    "y_scale": 0.0
-                  }
-                }
-              }
-            },
-            "right": {
-              "type": "minecraft:mul",
-              "left": {
-                "type": "minecraft:max",
-                "left": 0.0,
-                "right": {
-                  "type": "minecraft:sub",
-                  "left": {
-                    "type": "minecraft:noise",
-                    "noise": "realmshift:underworld/maze_doors",
-                    "xz_scale": 1.0,
-                    "y_scale": 0.0
-                  },
-                  "right": 0.3
-                }
-              },
-              "right": 2.0
-            }
-          },
-          "right": 20.0
+          "type": "minecraft:noise",
+          "noise": "realmshift:underworld/rift_pieces",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
         },
         "right": {
-          "type": "minecraft:mul",
+          "type": "minecraft:sub",
           "left": {
-            "type": "minecraft:sub",
+            "type": "minecraft:mul",
             "left": {
-              "type": "minecraft:max",
-              "left": {
-                "type": "minecraft:clamp",
-                "input": {
-                  "type": "minecraft:min",
-                  "left": {
-                    "type": "minecraft:mul",
-                    "left": {
-                      "type": "minecraft:sub",
-                      "left": {
-                        "type": "minecraft:noise",
-                        "noise": "minecraft:nether/temperature",
-                        "xz_scale": 0.25,
-                        "y_scale": 0.0
-                      },
-                      "right": -0.425
-                    },
-                    "right": 200.0
-                  },
-                  "right": {
-                    "type": "minecraft:mul",
-                    "left": {
-                      "type": "minecraft:sub",
-                      "left": -0.315,
-                      "right": {
-                        "type": "minecraft:noise",
-                        "noise": "minecraft:nether/temperature",
-                        "xz_scale": 0.25,
-                        "y_scale": 0.0
-                      }
-                    },
-                    "right": 200.0
-                  }
+              "type": "minecraft:clamp",
+              "input": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:sub",
+                  "left": "realmshift:underworld/rift",
+                  "right": 0.3
                 },
-                "min": 0.0,
-                "max": 1.0
+                "right": 3.999999999999999
               },
-              "right": {
-                "type": "minecraft:clamp",
-                "input": {
-                  "type": "minecraft:min",
-                  "left": {
-                    "type": "minecraft:mul",
-                    "left": {
-                      "type": "minecraft:sub",
-                      "left": {
-                        "type": "minecraft:noise",
-                        "noise": "minecraft:nether/temperature",
-                        "xz_scale": 0.25,
-                        "y_scale": 0.0
-                      },
-                      "right": 0.315
-                    },
-                    "right": 200.0
-                  },
-                  "right": {
-                    "type": "minecraft:mul",
-                    "left": {
-                      "type": "minecraft:sub",
-                      "left": 0.425,
-                      "right": {
-                        "type": "minecraft:noise",
-                        "noise": "minecraft:nether/temperature",
-                        "xz_scale": 0.25,
-                        "y_scale": 0.0
-                      }
-                    },
-                    "right": 200.0
-                  }
-                },
-                "min": 0.0,
-                "max": 1.0
-              }
+              "min": 0.0,
+              "max": 1.0
             },
-            "right": 0.5
+            "right": 1.7
           },
-          "right": 4.0
+          "right": 0.75
         }
       },
-      "right": {
-        "type": "minecraft:min",
-        "left": {
-          "type": "minecraft:gradient",
-          "axis": "y",
-          "from_coordinate": -105.0,
-          "from_value": -1.0,
-          "to_coordinate": -104.0,
-          "to_value": 0.5
-        },
-        "right": {
-          "type": "minecraft:gradient",
-          "axis": "y",
-          "from_coordinate": -92.0,
-          "from_value": 0.5,
-          "to_coordinate": -91.0,
-          "to_value": -1.0
-        }
-      }
+      "right": 40.0
     }
   }
 }

@@ -188,7 +188,7 @@ else
   [ "$(st underworld 0 0 max)" -le -10 ] || fail "the Underworld's floors reach the nether ($(st underworld 0 0 max))"
   [ "$(st underworld 0 0 min)" -ge -128 ] || fail "the Underworld has no floor"
   # the Frost, the Fire and the maze: found by their biomes, rendered too
-  for b in underworld_frost underworld_fire underworld_maze; do
+  for b in underworld_frost underworld_fire underworld_maze underworld_rift; do
     cmd "execute in minecraft:the_nether positioned 0 -60 0 run locate biome realmshift:$b"
     if wait_for "nearest realmshift:$b is at" 180; then
       read -r BX BZ < <(grep -o "nearest realmshift:$b is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/')

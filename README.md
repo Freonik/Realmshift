@@ -31,7 +31,7 @@ Neighbouring rings blend into each other over about 50 blocks. From the Far Land
 
 ## The Underworld
 
-Below the nether's bedrock floor the nether now goes on down to y -128: the Underworld. Under the bedrock there are about 100 blocks of open air down to a flat floor of soul sand and soul soil, cut by ravines: some are traps, some go down into the void (there is no bedrock at the bottom). A maze leads into the Frost (snow, boulders, spruces and powder snow that leads into the void) and into the Fire (lava lakes and volcanoes, red crystals). Its blocks can't be broken or placed and nothing spawns there.
+Below the nether's bedrock floor the nether now goes on down to y -128: the Underworld. Under the bedrock there are about 100 blocks of open air down to a flat floor of soul sand and soul soil, cut by ravines: some are traps, some go down into the void (there is no bedrock at the bottom). A maze leads into the Frost (snow, boulders, spruces and powder snow that leads into the void) and into the Fire (lava lakes and volcanoes, red crystals). In places the Underworld breaks apart: first holes, then floating pieces, then only the void. Its blocks can't be broken or placed and nothing spawns there.
 
 ## Installing
 

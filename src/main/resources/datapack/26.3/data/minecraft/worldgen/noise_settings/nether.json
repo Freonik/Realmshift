@@ -79,7 +79,21 @@
   },
   "noise_router": {
     "chunk_surface_level": 0.0,
-    "continents": 0.0,
+    "continents": {
+      "type": "minecraft:range_choice",
+      "input": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": -128,
+        "from_value": -128.0,
+        "to_coordinate": 320,
+        "to_value": 320.0
+      },
+      "min_inclusive": -1000000.0,
+      "max_exclusive": 0.0,
+      "when_in_range": "realmshift:underworld/rift",
+      "when_out_of_range": 0.0
+    },
     "depth": {
       "type": "minecraft:range_choice",
       "input": {
