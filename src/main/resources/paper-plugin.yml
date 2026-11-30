@@ -24,6 +24,9 @@ permissions:
     default: true
   realmshift.bypass-cooldown:
     default: op
+  realmshift.msg.bypass:
+    description: Can still use /msg, /tell and /w
+    default: op
   realmshift.chat.spy:
     description: Reads all chat, however far away
     default: false

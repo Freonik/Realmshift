@@ -23,6 +23,10 @@ import org.bukkit.Location;
 import net.kyori.adventure.text.Component;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerAdvancementDoneEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.bukkit.event.player.PlayerCommandSendEvent;
+import java.util.List;
+import java.util.Locale;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.WorldLoadEvent;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -42,6 +46,7 @@ import java.util.UUID;
  *   <li>trial chambers without vaults: vaults are removed as their chunks load</li>
  *   <li>proximity chat: only players within 52 blocks (in the same world) read what you write; death messages
  *       reach only that far too, and advancements are not announced</li>
+ *   <li>no private messages: /msg, /tell, /w (and their minecraft: forms) are blocked</li>
  * </ul>
  */
 final class SmpRules implements Listener {
@@ -75,7 +80,8 @@ final class SmpRules implements Listener {
                     + (c.getBoolean("proximity-chat.enabled", true)
                     ? ", chat within " + c.getInt("proximity-chat.radius", 52) + " blocks" : "")
                     + (c.getBoolean("proximity-deaths", true) ? ", deaths nearby only" : "")
-                    + (c.getBoolean("hide-advancements", true) ? ", hidden advancements" : ""));
+                    + (c.getBoolean("hide-advancements", true) ? ", hidden advancements" : "")
+                    + (c.getBoolean("block-private-messages.enabled", true) ? ", no private messages" : ""));
         }
     }
 
@@ -228,6 +234,39 @@ final class SmpRules implements Listener {
             if (text != null && !text.isEmpty()) {
                 sender.sendMessage(MiniMessage.miniMessage().deserialize(text));
             }
+        }
+    }
+
+    // ---------------------------------------------------------------- no private messages
+
+    private List<String> blockedCommands() {
+        ConfigurationSection c = cfg();
+        if (!c.getBoolean("enabled", true) || !c.getBoolean("block-private-messages.enabled", true)) {
+            return List.of();
+        }
+        return c.getStringList("block-private-messages.commands").stream().map(x -> x.toLowerCase(Locale.ROOT)).toList();
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onCommand(PlayerCommandPreprocessEvent event) {
+        if (event.getPlayer().hasPermission("realmshift.msg.bypass")) {
+            return;
+        }
+        String label = event.getMessage().substring(1).split(" ", 2)[0].toLowerCase(Locale.ROOT);
+        if (blockedCommands().contains(label)) {
+            event.setCancelled(true);
+            String text = plugin.getConfig().getString("messages.no-private-messages");
+            if (text != null && !text.isEmpty()) {
+                event.getPlayer().sendMessage(MiniMessage.miniMessage().deserialize(text));
+            }
+        }
+    }
+
+    /** The blocked commands don't show up in tab completion either. */
+    @EventHandler
+    public void onCommandList(PlayerCommandSendEvent event) {
+        if (!event.getPlayer().hasPermission("realmshift.msg.bypass")) {
+            event.getCommands().removeAll(blockedCommands());
         }
     }
 
