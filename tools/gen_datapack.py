@@ -737,7 +737,7 @@ PLAIN_END = 15000.0   # the maze ends here; from here the plain breaks apart ...
 VOID_START = 20000.0  # ... until only the void is left
 STRIP = 150.0         # the maze between the quadrants: this far either side of the x and z axes
 MAZE_WALLS = 75.0     # how high the maze walls are, above the floor
-UNDERWORLD_FOG = '#1f4a4b'  # a dark teal fog
+UNDERWORLD_FOG = '#2a6b68'  # a teal fog
 
 
 def nether():
@@ -816,14 +816,20 @@ def nether():
               sub(add(plain, MAZE_WALLS), y_value()))  # straight up to a sharp top
     # the edge: from 20,000 blocks the Underworld breaks apart - holes, then pieces - and from 30,000 there is
     # only the void
+    # cracks run through the ground and open up wider outwards, until the pieces between them float apart as ever
+    # thinner slabs
     decay = clamp01(mul(sub(d, PLAIN_END), 1.0 / (VOID_START - PLAIN_END)))
-    frag = new_noise(g, 'rift_pieces', -4, (1.0, 0.5))
-    crumble = range_choice(d, VOID_START, big, -1.0, mul(sub(noise(frag, 1.0, 0.0), sub(mul(decay, 1.7), 0.75)), 40.0))
+    crack_a, crack_b = new_noise(g, 'cracks_a', -5, (1.0,)), new_noise(g, 'cracks_b', -5, (1.0,))
+    cracks = mn(absf(noise(crack_a, 1.0, 0.0)), absf(noise(crack_b, 1.0, 0.0)))
+    opened = mul(sub(cracks, mul(decay, 0.16)), 40.0)                       # air where the cracks have opened
+    crust = mul(sub(y_value(), sub(height, add(6.0, mul(sub(1.0, decay), 80.0)))), k)  # the slabs get thinner
+    crumble = range_choice(d, PLAIN_END, big, mn(opened, crust), 1000.0)
+    crumble = range_choice(d, VOID_START, big, -1.0, crumble)
     put(df_file(g, 'final_density'), interp(mn(mx(floor, maze), crumble)))
     # the biome source: the part of the Underworld by a temperature code (the nether's own noise above y 0)
     zone = range_choice(d, MAZE_IN, PLAIN_END,
                         add(-0.8, mul(lands, add(-0.8, mul(sub(1.0, same_sign), 3.2)))),  # maze -0.8, Frost -1.6, Fire 1.6
-                        range_choice(d, PLAIN_END, big, 0.8, 0.0))
+                        range_choice(d, PLAIN_END, big, add(0.5, mul(decay, 0.6)), 0.0))  # the Rift: 0.5 to 1.1
     below = (-1000000.0, float(UNDERWORLD_TOP))
 
     def split(underworld, nether_):
@@ -891,6 +897,15 @@ def nether():
                  block('minecraft:powder_snow')),
             floor_top(block('minecraft:snow_block')),
             block('minecraft:deepslate'))),
+        # the Rift: dark planks, mud and bricks, cracks lit with magenta and light blue glass
+        on_biome(['underworld_rift', 'underworld_rift_deep', 'underworld_rift_end'], seq(
+            floor_top(seq(*[cond({'type': 'minecraft:noise_threshold', 'noise': c, 'min_threshold': -0.02,
+                                  'max_threshold': 0.02},
+                                 seq(cond(surface_noise(0.0, huge), block('minecraft:magenta_stained_glass')),
+                                     block('minecraft:light_blue_stained_glass'))) for c in (crack_a, crack_b)],
+                          floor_mix((-huge, -0.3, 'minecraft:dark_oak_planks'), (-0.3, 0.2, 'minecraft:mud'),
+                                    (0.2, 0.5, 'minecraft:deepslate_bricks'), (0.5, huge, 'minecraft:packed_mud')))),
+            block('minecraft:deepslate_bricks'))),
         floor_top(ground_mix),
         cond(surface_noise(0.45, huge), block('minecraft:blackstone')),
         block('minecraft:deepslate'))
@@ -938,18 +953,22 @@ def nether():
         put(f'data/{NS}/worldgen/biome/{name}.json', biome)
 
     underworld_biome('underworld', UNDERWORLD_FOG, ('minecraft:ash', 0.02))
-    underworld_biome('underworld_rift', UNDERWORLD_FOG, ('minecraft:reverse_portal', 0.01))
+    # the Rift: the fog turns from violet to magenta to red the further out
+    for name, fog in (('underworld_rift', '#5b4a72'), ('underworld_rift_deep', '#7a1f5e'),
+                      ('underworld_rift_end', '#8c1111')):
+        underworld_biome(name, fog, ('minecraft:crimson_spore', 0.01))
     underworld_biome('underworld_maze', UNDERWORLD_FOG, ('minecraft:ash', 0.01))
     underworld_biome('underworld_frost', '#9fb4c8', ('minecraft:snowflake', 0.01))
     underworld_biome('underworld_fire', '#4a120a', ('minecraft:lava', 0.004), underground=[f'{NS}:{g}/red_crystals'])
     put(f'data/{NS}/tags/worldgen/biome/underworld.json', {'values': [
         f'{NS}:underworld', f'{NS}:underworld_maze', f'{NS}:underworld_frost', f'{NS}:underworld_fire',
-        f'{NS}:underworld_rift']})
+        f'{NS}:underworld_rift', f'{NS}:underworld_rift_deep', f'{NS}:underworld_rift_end']})
 
     biomes = list(vanilla_biome_parameters('nether'))
     # the Underworld's parts by the nether's temperature noise: the Frost where it is cold, the Fire where hot
     for name, t in (('underworld_frost', (-2.0, -1.2)), ('underworld_maze', (-1.2, -0.4)),
-                    ('underworld', (-0.4, 0.4)), ('underworld_rift', (0.4, 1.2)), ('underworld_fire', (1.2, 2.0))):
+                    ('underworld', (-0.4, 0.4)), ('underworld_rift', (0.4, 0.7)), ('underworld_rift_deep', (0.7, 0.9)),
+                    ('underworld_rift_end', (0.9, 1.2)), ('underworld_fire', (1.2, 2.0))):
         biomes.append(entry(f'{NS}:{name}', t, humidity=(-2.0, 2.0), continentalness=(-2.0, 2.0),
                             erosion=(-2.0, 2.0), weirdness=2.0, depth=2.0))
     put('data/minecraft/dimension/the_nether.json', {

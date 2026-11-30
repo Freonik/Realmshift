@@ -755,39 +755,371 @@
       "max_exclusive": 1000000.0,
       "when_in_range": -1.0,
       "when_out_of_range": {
-        "type": "minecraft:mul",
-        "left": {
-          "type": "minecraft:sub",
+        "type": "minecraft:range_choice",
+        "input": "realmshift:zones/distance",
+        "min_inclusive": 15000.0,
+        "max_exclusive": 1000000.0,
+        "when_in_range": {
+          "type": "minecraft:min",
           "left": {
-            "type": "minecraft:noise",
-            "noise": "realmshift:underworld/rift_pieces",
-            "xz_scale": 1.0,
-            "y_scale": 0.0
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:sub",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:abs",
+                  "input": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:underworld/cracks_a",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                },
+                "right": {
+                  "type": "minecraft:abs",
+                  "input": {
+                    "type": "minecraft:noise",
+                    "noise": "realmshift:underworld/cracks_b",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                }
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:sub",
+                      "left": "realmshift:zones/distance",
+                      "right": 15000.0
+                    },
+                    "right": 0.0002
+                  },
+                  "min": 0.0,
+                  "max": 1.0
+                },
+                "right": 0.16
+              }
+            },
+            "right": 40.0
           },
           "right": {
-            "type": "minecraft:sub",
+            "type": "minecraft:mul",
             "left": {
-              "type": "minecraft:mul",
+              "type": "minecraft:sub",
               "left": {
-                "type": "minecraft:clamp",
-                "input": {
-                  "type": "minecraft:mul",
+                "type": "minecraft:gradient",
+                "axis": "y",
+                "from_coordinate": -1024,
+                "from_value": -1024.0,
+                "to_coordinate": 1024,
+                "to_value": 1024.0
+              },
+              "right": {
+                "type": "minecraft:sub",
+                "left": {
+                  "type": "minecraft:add",
                   "left": {
                     "type": "minecraft:sub",
-                    "left": "realmshift:zones/distance",
-                    "right": 15000.0
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": -325.0,
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:noise",
+                          "noise": "realmshift:underworld/hills",
+                          "xz_scale": 1.0,
+                          "y_scale": 0.0
+                        },
+                        "right": 16.0
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:range_choice",
+                            "input": "realmshift:zones/distance",
+                            "min_inclusive": 12000.0,
+                            "max_exclusive": 14000.0,
+                            "when_in_range": 1.0,
+                            "when_out_of_range": 0.0
+                          },
+                          "right": {
+                            "type": "minecraft:min",
+                            "left": {
+                              "type": "minecraft:range_choice",
+                              "input": {
+                                "type": "minecraft:abs",
+                                "input": {
+                                  "type": "minecraft:gradient",
+                                  "axis": "x",
+                                  "from_coordinate": -1000000,
+                                  "from_value": -1000000.0,
+                                  "to_coordinate": 1000000,
+                                  "to_value": 1000000.0
+                                }
+                              },
+                              "min_inclusive": 150.0,
+                              "max_exclusive": 1000000.0,
+                              "when_in_range": 1.0,
+                              "when_out_of_range": 0.0
+                            },
+                            "right": {
+                              "type": "minecraft:range_choice",
+                              "input": {
+                                "type": "minecraft:abs",
+                                "input": {
+                                  "type": "minecraft:gradient",
+                                  "axis": "z",
+                                  "from_coordinate": -1000000,
+                                  "from_value": -1000000.0,
+                                  "to_coordinate": 1000000,
+                                  "to_value": 1000000.0
+                                }
+                              },
+                              "min_inclusive": 150.0,
+                              "max_exclusive": 1000000.0,
+                              "when_in_range": 1.0,
+                              "when_out_of_range": 0.0
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "minecraft:sub",
+                          "left": 1.0,
+                          "right": {
+                            "type": "minecraft:range_choice",
+                            "input": {
+                              "type": "minecraft:gradient",
+                              "axis": "x",
+                              "from_coordinate": -1000000,
+                              "from_value": -1000000.0,
+                              "to_coordinate": 1000000,
+                              "to_value": 1000000.0
+                            },
+                            "min_inclusive": 0.0,
+                            "max_exclusive": 1000000.0,
+                            "when_in_range": {
+                              "type": "minecraft:range_choice",
+                              "input": {
+                                "type": "minecraft:gradient",
+                                "axis": "z",
+                                "from_coordinate": -1000000,
+                                "from_value": -1000000.0,
+                                "to_coordinate": 1000000,
+                                "to_value": 1000000.0
+                              },
+                              "min_inclusive": 0.0,
+                              "max_exclusive": 1000000.0,
+                              "when_in_range": 1.0,
+                              "when_out_of_range": 0.0
+                            },
+                            "when_out_of_range": {
+                              "type": "minecraft:range_choice",
+                              "input": {
+                                "type": "minecraft:gradient",
+                                "axis": "z",
+                                "from_coordinate": -1000000,
+                                "from_value": -1000000.0,
+                                "to_coordinate": 1000000,
+                                "to_value": 1000000.0
+                              },
+                              "min_inclusive": 0.0,
+                              "max_exclusive": 1000000.0,
+                              "when_in_range": 0.0,
+                              "when_out_of_range": 1.0
+                            }
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:clamp",
+                          "input": {
+                            "type": "minecraft:mul",
+                            "left": {
+                              "type": "minecraft:sub",
+                              "left": {
+                                "type": "minecraft:noise",
+                                "noise": "realmshift:underworld/lava_lakes",
+                                "xz_scale": 1.0,
+                                "y_scale": 0.0
+                              },
+                              "right": 0.25
+                            },
+                            "right": 8.0
+                          },
+                          "min": 0.0,
+                          "max": 1.0
+                        },
+                        "right": 5.0
+                      }
+                    }
                   },
-                  "right": 0.0002
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:range_choice",
+                          "input": "realmshift:zones/distance",
+                          "min_inclusive": 12000.0,
+                          "max_exclusive": 14000.0,
+                          "when_in_range": 1.0,
+                          "when_out_of_range": 0.0
+                        },
+                        "right": {
+                          "type": "minecraft:min",
+                          "left": {
+                            "type": "minecraft:range_choice",
+                            "input": {
+                              "type": "minecraft:abs",
+                              "input": {
+                                "type": "minecraft:gradient",
+                                "axis": "x",
+                                "from_coordinate": -1000000,
+                                "from_value": -1000000.0,
+                                "to_coordinate": 1000000,
+                                "to_value": 1000000.0
+                              }
+                            },
+                            "min_inclusive": 150.0,
+                            "max_exclusive": 1000000.0,
+                            "when_in_range": 1.0,
+                            "when_out_of_range": 0.0
+                          },
+                          "right": {
+                            "type": "minecraft:range_choice",
+                            "input": {
+                              "type": "minecraft:abs",
+                              "input": {
+                                "type": "minecraft:gradient",
+                                "axis": "z",
+                                "from_coordinate": -1000000,
+                                "from_value": -1000000.0,
+                                "to_coordinate": 1000000,
+                                "to_value": 1000000.0
+                              }
+                            },
+                            "min_inclusive": 150.0,
+                            "max_exclusive": 1000000.0,
+                            "when_in_range": 1.0,
+                            "when_out_of_range": 0.0
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:sub",
+                        "left": 1.0,
+                        "right": {
+                          "type": "minecraft:range_choice",
+                          "input": {
+                            "type": "minecraft:gradient",
+                            "axis": "x",
+                            "from_coordinate": -1000000,
+                            "from_value": -1000000.0,
+                            "to_coordinate": 1000000,
+                            "to_value": 1000000.0
+                          },
+                          "min_inclusive": 0.0,
+                          "max_exclusive": 1000000.0,
+                          "when_in_range": {
+                            "type": "minecraft:range_choice",
+                            "input": {
+                              "type": "minecraft:gradient",
+                              "axis": "z",
+                              "from_coordinate": -1000000,
+                              "from_value": -1000000.0,
+                              "to_coordinate": 1000000,
+                              "to_value": 1000000.0
+                            },
+                            "min_inclusive": 0.0,
+                            "max_exclusive": 1000000.0,
+                            "when_in_range": 1.0,
+                            "when_out_of_range": 0.0
+                          },
+                          "when_out_of_range": {
+                            "type": "minecraft:range_choice",
+                            "input": {
+                              "type": "minecraft:gradient",
+                              "axis": "z",
+                              "from_coordinate": -1000000,
+                              "from_value": -1000000.0,
+                              "to_coordinate": 1000000,
+                              "to_value": 1000000.0
+                            },
+                            "min_inclusive": 0.0,
+                            "max_exclusive": 1000000.0,
+                            "when_in_range": 0.0,
+                            "when_out_of_range": 1.0
+                          }
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:max",
+                        "left": 0.0,
+                        "right": {
+                          "type": "minecraft:sub",
+                          "left": {
+                            "type": "minecraft:noise",
+                            "noise": "realmshift:underworld/volcanoes",
+                            "xz_scale": 1.0,
+                            "y_scale": 0.0
+                          },
+                          "right": 0.4
+                        }
+                      },
+                      "right": 260.0
+                    }
+                  }
                 },
-                "min": 0.0,
-                "max": 1.0
-              },
-              "right": 1.7
+                "right": {
+                  "type": "minecraft:add",
+                  "left": 6.0,
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:sub",
+                      "left": 1.0,
+                      "right": {
+                        "type": "minecraft:clamp",
+                        "input": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:sub",
+                            "left": "realmshift:zones/distance",
+                            "right": 15000.0
+                          },
+                          "right": 0.0002
+                        },
+                        "min": 0.0,
+                        "max": 1.0
+                      }
+                    },
+                    "right": 80.0
+                  }
+                }
+              }
             },
-            "right": 0.75
+            "right": 0.1
           }
         },
-        "right": 40.0
+        "when_out_of_range": 1000.0
       }
     }
   }
