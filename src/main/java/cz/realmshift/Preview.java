@@ -214,10 +214,15 @@ final class Preview {
         });
     }
 
-    private static final int VIEW_DISTANCE = 256;
+    private static final int VIEW_DISTANCE = 400;
 
     private File drawView(World world, String name, double ox, double oy, double oz, float yaw, float pitch)
             throws IOException {
+        // standing inside blocks: up to the first open space
+        while (oy < world.getMaxHeight() - 2 && !world.getBlockAt((int) Math.floor(ox), (int) Math.floor(oy),
+                (int) Math.floor(oz)).getType().isAir()) {
+            oy += 1;
+        }
         int w = 640;
         int h = 360;
         BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);

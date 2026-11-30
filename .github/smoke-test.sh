@@ -186,7 +186,7 @@ else
   # what a player sees walking into the Far Lands (from the Great Sea), and inside them
   cmd "realmshift view farlands_ahead 77880 66 0 -90 -12"
   wait_for "View farlands_ahead written" 300 || fail "the Far Lands view wasn't drawn"
-  cmd "realmshift view farlands_far 77650 70 0 -90 -18"
+  cmd "realmshift view farlands_far 77760 66 0 -90 -22"
   wait_for "View farlands_far written" 300 || fail "the far Far Lands view wasn't drawn"
   cmd "realmshift view farlands_inside 78060 120 20 -90 0"
   wait_for "View farlands_inside written" 300 || fail "the Far Lands inside view wasn't drawn"
