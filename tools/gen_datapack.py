@@ -360,6 +360,26 @@ def walls(g):
     return df(g, 'walls')
 
 
+def coordinate(axis):
+    """The block's own x or z."""
+    return {'type': 'minecraft:gradient', 'axis': axis, 'from_coordinate': -1000000, 'from_value': -1000000.0,
+            'to_coordinate': 1000000, 'to_value': 1000000.0}
+
+
+def far_lands_wall(g):
+    """The real Far Lands: a wall of stone from the ground to y ~260, full of holes and shelves, that runs on and on
+    outwards. Like in old Minecraft, its pattern only changes across the way out and up, never along it: where x is
+    the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
+    n = new_noise(g, 'far_lands', -5, (1.0, 0.5, 0.25))
+
+    def stretched(across):
+        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 1.4, 'shift_x': across,
+                'shift_z': 0.0}
+    x, z = coordinate('x'), coordinate('z')
+    pattern = range_choice(sub(absf(x), absf(z)), 0.0, 10000000.0, stretched(z), stretched(x))
+    return mn(add(pattern, 0.22), gradient(230, 1.0, 290, -1.0))
+
+
 def far_terrain(g, classic_base):
     """The terrain of the classic Far Lands and the rings behind them, as named functions (ring -> id)."""
     w = walls(g)
@@ -369,7 +389,7 @@ def far_terrain(g, classic_base):
         put(df_file(g, 'zone/' + name), f)
         t[name] = df(g, 'zone/' + name)
 
-    named('classic', mx(classic_base, w))
+    named('classic', mx(classic_base, far_lands_wall(g)))
     named('flowery_plains', heightmap(g, 'flowery_ground', 72, 5))
     named('red_plains', heightmap(g, 'red_ground', 70, 8))
     ribbons = []
