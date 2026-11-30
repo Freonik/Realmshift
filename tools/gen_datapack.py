@@ -316,8 +316,8 @@ def great_sea_terrain():
     floor = add(GREAT_SEA_FLOOR, mul(noise(new_noise(g, 'sea_floor', -6, (1.0, 0.5)), 1.0, 0.0), 12.0))
     # few, round islands: the rare tops of a smooth noise, domes rising gently from the floor to a few blocks above
     # the water
-    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -6, (1.0,)), 1.0, 0.0), 0.43))
-    island = mn(SEA_LEVEL + 4.0, add(GREAT_SEA_FLOOR, mul(peaks, 900.0)))
+    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -6, (1.0,)), 1.0, 0.0), 0.5))
+    island = mn(SEA_LEVEL + 4.0, add(GREAT_SEA_FLOOR, mul(peaks, 1200.0)))
     put(df_file(g, 'height'), {'type': 'minecraft:cache', 'input': mx(floor, island)})
     return mul(sub(df(g, 'height'), y_value()), 0.02)
 

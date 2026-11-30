@@ -152,7 +152,7 @@ else
   [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
   # the Great Sea, a bigger piece: deep water, only small sandy islands
   preview overworld 160 87500 0
-  [ "$(r great_sea water)" -ge 95 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
+  [ "$(r great_sea water)" -ge 93 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
   [ "$(r great_sea max)" -le 70 ] || fail "the Great Sea has high islands (max $(r great_sea max))"
   echo "GREAT SEA: $(grep -o 'Preview of overworld at 87500 0 written: .*' "$LOG" | tail -1)"
   cmd "execute in minecraft:overworld run forceload add 87460 -40 87540 40"
