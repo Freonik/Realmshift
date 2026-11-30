@@ -905,8 +905,8 @@ def nether():
                    seq(floor_top(seq(cond(surface_noise(0.0, huge), block('minecraft:magenta_stained_glass')),
                                      block('minecraft:light_blue_stained_glass')), 1),
                        floor_top(seq(cond(surface_noise(0.0, huge),
-                                          block({'Name': 'minecraft:pearlescent_froglight', 'Properties': {'axis': 'y'}})),
-                                     block({'Name': 'minecraft:verdant_froglight', 'Properties': {'axis': 'y'}})), 7)))
+                                          block({'id': 'minecraft:pearlescent_froglight', 'properties': {'axis': 'y'}})),
+                                     block({'id': 'minecraft:verdant_froglight', 'properties': {'axis': 'y'}})), 7)))
               for c in (crack_a, crack_b)],
             floor_top(floor_mix((-huge, -0.3, 'minecraft:tuff'), (-0.3, 0.2, 'minecraft:mud'),
                                 (0.2, 0.5, 'minecraft:deepslate_bricks'), (0.5, huge, 'minecraft:deepslate'))),

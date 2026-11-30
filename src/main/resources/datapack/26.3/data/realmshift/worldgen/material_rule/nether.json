@@ -10297,8 +10297,8 @@
                                   "then_run": {
                                     "type": "minecraft:block",
                                     "result_state": {
-                                      "Name": "minecraft:pearlescent_froglight",
-                                      "Properties": {
+                                      "id": "minecraft:pearlescent_froglight",
+                                      "properties": {
                                         "axis": "y"
                                       }
                                     }
@@ -10307,8 +10307,8 @@
                                 {
                                   "type": "minecraft:block",
                                   "result_state": {
-                                    "Name": "minecraft:verdant_froglight",
-                                    "Properties": {
+                                    "id": "minecraft:verdant_froglight",
+                                    "properties": {
                                       "axis": "y"
                                     }
                                   }
@@ -10361,8 +10361,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10371,8 +10371,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10427,8 +10427,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10437,8 +10437,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10493,8 +10493,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10503,8 +10503,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10559,8 +10559,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10569,8 +10569,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10625,8 +10625,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10635,8 +10635,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10691,8 +10691,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10701,8 +10701,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10757,8 +10757,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10767,8 +10767,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10823,8 +10823,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10833,8 +10833,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10889,8 +10889,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10899,8 +10899,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -10955,8 +10955,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -10965,8 +10965,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11021,8 +11021,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11031,8 +11031,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11087,8 +11087,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11097,8 +11097,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11153,8 +11153,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11163,8 +11163,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11219,8 +11219,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11229,8 +11229,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11285,8 +11285,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11295,8 +11295,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11351,8 +11351,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11361,8 +11361,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11417,8 +11417,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11427,8 +11427,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11483,8 +11483,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11493,8 +11493,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11549,8 +11549,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11559,8 +11559,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11615,8 +11615,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11625,8 +11625,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11681,8 +11681,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11691,8 +11691,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11747,8 +11747,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11757,8 +11757,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11813,8 +11813,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11823,8 +11823,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11879,8 +11879,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11889,8 +11889,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -11945,8 +11945,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -11955,8 +11955,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12011,8 +12011,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12021,8 +12021,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12077,8 +12077,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12087,8 +12087,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12143,8 +12143,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12153,8 +12153,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12209,8 +12209,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12219,8 +12219,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12275,8 +12275,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12285,8 +12285,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12341,8 +12341,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12351,8 +12351,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12407,8 +12407,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12417,8 +12417,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12473,8 +12473,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12483,8 +12483,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12539,8 +12539,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12549,8 +12549,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12605,8 +12605,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12615,8 +12615,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -12671,8 +12671,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -12681,8 +12681,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -14789,8 +14789,8 @@
                                   "then_run": {
                                     "type": "minecraft:block",
                                     "result_state": {
-                                      "Name": "minecraft:pearlescent_froglight",
-                                      "Properties": {
+                                      "id": "minecraft:pearlescent_froglight",
+                                      "properties": {
                                         "axis": "y"
                                       }
                                     }
@@ -14799,8 +14799,8 @@
                                 {
                                   "type": "minecraft:block",
                                   "result_state": {
-                                    "Name": "minecraft:verdant_froglight",
-                                    "Properties": {
+                                    "id": "minecraft:verdant_froglight",
+                                    "properties": {
                                       "axis": "y"
                                     }
                                   }
@@ -14853,8 +14853,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -14863,8 +14863,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -14919,8 +14919,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -14929,8 +14929,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -14985,8 +14985,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -14995,8 +14995,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15051,8 +15051,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15061,8 +15061,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15117,8 +15117,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15127,8 +15127,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15183,8 +15183,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15193,8 +15193,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15249,8 +15249,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15259,8 +15259,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15315,8 +15315,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15325,8 +15325,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15381,8 +15381,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15391,8 +15391,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15447,8 +15447,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15457,8 +15457,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15513,8 +15513,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15523,8 +15523,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15579,8 +15579,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15589,8 +15589,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15645,8 +15645,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15655,8 +15655,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15711,8 +15711,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15721,8 +15721,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15777,8 +15777,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15787,8 +15787,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15843,8 +15843,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15853,8 +15853,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15909,8 +15909,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15919,8 +15919,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -15975,8 +15975,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -15985,8 +15985,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16041,8 +16041,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16051,8 +16051,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16107,8 +16107,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16117,8 +16117,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16173,8 +16173,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16183,8 +16183,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16239,8 +16239,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16249,8 +16249,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16305,8 +16305,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16315,8 +16315,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16371,8 +16371,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16381,8 +16381,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16437,8 +16437,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16447,8 +16447,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16503,8 +16503,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16513,8 +16513,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16569,8 +16569,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16579,8 +16579,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16635,8 +16635,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16645,8 +16645,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16701,8 +16701,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16711,8 +16711,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16767,8 +16767,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16777,8 +16777,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16833,8 +16833,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16843,8 +16843,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16899,8 +16899,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16909,8 +16909,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -16965,8 +16965,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -16975,8 +16975,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -17031,8 +17031,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -17041,8 +17041,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -17097,8 +17097,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -17107,8 +17107,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
@@ -17163,8 +17163,8 @@
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:pearlescent_froglight",
-                                          "Properties": {
+                                          "id": "minecraft:pearlescent_froglight",
+                                          "properties": {
                                             "axis": "y"
                                           }
                                         }
@@ -17173,8 +17173,8 @@
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "minecraft:verdant_froglight",
-                                        "Properties": {
+                                        "id": "minecraft:verdant_froglight",
+                                        "properties": {
                                           "axis": "y"
                                         }
                                       }
