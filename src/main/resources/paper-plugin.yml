@@ -24,6 +24,9 @@ permissions:
     default: true
   realmshift.bypass-cooldown:
     default: op
+  realmshift.deathban.bypass:
+    description: Never banned for running out of lives
+    default: false
   realmshift.admin:
-    description: /realmshift (reload, setspawn, resetspawn, arrival, send, preview)
+    description: /realmshift (reload, setspawn, resetspawn, arrival, send, preview, lives, unban)
     default: op

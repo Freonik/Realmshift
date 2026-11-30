@@ -160,6 +160,16 @@ else
   sleep 4
   echo "execute in realmshift:farlands if biome $AX $AY $AZ #realmshift:classic_farlands run say CLASSIC_ARRIVAL_OK" >&3
   wait_for 'CLASSIC_ARRIVAL_OK' 20 || fail "players don't arrive in the classic Far Lands ($AX $AY $AZ)"
+  grep -q '\[Realmshift\] SMP rules on: 2 lives, ban 48 h, mob caps 5/2, no vaults' "$LOG" || fail "the SMP rules aren't on"
+  # trial chambers lose their vaults when their chunks load
+  echo "execute in minecraft:overworld run locate structure minecraft:trial_chambers" >&3
+  if wait_for "nearest minecraft:trial_chambers is at" 180; then
+    read -r TX TZ < <(grep -o "nearest minecraft:trial_chambers is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/')
+    echo "execute in minecraft:overworld run forceload add $((TX - 48)) $((TZ - 48)) $((TX + 48)) $((TZ + 48))" >&3
+    wait_for "Removed [0-9]* vault(s) in chunk" 180 || fail "no vaults were removed around the trial chambers at $TX $TZ"
+  else
+    fail "no trial chambers found to test the vault removal"
+  fi
   for r in underworld great_sea; do echo "execute in realmshift:$r run forceload add 0 0" >&3; done
   sleep 10
   echo "execute in realmshift:underworld if biome 0 60 0 realmshift:underworld run say UNDERWORLD_BIOME_OK" >&3

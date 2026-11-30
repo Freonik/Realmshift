@@ -14,6 +14,23 @@ A Paper 26.3 plugin that adds five realms to a server, each one a dimension of i
 
 Put `Realmshift.jar` into `plugins/` and restart. The realms are generated the first time someone goes there, and the main world stays as it is.
 
+## Server rules (Unstable SMP style)
+
+Set in the `smp` section of `config.yml`:
+
+- **Lives:** every death costs a life (2 by default, so the first death is free). Losing the last one bans you for 48 hours, and after the ban you come back with full lives.
+- **Deaths are heard:** everyone hears the wither when someone dies, and a harmless lightning flash marks the spot.
+- **Few mobs:** mob caps of 5 monsters and 2 animals per player (vanilla: 70 and 10).
+- **No vaults:** trial chambers lose their vaults when their chunks load.
+
+### Faster orbital TNT cannons
+
+These are server settings, not part of the plugin:
+
+- `spigot.yml` → `world-settings.default.max-tnt-per-tick: 1000` (default 100; more primed TNT per tick is delayed)
+- `config/paper-world-defaults.yml` → `environment.optimize-explosions: true`
+- `config/paper-global.yml` → `unsupported-settings.allow-piston-duplication: true` (TNT dupers in cannons only work with this)
+
 ## Commands
 
 | Command | Who | What it does |
@@ -26,6 +43,8 @@ Put `Realmshift.jar` into `plugins/` and restart. The realms are generated the f
 | `/realmshift arrival <realm>` | admin | Shows (or finds) the arrival point |
 | `/realmshift send <player> <realm>` | admin | Sends a player to a realm |
 | `/realmshift preview <realm> [radius] [x z]` | admin | Renders a map and a side cut of the realm (around x z) into `plugins/Realmshift/previews/` |
+| `/realmshift lives <player> [n]` | admin | Shows or sets a player's lives |
+| `/realmshift unban <player>` | admin | Lifts a death ban and gives full lives back |
 | `/realmshift reload` | admin | Reloads the config |
 
 Realm names, messages, the cooldown and which realms are open are set in `config.yml`.

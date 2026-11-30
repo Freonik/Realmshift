@@ -17,6 +17,7 @@ import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.block.Biome;
 import org.bukkit.util.BiomeSearchResult;
@@ -52,6 +53,7 @@ public final class Realmshift extends JavaPlugin {
     private SpotFinder finder;
     private Preview preview;
     private NamespacedKey backKey;
+    private SmpRules smp;
 
     @Override
     public void onEnable() {
@@ -77,6 +79,8 @@ public final class Realmshift extends JavaPlugin {
         }
         getLogger().info("Loaded " + loaded + "/" + realms.size() + " realms");
         new Ambience(this).start();
+        smp = new SmpRules(this);
+        smp.start();
     }
 
     private void loadRealms() {
@@ -349,6 +353,7 @@ public final class Realmshift extends JavaPlugin {
                 .requires(src -> src.getSender().hasPermission("realmshift.admin"))
                 .then(Commands.literal("reload").executes(ctx -> {
                     loadRealms();
+                    smp.reload();
                     spawns = YamlConfiguration.loadConfiguration(spawnsFile);
                     send(ctx.getSource().getSender(), "reloaded");
                     return Command.SINGLE_SUCCESS;
@@ -403,6 +408,34 @@ public final class Realmshift extends JavaPlugin {
                                             Placeholder.unparsed("count", String.valueOf(targets.size())));
                                     return Command.SINGLE_SUCCESS;
                                 }))))
+                .then(Commands.literal("lives").then(Commands.argument("player", StringArgumentType.word())
+                        .executes(ctx -> {
+                            OfflinePlayer target = offline(ctx);
+                            if (target != null) {
+                                send(ctx.getSource().getSender(), "lives-of", Placeholder.unparsed("player", target.getName()),
+                                        Placeholder.unparsed("lives", String.valueOf(smp.livesOf(target.getUniqueId()))));
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        })
+                        .then(Commands.argument("lives", IntegerArgumentType.integer(1, 100)).executes(ctx -> {
+                            OfflinePlayer target = offline(ctx);
+                            if (target != null) {
+                                int n = IntegerArgumentType.getInteger(ctx, "lives");
+                                smp.setLives(target.getUniqueId(), n);
+                                send(ctx.getSource().getSender(), "lives-of", Placeholder.unparsed("player", target.getName()),
+                                        Placeholder.unparsed("lives", String.valueOf(smp.livesOf(target.getUniqueId()))));
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        }))))
+                .then(Commands.literal("unban").then(Commands.argument("player", StringArgumentType.word())
+                        .executes(ctx -> {
+                            OfflinePlayer target = offline(ctx);
+                            if (target != null) {
+                                smp.pardon(target);
+                                send(ctx.getSource().getSender(), "unbanned", Placeholder.unparsed("player", target.getName()));
+                            }
+                            return Command.SINGLE_SUCCESS;
+                        })))
                 .then(Commands.literal("arrival").then(Commands.argument("realm", StringArgumentType.word())
                         .suggests(realmSuggestions(false))
                         .executes(ctx -> {
@@ -433,6 +466,17 @@ public final class Realmshift extends JavaPlugin {
                                                 .executes(ctx -> preview(ctx, IntegerArgumentType.getInteger(ctx, "radius"),
                                                         IntegerArgumentType.getInteger(ctx, "x"),
                                                         IntegerArgumentType.getInteger(ctx, "z"))))))));
+    }
+
+    /** A player who has played here before, by name; tells the sender when there is none. */
+    private OfflinePlayer offline(CommandContext<CommandSourceStack> ctx) {
+        String name = StringArgumentType.getString(ctx, "player");
+        OfflinePlayer p = Bukkit.getOfflinePlayerIfCached(name);
+        if (p == null || p.getName() == null) {
+            send(ctx.getSource().getSender(), "unknown-player", Placeholder.unparsed("player", name));
+            return null;
+        }
+        return p;
     }
 
     private int preview(CommandContext<CommandSourceStack> ctx, int radius, int x, int z) {

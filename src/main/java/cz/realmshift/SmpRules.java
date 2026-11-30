@@ -1,0 +1,200 @@
+package cz.realmshift;
+
+import io.papermc.paper.ban.BanListType;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
+import org.bukkit.World;
+import org.bukkit.block.BlockState;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.SpawnCategory;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.world.ChunkLoadEvent;
+import org.bukkit.event.world.WorldLoadEvent;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.UUID;
+
+/**
+ * The server rules of an Unstable-style SMP (config section "smp"):
+ * <ul>
+ *   <li>lives: each death costs one; the last one bans you for a while (2 lives = the first death is free),
+ *       after the ban you come back with full lives</li>
+ *   <li>every death is heard by everyone: the wither's spawn sound (and a harmless lightning flash)</li>
+ *   <li>few mobs: lower mob caps for monsters and animals</li>
+ *   <li>trial chambers without vaults: vaults are removed as their chunks load</li>
+ * </ul>
+ */
+final class SmpRules implements Listener {
+
+    private final JavaPlugin plugin;
+    private final File livesFile;
+    private YamlConfiguration lives;
+
+    SmpRules(JavaPlugin plugin) {
+        this.plugin = plugin;
+        this.livesFile = new File(plugin.getDataFolder(), "lives.yml");
+        this.lives = YamlConfiguration.loadConfiguration(livesFile);
+    }
+
+    private ConfigurationSection cfg() {
+        ConfigurationSection s = plugin.getConfig().getConfigurationSection("smp");
+        return s != null ? s : new YamlConfiguration();
+    }
+
+    void start() {
+        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        for (World w : Bukkit.getWorlds()) {
+            applySpawnLimits(w);
+        }
+        ConfigurationSection c = cfg();
+        if (c.getBoolean("enabled", true)) {
+            plugin.getLogger().info("SMP rules on: " + (c.getBoolean("death-ban", true) ? maxLives() + " lives, ban "
+                    + c.getLong("ban-hours", 48) + " h" : "no death bans") + ", mob caps "
+                    + c.getInt("spawn-limits.monsters", 5) + "/" + c.getInt("spawn-limits.animals", 2)
+                    + (c.getBoolean("remove-vaults", true) ? ", no vaults" : ""));
+        }
+    }
+
+    void reload() {
+        lives = YamlConfiguration.loadConfiguration(livesFile);
+        for (World w : Bukkit.getWorlds()) {
+            applySpawnLimits(w);
+        }
+    }
+
+    // ---------------------------------------------------------------- lives and death bans
+
+    int maxLives() {
+        return Math.max(1, cfg().getInt("lives", 2));
+    }
+
+    int livesOf(UUID id) {
+        return lives.getInt(id.toString(), maxLives());
+    }
+
+    void setLives(UUID id, int value) {
+        lives.set(id.toString(), value >= maxLives() ? null : value);
+        try {
+            lives.save(livesFile);
+        } catch (IOException ex) {
+            plugin.getLogger().warning("Could not save lives.yml: " + ex.getMessage());
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onDeath(PlayerDeathEvent event) {
+        Player p = event.getEntity();
+        ConfigurationSection c = cfg();
+        if (!c.getBoolean("enabled", true)) {
+            return;
+        }
+        if (c.getBoolean("death-sound", true)) {
+            for (Player other : Bukkit.getOnlinePlayers()) {
+                other.playSound(other.getLocation(), Sound.ENTITY_WITHER_SPAWN, SoundCategory.MASTER, 0.6f, 1.0f);
+            }
+        }
+        if (c.getBoolean("death-lightning", true)) {
+            p.getWorld().strikeLightningEffect(p.getLocation());
+        }
+        if (!c.getBoolean("death-ban", true) || p.hasPermission("realmshift.deathban.bypass")) {
+            return;
+        }
+        int left = livesOf(p.getUniqueId()) - 1;
+        if (left > 0) {
+            setLives(p.getUniqueId(), left);
+            send(p, "life-lost", "lives", String.valueOf(left));
+            return;
+        }
+        long hours = Math.max(1, c.getLong("ban-hours", 48));
+        setLives(p.getUniqueId(), maxLives());  // back with full lives once the ban is over
+        String reason = plugin.getConfig().getString("messages.ban-reason", "You ran out of lives.");
+        plugin.getLogger().info(p.getName() + " ran out of lives, banned for " + hours + " h");
+        broadcast("eliminated", p.getName(), hours);
+        // a second later, so the death screen and the sound get through first
+        Bukkit.getScheduler().runTaskLater(plugin, () ->
+                p.ban(reason, Duration.ofHours(hours), "Realmshift", true), 20L);
+    }
+
+    /** Lifts a death ban and gives full lives back. */
+    void pardon(OfflinePlayer target) {
+        Bukkit.getBanList(BanListType.PROFILE).pardon(Bukkit.createProfile(target.getUniqueId(), target.getName()));
+        setLives(target.getUniqueId(), maxLives());
+    }
+
+    private void send(Player p, String key, String tag, String value) {
+        String text = plugin.getConfig().getString("messages." + key);
+        if (text != null && !text.isEmpty()) {
+            p.sendMessage(MiniMessage.miniMessage().deserialize(plugin.getConfig().getString("messages.prefix", "") + text,
+                    Placeholder.unparsed(tag, value)));
+        }
+    }
+
+    private void broadcast(String key, String player, long hours) {
+        String text = plugin.getConfig().getString("messages." + key);
+        if (text != null && !text.isEmpty()) {
+            Bukkit.broadcast(MiniMessage.miniMessage().deserialize(text, Placeholder.unparsed("player", player),
+                    Placeholder.unparsed("hours", String.valueOf(hours))));
+        }
+    }
+
+    // ---------------------------------------------------------------- fewer mobs
+
+    @EventHandler
+    public void onWorldLoad(WorldLoadEvent event) {
+        applySpawnLimits(event.getWorld());
+    }
+
+    private void applySpawnLimits(World w) {
+        ConfigurationSection c = cfg();
+        if (!c.getBoolean("enabled", true)) {
+            return;
+        }
+        int monsters = c.getInt("spawn-limits.monsters", 5);
+        int animals = c.getInt("spawn-limits.animals", 2);
+        if (monsters >= 0) {
+            w.setSpawnLimit(SpawnCategory.MONSTER, monsters);
+        }
+        if (animals >= 0) {
+            w.setSpawnLimit(SpawnCategory.ANIMAL, animals);
+        }
+    }
+
+    // ---------------------------------------------------------------- no vaults
+
+    @EventHandler
+    public void onChunkLoad(ChunkLoadEvent event) {
+        ConfigurationSection c = cfg();
+        if (!c.getBoolean("enabled", true) || !c.getBoolean("remove-vaults", true)) {
+            return;
+        }
+        var vaults = event.getChunk().getTileEntities(b -> b.getType() == Material.VAULT, false);
+        if (vaults.isEmpty()) {
+            return;
+        }
+        // not while the chunk is still loading: a tick later
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            int removed = 0;
+            for (BlockState state : vaults) {
+                if (state.getBlock().getType() == Material.VAULT) {
+                    state.getBlock().setType(Material.AIR, false);
+                    removed++;
+                }
+            }
+            plugin.getLogger().info("Removed " + removed + " vault(s) in chunk " + event.getChunk().getX() + " "
+                    + event.getChunk().getZ() + " of " + event.getWorld().getName());
+        });
+    }
+}

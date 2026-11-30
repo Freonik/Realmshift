@@ -27,6 +27,24 @@ realms:
     enabled: true
     name: "<#a26ee0>The Underworld"
 
+# The server rules, Unstable SMP style.
+smp:
+  enabled: true
+  # every death costs a life; losing the last one bans you for ban-hours (2 lives = the first death is free).
+  # After the ban you come back with full lives. Admins: /realmshift lives <player> [n], /realmshift unban <player>
+  death-ban: true
+  lives: 2
+  ban-hours: 48
+  # everyone hears the wither when someone dies, and a (harmless) lightning flash marks the spot
+  death-sound: true
+  death-lightning: true
+  # mob caps per player (vanilla: 70 monsters, 10 animals); -1 keeps the server's own
+  spawn-limits:
+    monsters: 5
+    animals: 2
+  # trial chambers without vaults (removed when their chunks load)
+  remove-vaults: true
+
 # MiniMessage format. An empty message is not sent.
 messages:
   prefix: "<dark_gray>[<#8f7cff>Realmshift<dark_gray>] <gray>"
@@ -49,6 +67,12 @@ messages:
   setspawn-wrong-world: "<red>Stand in <realm> <red>to set its arrival point."
   sent: "Sent <count> player(s) to <realm><gray>."
   arrival: "Players arrive in <realm> <gray>at <pos>."
+  life-lost: "<red>You died. <gray>Lives left: <white><lives></white>."
+  eliminated: "<dark_red>☠ <player> ran out of lives and is banned for <hours> hours."
+  ban-reason: "You ran out of lives. Come back when the ban ends."
+  lives-of: "<player> has <white><lives></white> lives."
+  unbanned: "<player> is unbanned and has full lives again."
+  unknown-player: "<red>Nobody called <player> has played here."
   preview-started: "Rendering <realm> <gray>(radius <radius>), generating chunks..."
   preview-done: "Preview of <realm> <gray>written to <file>"
   preview-failed: "<red>The preview of <realm> <red>failed, see the console."
