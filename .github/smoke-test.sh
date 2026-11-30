@@ -152,7 +152,7 @@ else
   [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
   # the Great Sea, a bigger piece: deep water, only small sandy islands
   preview overworld 160 87500 0
-  [ "$(r great_sea water)" -ge 85 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
+  [ "$(r great_sea water)" -ge 95 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
   [ "$(r great_sea max)" -le 70 ] || fail "the Great Sea has high islands (max $(r great_sea max))"
   echo "GREAT SEA: $(grep -o 'Preview of overworld at 87500 0 written: .*' "$LOG" | tail -1)"
   cmd "execute in minecraft:overworld run forceload add 87460 -40 87540 40"
@@ -190,10 +190,6 @@ else
   view farlands_ahead 90280 70 0 -10
   view farlands_inside 90460 120 20 0
   view farlands_end 94850 200 0 10
-  for z in amplified mist great_sea flowery_plains red_plains wavy_lands midnight_forest rainbow_forest ravager_desert \
-           spikes floating sand chunks fabric decay furtherlands voidlands; do
-    view "$z" $(( MID[$z] - 2200 )) 140 0 12
-  done
   # the first border: vanilla blending into the Amplified
   preview overworld 96 75000 0
 
