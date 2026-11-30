@@ -159,6 +159,22 @@ public final class Realmshift extends JavaPlugin implements Listener {
                             }
                             return Command.SINGLE_SUCCESS;
                         })))
+                .then(Commands.literal("view").then(Commands.argument("name", StringArgumentType.word())
+                        .then(Commands.argument("x", IntegerArgumentType.integer(-1000000, 1000000))
+                        .then(Commands.argument("y", IntegerArgumentType.integer(-128, 320))
+                        .then(Commands.argument("z", IntegerArgumentType.integer(-1000000, 1000000))
+                        .then(Commands.argument("yaw", IntegerArgumentType.integer(-360, 360))
+                        .then(Commands.argument("pitch", IntegerArgumentType.integer(-90, 90)).executes(ctx -> {
+                            String name = StringArgumentType.getString(ctx, "name");
+                            World world = Bukkit.getWorlds().getFirst();
+                            preview.view(world, name, IntegerArgumentType.getInteger(ctx, "x") + 0.5,
+                                    IntegerArgumentType.getInteger(ctx, "y") + 1.6,
+                                    IntegerArgumentType.getInteger(ctx, "z") + 0.5,
+                                    IntegerArgumentType.getInteger(ctx, "yaw"), IntegerArgumentType.getInteger(ctx, "pitch"),
+                                    file -> getLogger().info("View " + name + " written: " + file.getPath()),
+                                    problem -> getLogger().warning("View " + name + " failed: " + problem));
+                            return Command.SINGLE_SUCCESS;
+                        }))))))))
                 .then(Commands.literal("preview").then(Commands.argument("world", StringArgumentType.word())
                         .suggests(suggest(PREVIEW_WORLDS))
                         .executes(ctx -> preview(ctx, 128, 0, 0))

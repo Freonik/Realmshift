@@ -171,6 +171,143 @@ final class Preview {
         return world.getBlockAt(x, world.getMinHeight(), z);
     }
 
+    /**
+     * A picture of what a player would see standing at x y z looking along yaw/pitch (Minecraft's angles), drawn
+     * by casting a ray per pixel through the blocks. Loads the chunks ahead first.
+     */
+    void view(World world, String name, double x, double y, double z, float yaw, float pitch, Consumer<File> done,
+              Consumer<String> failed) {
+        double yr = Math.toRadians(yaw);
+        double dirX = -Math.sin(yr);
+        double dirZ = Math.cos(yr);
+        List<CompletableFuture<?>> loads = new ArrayList<>();
+        List<int[]> ticketed = new ArrayList<>();
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        for (int d = 0; d <= VIEW_DISTANCE; d += 8) {
+            for (int side = -VIEW_DISTANCE; side <= VIEW_DISTANCE; side += 8) {
+                int bx = (int) Math.floor(x + dirX * d - dirZ * side);
+                int bz = (int) Math.floor(z + dirZ * d + dirX * side);
+                int cx = bx >> 4;
+                int cz = bz >> 4;
+                if (seen.add(((long) cx << 32) ^ (cz & 0xffffffffL))) {
+                    loads.add(world.getChunkAtAsync(cx, cz, true).thenAccept(c -> {
+                        world.addPluginChunkTicket(cx, cz, plugin);
+                        ticketed.add(new int[]{cx, cz});
+                    }));
+                }
+            }
+        }
+        CompletableFuture.allOf(loads.toArray(new CompletableFuture[0])).whenComplete((v, error) -> {
+            try {
+                if (error != null) {
+                    failed.accept("chunks could not be generated: " + error.getMessage());
+                } else {
+                    done.accept(drawView(world, name, x, y, z, yaw, pitch));
+                }
+            } catch (Exception ex) {
+                failed.accept(ex.toString());
+            } finally {
+                for (int[] c : ticketed) {
+                    world.removePluginChunkTicket(c[0], c[1], plugin);
+                }
+            }
+        });
+    }
+
+    private static final int VIEW_DISTANCE = 256;
+
+    private File drawView(World world, String name, double ox, double oy, double oz, float yaw, float pitch)
+            throws IOException {
+        int w = 640;
+        int h = 360;
+        BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        double yr = Math.toRadians(yaw);
+        double pr = Math.toRadians(pitch);
+        // camera axes
+        double fx = -Math.sin(yr) * Math.cos(pr), fy = -Math.sin(pr), fz = Math.cos(yr) * Math.cos(pr);
+        double rx = -Math.cos(yr), ry = 0, rz = -Math.sin(yr);           // right
+        double ux = ry * fz - rz * fy, uy = rz * fx - rx * fz, uz = rx * fy - ry * fx;  // up = right x forward
+        if (uy < 0) {
+            ux = -ux;
+            uy = -uy;
+            uz = -uz;
+        }
+        double tan = Math.tan(Math.toRadians(35));
+        int sky = 0x9cc4ff;
+        java.util.Map<Material, Integer> colors = new java.util.HashMap<>();
+        int minY = world.getMinHeight();
+        int maxY = world.getMaxHeight();
+        for (int py = 0; py < h; py++) {
+            for (int px = 0; px < w; px++) {
+                double sx = (2.0 * (px + 0.5) / w - 1) * tan * w / h;
+                double sy = (1 - 2.0 * (py + 0.5) / h) * tan;
+                double dx = fx + rx * sx + ux * sy, dy = fy + ry * sx + uy * sy, dz = fz + rz * sx + uz * sy;
+                double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                dx /= len;
+                dy /= len;
+                dz /= len;
+                int bx = (int) Math.floor(ox), by = (int) Math.floor(oy), bz = (int) Math.floor(oz);
+                int stepX = dx > 0 ? 1 : -1, stepY = dy > 0 ? 1 : -1, stepZ = dz > 0 ? 1 : -1;
+                double tdx = Math.abs(1 / dx), tdy = Math.abs(1 / dy), tdz = Math.abs(1 / dz);
+                double tx = (dx > 0 ? bx + 1 - ox : ox - bx) * tdx;
+                double ty = (dy > 0 ? by + 1 - oy : oy - by) * tdy;
+                double tz = (dz > 0 ? bz + 1 - oz : oz - bz) * tdz;
+                int rgb = sky;
+                int face = 1;
+                double t = 0;
+                while (t < VIEW_DISTANCE) {
+                    if (tx < ty && tx < tz) {
+                        bx += stepX;
+                        t = tx;
+                        tx += tdx;
+                        face = 0;
+                    } else if (ty < tz) {
+                        by += stepY;
+                        t = ty;
+                        ty += tdy;
+                        face = 1;
+                    } else {
+                        bz += stepZ;
+                        t = tz;
+                        tz += tdz;
+                        face = 2;
+                    }
+                    if (by < minY || by >= maxY) {
+                        if ((by < minY && dy < 0) || (by >= maxY && dy > 0)) {
+                            break;
+                        }
+                        continue;
+                    }
+                    Material m = world.getBlockAt(bx, by, bz).getType();
+                    if (m.isAir() || (!m.isSolid() && m != Material.WATER && m != Material.LAVA)) {
+                        continue;
+                    }
+                    int c = colors.computeIfAbsent(m, Preview::color);
+                    double light = face == 1 ? (dy < 0 ? 1.0 : 0.55) : face == 0 ? 0.8 : 0.68;
+                    double fog = Math.min(1, t / VIEW_DISTANCE);
+                    fog = fog * fog;
+                    rgb = mix(scale(c, light), sky, fog);
+                    break;
+                }
+                img.setRGB(px, py, rgb);
+            }
+        }
+        File dir = new File(plugin.getDataFolder(), "previews");
+        if (!dir.isDirectory() && !dir.mkdirs()) {
+            throw new IOException("can't create " + dir);
+        }
+        File out = new File(dir, name + "-view.png");
+        ImageIO.write(img, "png", out);
+        return out;
+    }
+
+    private static int mix(int a, int b, double f) {
+        int r = (int) (((a >> 16) & 0xff) * (1 - f) + ((b >> 16) & 0xff) * f);
+        int g = (int) (((a >> 8) & 0xff) * (1 - f) + ((b >> 8) & 0xff) * f);
+        int bl = (int) ((a & 0xff) * (1 - f) + (b & 0xff) * f);
+        return (r << 16) | (g << 8) | bl;
+    }
+
     private static int color(Material m) {
         if (m == Material.WATER) {
             return 0x3f6fe0;
