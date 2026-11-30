@@ -179,7 +179,7 @@ final class SmpRules implements Listener {
         }
     }
 
-    /** Death messages reach only the players nearby (the dead player sees theirs on the death screen anyway). */
+    /** Death messages reach only the players nearby (the dead player too: they stand at the spot). */
     @EventHandler(priority = EventPriority.HIGH)
     public void onDeathMessage(PlayerDeathEvent event) {
         ConfigurationSection c = cfg();
