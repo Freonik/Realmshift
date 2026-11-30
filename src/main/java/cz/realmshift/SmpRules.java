@@ -20,7 +20,9 @@ import org.bukkit.event.Listener;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.audience.Audience;
 import org.bukkit.Location;
+import net.kyori.adventure.text.Component;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerAdvancementDoneEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.WorldLoadEvent;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -38,7 +40,8 @@ import java.util.UUID;
  *   <li>every death is heard by everyone: the wither's spawn sound (and a harmless lightning flash)</li>
  *   <li>few mobs: lower mob caps for monsters and animals</li>
  *   <li>trial chambers without vaults: vaults are removed as their chunks load</li>
- *   <li>proximity chat: only players within 52 blocks (in the same world) read what you write</li>
+ *   <li>proximity chat: only players within 52 blocks (in the same world) read what you write; death messages
+ *       reach only that far too, and advancements are not announced</li>
  * </ul>
  */
 final class SmpRules implements Listener {
@@ -70,7 +73,9 @@ final class SmpRules implements Listener {
                     + c.getInt("spawn-limits.monsters", 5) + "/" + c.getInt("spawn-limits.animals", 2)
                     + (c.getBoolean("remove-vaults", true) ? ", no vaults" : "")
                     + (c.getBoolean("proximity-chat.enabled", true)
-                    ? ", chat within " + c.getInt("proximity-chat.radius", 52) + " blocks" : ""));
+                    ? ", chat within " + c.getInt("proximity-chat.radius", 52) + " blocks" : "")
+                    + (c.getBoolean("proximity-deaths", true) ? ", deaths nearby only" : "")
+                    + (c.getBoolean("hide-advancements", true) ? ", hidden advancements" : ""));
         }
     }
 
@@ -128,7 +133,7 @@ final class SmpRules implements Listener {
         setLives(p.getUniqueId(), maxLives());  // back with full lives once the ban is over
         String reason = plugin.getConfig().getString("messages.ban-reason", "You ran out of lives.");
         plugin.getLogger().info(p.getName() + " ran out of lives, banned for " + hours + " h");
-        broadcast("eliminated", p.getName(), hours);
+        nearby(p.getLocation(), eliminated(p.getName(), hours));
         // a second later, so the death screen and the sound get through first
         Bukkit.getScheduler().runTaskLater(plugin, () ->
                 p.ban(reason, Duration.ofHours(hours), "Realmshift", true), 20L);
@@ -148,11 +153,49 @@ final class SmpRules implements Listener {
         }
     }
 
-    private void broadcast(String key, String player, long hours) {
-        String text = plugin.getConfig().getString("messages." + key);
-        if (text != null && !text.isEmpty()) {
-            Bukkit.broadcast(MiniMessage.miniMessage().deserialize(text, Placeholder.unparsed("player", player),
-                    Placeholder.unparsed("hours", String.valueOf(hours))));
+    private Component eliminated(String player, long hours) {
+        String text = plugin.getConfig().getString("messages.eliminated");
+        if (text == null || text.isEmpty()) {
+            return null;
+        }
+        return MiniMessage.miniMessage().deserialize(text, Placeholder.unparsed("player", player),
+                Placeholder.unparsed("hours", String.valueOf(hours)));
+    }
+
+    /** To the console, and to the players near a spot (everyone, when proximity is off). */
+    private void nearby(Location at, Component message) {
+        if (message == null) {
+            return;
+        }
+        Bukkit.getConsoleSender().sendMessage(message);
+        ConfigurationSection c = cfg();
+        boolean everywhere = !c.getBoolean("proximity-deaths", true);
+        double radius = c.getDouble("proximity-chat.radius", 52);
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (everywhere || p.hasPermission("realmshift.chat.spy") || (p.getWorld().equals(at.getWorld())
+                    && p.getLocation().distanceSquared(at) <= radius * radius)) {
+                p.sendMessage(message);
+            }
+        }
+    }
+
+    /** Death messages reach only the players nearby (the dead player sees theirs on the death screen anyway). */
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onDeathMessage(PlayerDeathEvent event) {
+        ConfigurationSection c = cfg();
+        if (!c.getBoolean("enabled", true) || !c.getBoolean("proximity-deaths", true)) {
+            return;
+        }
+        Component message = event.deathMessage();
+        event.deathMessage(null);
+        nearby(event.getEntity().getLocation(), message);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onAdvancement(PlayerAdvancementDoneEvent event) {
+        ConfigurationSection c = cfg();
+        if (c.getBoolean("enabled", true) && c.getBoolean("hide-advancements", true)) {
+            event.message(null);
         }
     }
 

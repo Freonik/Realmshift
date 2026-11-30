@@ -48,6 +48,10 @@ smp:
   proximity-chat:
     enabled: true
     radius: 52
+  # death messages (and bans) only reach players within that radius
+  proximity-deaths: true
+  # advancements are not announced in chat
+  hide-advancements: true
 
 # MiniMessage format. An empty message is not sent.
 messages:

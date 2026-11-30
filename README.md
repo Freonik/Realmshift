@@ -22,7 +22,8 @@ Set in the `smp` section of `config.yml`:
 - **Deaths are heard:** everyone hears the wither when someone dies, and a harmless lightning flash marks the spot.
 - **Few mobs:** mob caps of 5 monsters and 2 animals per player (vanilla: 70 and 10).
 - **No vaults:** trial chambers lose their vaults when their chunks load.
-- **Proximity chat:** only players within 52 blocks in the same world read what you write (`realmshift.chat.spy` reads everything).
+- **Proximity chat:** only players within 52 blocks in the same world read what you write (`realmshift.chat.spy` reads everything). Death messages reach only that far too.
+- **Hidden advancements:** nobody is told what others achieved.
 
 ### Faster orbital TNT cannons
 
