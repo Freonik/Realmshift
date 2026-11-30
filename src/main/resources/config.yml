@@ -35,9 +35,8 @@ smp:
   death-ban: true
   lives: 2
   ban-hours: 48
-  # the wither is heard when someone dies (within the proximity radius), a harmless lightning flash marks the spot
+  # the wither is heard when someone dies (within the proximity radius)
   death-sound: true
-  death-lightning: true
   # mob caps per player (vanilla: 70 monsters, 10 animals); -1 keeps the server's own
   spawn-limits:
     monsters: 5

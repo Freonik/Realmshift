@@ -19,7 +19,7 @@ Put `Realmshift.jar` into `plugins/` and restart. The realms are generated the f
 Set in the `smp` section of `config.yml`:
 
 - **Lives:** every death costs a life (2 by default, so the first death is free). Losing the last one bans you for 48 hours, and after the ban you come back with full lives.
-- **Deaths are heard:** players within 52 blocks hear the wither when someone dies, and a harmless lightning flash marks the spot.
+- **Deaths are heard:** players within 52 blocks hear the wither when someone dies.
 - **Few mobs:** mob caps of 5 monsters and 2 animals per player (vanilla: 70 and 10).
 - **No vaults:** trial chambers lose their vaults when their chunks load.
 - **Proximity chat:** only players within 52 blocks in the same world read what you write (`realmshift.chat.spy` reads everything). Death messages reach only that far too.

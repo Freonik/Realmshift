@@ -41,7 +41,7 @@ import java.util.UUID;
  * <ul>
  *   <li>lives: each death costs one; the last one bans you for a while (2 lives = the first death is free),
  *       after the ban you come back with full lives</li>
- *   <li>a death is heard nearby: the wither's spawn sound (and a harmless lightning flash)</li>
+ *   <li>a death is heard nearby: the wither's spawn sound</li>
  *   <li>few mobs: lower mob caps for monsters and animals</li>
  *   <li>trial chambers without vaults: vaults are removed as their chunks load</li>
  *   <li>proximity chat: only players within 52 blocks (in the same world) read what you write; death messages
@@ -128,9 +128,6 @@ final class SmpRules implements Listener {
                     other.playSound(other.getLocation(), Sound.ENTITY_WITHER_SPAWN, SoundCategory.MASTER, 0.6f, 1.0f);
                 }
             }
-        }
-        if (c.getBoolean("death-lightning", true)) {
-            p.getWorld().strikeLightningEffect(p.getLocation());
         }
         if (!c.getBoolean("death-ban", true) || p.hasPermission("realmshift.deathban.bypass")) {
             return;
