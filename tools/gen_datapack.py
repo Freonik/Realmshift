@@ -724,20 +724,15 @@ def overworld():
 # ---------------------------------------------------------------- the nether and the underworld
 
 UNDERWORLD_TOP = 0     # the nether's bedrock floor starts here; the Underworld is everything below
-NETHER_MIN_Y = -128
-FLOOR_Y = -100         # the Underworld's floor
+NETHER_MIN_Y = -288
+FLOOR_Y = -250         # the Underworld's floor: 250 blocks of air below the nether's bedrock
 FLOOR = float(FLOOR_Y)
 HILLS = 16.0         # how strong the hills of the floor are (the noise mostly stays within +-0.4: about 6 blocks up and down)
-# the parts of the Underworld by the nether's temperature noise: Frost | maze | plain | maze | Fire
-FROST_EDGE = 0.42
-MAZE_OUT = 0.32
-MAZE_IN = 0.32
-FIRE = 0.42
+CORE = 300.0         # the Frost and the Fire: within this distance from 0,0
+MAZE_R = 600.0       # the maze: from CORE to here
 MAZE_WALLS = 50.0    # how high the maze walls are, above the floor
-# the Rift, by its own slow noise: holes from RIFT_START, nothing left from RIFT_VOID; its biome from RIFT_BIOME
-RIFT_START = 0.3
-RIFT_VOID = 0.55
-RIFT_BIOME = 0.4
+PLAIN_END = 20000.0  # the plain of soul sand and soul soil: up to here
+VOID_START = 30000.0  # breaking apart up to here, then only the void
 
 
 def nether():
@@ -753,13 +748,13 @@ def nether():
     vanilla = vload('worldgen', 'noise_settings', 'nether.json')
     v_final = without_beardifier(vanilla['noise_router']['final_density'])
 
-    # the parts of the Underworld, by the same noise that picks the biomes
-    temperature = noise('minecraft:nether/temperature', 0.25, 0.0)
-
-    def part(lo, hi, edge=0.03):
-        """1 where lo < temperature < hi, fading to 0 over `edge` outside."""
-        return clamp01(mn(mul(sub(temperature, lo - edge), 1.0 / edge), mul(sub(hi + edge, temperature), 1.0 / edge)))
-    fire = part(FIRE, 10.0)
+    # the parts of the Underworld, by the distance from 0,0 (and the side, x): the Frost (west) and the Fire (east)
+    # in the middle, walled in by the maze; around it the plain out to 20,000 blocks; then it breaks apart until
+    # only the void is left from 30,000 on. The Frost, the Fire and the maze are there only once.
+    d = distance()
+    x = coordinate('x')
+    big = 1000000.0
+    core_fire = range_choice(d, -big, CORE, range_choice(x, 0.0, big, 1.0, 0.0), 0.0)
     k = 0.1  # density per block
 
     def flat_at(height):
@@ -774,30 +769,42 @@ def nether():
     plain = add(FLOOR, mul(noise(hills, 1.0, 0.0), HILLS))
     height = plain
     # the Fire: hollows for the lava lakes and volcano cones
-    height = sub(height, mul(fire, mul(clamp01(mul(sub(noise(lakes, 1.0, 0.0), 0.25), 8.0)), 5.0)))
-    height = add(height, mul(fire, mul(mx(0.0, sub(noise(volcanoes, 1.0, 0.0), 0.45)), 260.0)))
+    height = sub(height, mul(core_fire, mul(clamp01(mul(sub(noise(lakes, 1.0, 0.0), 0.25), 8.0)), 5.0)))
+    height = add(height, mul(core_fire, mul(mx(0.0, sub(noise(volcanoes, 1.0, 0.0), 0.4)), 260.0)))
     floor = flat_at(height)
-    # ravines: thin lines of a noise, here and there (a slower noise gates them)
+    # ravines in the plain: thin lines of a noise, here and there (a slower noise gates them)
     gate_n = new_noise(g, 'ravine_gate', -7, (1.0,))
+    no_ravines = range_choice(d, -big, MAZE_R + 50, 1000.0, 0.0)  # not in the maze or the middle
 
     def ravine(name, octave, width):
         n = new_noise(g, name, octave, (1.0, 0.5))
-        return add(mul(sub(absf(noise(n, 1.0, 0.0)), width), 40.0), mul(mx(0.0, sub(0.15, noise(gate_n, 1.0, 0.0))), 100.0))
-    floor = mn(floor, ravine('void_ravines', -6, 0.035))                                     # down into the void
-    floor = mn(floor, mx(ravine('trap_ravines', -5, 0.03), gradient(-124, 1.0, -122, -1.0)))  # traps, 4 blocks left
-    # the maze between the plain and the Frost and the Fire: walls 50 blocks high (no way over them), with openings
+        return add(add(mul(sub(absf(noise(n, 1.0, 0.0)), width), 40.0),
+                       mul(mx(0.0, sub(0.15, noise(gate_n, 1.0, 0.0))), 100.0)), no_ravines)
+    floor = mn(floor, ravine('void_ravines', -6, 0.035))                       # down into the void
+    floor = mn(floor, mx(ravine('trap_ravines', -5, 0.03),                     # traps, 4 blocks left
+                         gradient(NETHER_MIN_Y + 4, 1.0, NETHER_MIN_Y + 6, -1.0)))
+    # the maze, a ring around the middle: walls 50 blocks high (no way over them) with openings; a closed wall
+    # around it and around the middle, with a few gaps; a wall between the Frost and the Fire
     wa, wb, doors = (new_noise(g, n, -4, (1.0,)) for n in ('maze_a', 'maze_b', 'maze_doors'))
     walls = sub(0.1, mn(absf(noise(wa, 1.0, 0.0)), absf(noise(wb, 1.0, 0.0))))
     walls = sub(walls, mul(mx(0.0, sub(noise(doors, 1.0, 0.0), 0.3)), 2.0))
-    maze = mn(mul(walls, 20.0), mul(sub(mx(part(-FROST_EDGE, -MAZE_OUT, 0.005), part(MAZE_IN, FIRE, 0.005)), 0.5), 4.0),
+    inside = range_choice(d, CORE, MAZE_R, mul(walls, 20.0), -1.0)
+    gaps = new_noise(g, 'maze_gates', -4, (1.0,))
+
+    def ring_wall(radius):
+        return sub(sub(2.5, absf(sub(d, radius))), mul(mx(0.0, sub(noise(gaps, 1.0, 0.0), 0.45)), 30.0))
+    divider = range_choice(d, -big, CORE, sub(2.0, absf(x)), -1.0)
+    maze = mn(mx(inside, ring_wall(CORE), ring_wall(MAZE_R), divider),
               sub(add(plain, MAZE_WALLS), y_value()))  # straight up to a sharp top
-    # the Rift: here and there the Underworld breaks apart - first holes, then pieces, then only the void
-    rift_n = new_noise(g, 'rift', -9, (1.0, 0.5))
-    put(df_file(g, 'rift'), {'type': 'minecraft:cache', 'input': noise(rift_n, 1.0, 0.0)})
-    decay = clamp01(mul(sub(df(g, 'rift'), RIFT_START), 1.0 / (RIFT_VOID - RIFT_START)))
+    # the edge: from 20,000 blocks the Underworld breaks apart - holes, then pieces - and from 30,000 there is
+    # only the void
+    decay = clamp01(mul(sub(d, PLAIN_END), 1.0 / (VOID_START - PLAIN_END)))
     frag = new_noise(g, 'rift_pieces', -4, (1.0, 0.5))
-    crumble = mul(sub(noise(frag, 1.0, 0.0), sub(mul(decay, 1.7), 0.75)), 40.0)
+    crumble = range_choice(d, VOID_START, big, -1.0, mul(sub(noise(frag, 1.0, 0.0), sub(mul(decay, 1.7), 0.75)), 40.0))
     put(df_file(g, 'final_density'), interp(mn(mx(floor, maze), crumble)))
+    # the biome source: the part of the Underworld by a temperature code (the nether's own noise above y 0)
+    zone = range_choice(d, -big, CORE, range_choice(x, 0.0, big, 1.6, -1.6),
+                        range_choice(d, CORE, MAZE_R + 3, -0.8, range_choice(d, PLAIN_END, big, 0.8, 0.0)))
     below = (-1000000.0, float(UNDERWORLD_TOP))
 
     def split(underworld, nether_):
@@ -810,7 +817,7 @@ def nether():
     r['final_density'] = add(split(df(g, 'final_density'), v_final), BEARDIFIER)
     # the biome source tells the Underworld apart by depth and weirdness (0 in the whole nether)
     r['depth'] = split(2.0, 0.0)
-    r['continents'] = split(df(g, 'rift'), 0.0)  # the biome source finds the Rift by this
+    r['temperature'] = split(zone, r['temperature'])
     r['ridges'] = split(2.0, 0.0)
     # (the nether's generator fills every open space below its lava sea with lava, the Underworld too: the plugin
     # takes that lava out again while the chunk is generated, except in the Fire's lakes, see Drain.java)
@@ -910,13 +917,10 @@ def nether():
 
     biomes = list(vanilla_biome_parameters('nether'))
     # the Underworld's parts by the nether's temperature noise: the Frost where it is cold, the Fire where hot
-    for name, t in (('underworld_frost', (-2.0, -FROST_EDGE)), ('underworld_maze', (-FROST_EDGE, -MAZE_OUT)),
-                    ('underworld', (-MAZE_OUT, MAZE_IN)), ('underworld_maze', (MAZE_IN, FIRE)),
-                    ('underworld_fire', (FIRE, 2.0))):
-        biomes.append(entry(f'{NS}:{name}', t, humidity=(-2.0, 2.0), continentalness=(-2.0, RIFT_BIOME),
+    for name, t in (('underworld_frost', (-2.0, -1.2)), ('underworld_maze', (-1.2, -0.4)),
+                    ('underworld', (-0.4, 0.4)), ('underworld_rift', (0.4, 1.2)), ('underworld_fire', (1.2, 2.0))):
+        biomes.append(entry(f'{NS}:{name}', t, humidity=(-2.0, 2.0), continentalness=(-2.0, 2.0),
                             erosion=(-2.0, 2.0), weirdness=2.0, depth=2.0))
-    biomes.append(entry(f'{NS}:underworld_rift', (-2.0, 2.0), humidity=(-2.0, 2.0), continentalness=(RIFT_BIOME, 2.0),
-                        erosion=(-2.0, 2.0), weirdness=2.0, depth=2.0))
     put('data/minecraft/dimension/the_nether.json', {
         'type': 'minecraft:the_nether',
         'generator': {'type': 'minecraft:noise', 'settings': 'minecraft:nether',

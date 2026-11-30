@@ -74,26 +74,12 @@
   "legacy_random_source": true,
   "material_rule": "realmshift:nether",
   "noise": {
-    "height": 256,
-    "min_y": -128
+    "height": 416,
+    "min_y": -288
   },
   "noise_router": {
     "chunk_surface_level": 0.0,
-    "continents": {
-      "type": "minecraft:range_choice",
-      "input": {
-        "type": "minecraft:gradient",
-        "axis": "y",
-        "from_coordinate": -128,
-        "from_value": -128.0,
-        "to_coordinate": 320,
-        "to_value": 320.0
-      },
-      "min_inclusive": -1000000.0,
-      "max_exclusive": 0.0,
-      "when_in_range": "realmshift:underworld/rift",
-      "when_out_of_range": 0.0
-    },
+    "continents": 0.0,
     "depth": {
       "type": "minecraft:range_choice",
       "input": {
@@ -186,10 +172,59 @@
       "when_out_of_range": 0.0
     },
     "temperature": {
-      "type": "minecraft:noise",
-      "noise": "minecraft:nether/temperature",
-      "xz_scale": 0.25,
-      "y_scale": 0.0
+      "type": "minecraft:range_choice",
+      "input": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": -128,
+        "from_value": -128.0,
+        "to_coordinate": 320,
+        "to_value": 320.0
+      },
+      "min_inclusive": -1000000.0,
+      "max_exclusive": 0.0,
+      "when_in_range": {
+        "type": "minecraft:range_choice",
+        "input": "realmshift:zones/distance",
+        "min_inclusive": -1000000.0,
+        "max_exclusive": 300.0,
+        "when_in_range": {
+          "type": "minecraft:range_choice",
+          "input": {
+            "type": "minecraft:gradient",
+            "axis": "x",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          },
+          "min_inclusive": 0.0,
+          "max_exclusive": 1000000.0,
+          "when_in_range": 1.6,
+          "when_out_of_range": -1.6
+        },
+        "when_out_of_range": {
+          "type": "minecraft:range_choice",
+          "input": "realmshift:zones/distance",
+          "min_inclusive": 300.0,
+          "max_exclusive": 603.0,
+          "when_in_range": -0.8,
+          "when_out_of_range": {
+            "type": "minecraft:range_choice",
+            "input": "realmshift:zones/distance",
+            "min_inclusive": 20000.0,
+            "max_exclusive": 1000000.0,
+            "when_in_range": 0.8,
+            "when_out_of_range": 0.0
+          }
+        }
+      },
+      "when_out_of_range": {
+        "type": "minecraft:noise",
+        "noise": "minecraft:nether/temperature",
+        "xz_scale": 0.25,
+        "y_scale": 0.0
+      }
     },
     "vegetation": {
       "type": "minecraft:noise",
