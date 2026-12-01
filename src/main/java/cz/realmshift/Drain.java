@@ -101,11 +101,11 @@ final class Drain extends BlockPopulator {
      * to the void, the Decay breaks into a grid that gets thinner outwards until only the void is left, and the
      * Furtherlands get their building.
      */
-    /** The Great Sea's islands (south half, along the middle of its ring): now and then a tree. */
+    /** The Great Sea's islands (south half, along the middle of its ring): very rarely a tree. */
     private static void islandTree(Random random, int x0, int z0, LimitedRegion region) {
         double d = Math.hypot(x0 + 8, z0 + 8);
         double middle = Zones.START.get("great_sea") + 2500;
-        if (z0 < 0 || Math.abs(d - middle) > 400 || random.nextInt(4) != 0) {
+        if (z0 < 0 || Math.abs(d - middle) > 400 || random.nextInt(30) != 0) {
             return;
         }
         for (int i = 0; i < 6; i++) {

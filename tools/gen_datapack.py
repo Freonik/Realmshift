@@ -742,10 +742,11 @@ def overworld():
         on_biome('decay', grassy),
         on_biome(['flowery_plains', 'red_plains', 'midnight_forest', 'floating', 'chunks', 'voidlands'],
                  seq(cond(ON_FLOOR, block('minecraft:grass_block')), cond(UNDER_FLOOR, block('minecraft:dirt')))),
-        # the Great Sea's islands: sand, with a little grass on top (a deep ocean never has land this high
+        # the Great Sea's islands: sand, with a patch of grass on top (a deep ocean never has land this high
         # otherwise)
         on_biome(GREAT_SEA_BIOMES, cond(y_above(SEA_LEVEL - 6), seq(
-            cond(y_above(SEA_LEVEL + 2), cond(ON_FLOOR, block('minecraft:grass_block'))),
+            cond(y_above(SEA_LEVEL + 2), cond(ON_FLOOR, cond(surface_noise(0.25, 1.7976931348623157e308),
+                                                              block('minecraft:grass_block')))),
             cond(ON_FLOOR, block('minecraft:sand')), cond(UNDER_FLOOR, block('minecraft:sand')),
             block('minecraft:sandstone')))),
         'minecraft:overworld'))

@@ -427,8 +427,17 @@
                 "type": "minecraft:condition",
                 "if_true": "minecraft:on_floor",
                 "then_run": {
-                  "type": "minecraft:block",
-                  "result_state": "minecraft:grass_block"
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:noise_threshold",
+                    "noise": "minecraft:surface",
+                    "min_threshold": 0.25,
+                    "max_threshold": 1.7976931348623157e+308
+                  },
+                  "then_run": {
+                    "type": "minecraft:block",
+                    "result_state": "minecraft:grass_block"
+                  }
                 }
               }
             },
