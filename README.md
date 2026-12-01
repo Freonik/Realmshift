@@ -9,21 +9,21 @@ Up to 75 000 blocks from 0 0 the overworld is vanilla. Behind that it corrupts, 
 | From | Ring |
 |---|---|
 | 75 000 | **The Amplified**: mountains up to the build limit and deep valleys |
-| 80 000 | **The Mist**: frozen land under thick fog  you see only a few blocks  and it always snows |
-| 85 000 | **The Great Sea**: an ocean about 90 blocks deep  with only a few small round islands |
-| 90 000 | **The Far Lands**: a grassy shore  then the iconic wall: from the bottom of the world to the top  full of holes and ledges; no water  lava or ores |
+| 80 000 | **The Mist**: frozen land under a thick white fog, and it always snows |
+| 85 000 | **The Great Sea**: an ocean about 90 blocks deep, with only a few small round islands |
+| 90 000 | **The Far Lands**: a grassy shore, then the iconic wall: from the bottom of the world to the top, full of holes and ledges; no water, lava or ores |
 | 95 000 | **The Flowery Plains** |
 | 100 000 | **The Red Plains**: red grass and red trees |
 | 105 000 | **The Wavy Lands**: waves of grass and dirt from the top of the world down to the void |
 | 110 000 | **The Midnight Forest**: a black fog, you see only a few blocks |
 | 115 000 | **The Rainbow Forest** |
-| 120 000 | **The Ravager Desert**: big trees  and ravagers |
-| 125 000 | **The Spikes**: thin stone spikes up to the top of the world  snow |
+| 120 000 | **The Ravager Desert**: big trees, and ravagers |
+| 125 000 | **The Spikes**: thin stone spikes up to the top of the world, snow |
 | 130 000 | **The Floating islands**: from the top of the world down to the void |
 | 135 000 | **The Sand Far Lands** |
-| 140 000 | **The Chunks**: whole chunks missing  down to the void |
+| 140 000 | **The Chunks**: whole chunks missing, down to the void |
 | 145 000 | **The Fabric**: a black fog, you see only a few blocks |
-| 150 000 | **The Decay**: Far Lands breaking into a grid  then into the void |
+| 150 000 | **The Decay**: Far Lands breaking into a grid, then into the void |
 | 155 000 | **The Furtherlands**: a building standing in the void |
 | 160 000 | **The Void**: forever |
 
