@@ -10,7 +10,7 @@ The pack changes the normal worlds instead of adding new ones:
 
 The overworld stays vanilla up to 10,000 blocks from 0,0. Then the Amplified, vanilla again, the Mist (north half) and
 the Great Sea (south half), vanilla again, the Far Lands, the strange lands (Flowery Plains, Red Plains, ...) and
-finally the Void from 122,000 on; between the far rings up to the Fabric stand 2,000 blocks of Far Lands. Neighbouring rings blend into each other over 50 blocks.
+finally the Void from 217,000 on (the Decay alone is 100,000 blocks wide); between the far rings up to the Fabric stand 2,000 blocks of Far Lands. Neighbouring rings blend into each other over 50 blocks.
 
 The Nether gets the Underworld below its bedrock floor: the world goes down to y -128 and under the nether's floor
 (y 0-4) lie the deepslate caverns of the Underworld, down to a second bedrock floor.
@@ -290,10 +290,11 @@ for _z in FAR[1:]:
 VANILLA_ZONES = ('vanilla', 'vanilla_2', 'vanilla_3')
 CORRUPTION_START = 10000
 RING_WIDTH = 5000
+DECAY_WIDTH = 100000  # the Decay takes its time
 RINGS = [10000, 15000, 17000, 22000, 27000, 37000]
 _at = 37000
 for _prev, _z in zip(ZONES[6:], ZONES[7:]):
-    _at += FAR_GAP if _prev == 'gap' else RING_WIDTH
+    _at += FAR_GAP if _prev == 'gap' else DECAY_WIDTH if _prev == 'decay' else RING_WIDTH
     RINGS.append(_at)
 TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]

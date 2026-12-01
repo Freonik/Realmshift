@@ -17,6 +17,8 @@ final class Zones {
     /** the far rings are this wide, with this much Far Lands between each two */
     static final int RING = 5000;
     static final int GAP = 2000;
+    /** the Decay alone is this wide */
+    static final int DECAY = 100000;
 
     static {
         START.put("amplified", 10000);
@@ -29,7 +31,7 @@ final class Zones {
         int at = 37000;
         for (int k = 0; k < far.length; k++) {
             if (k > 0) {
-                at += RING + (hasGapBefore(far[k]) ? GAP : 0);
+                at += (far[k - 1].equals("decay") ? DECAY : RING) + (hasGapBefore(far[k]) ? GAP : 0);
             }
             START.put(far[k], at);
         }

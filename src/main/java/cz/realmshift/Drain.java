@@ -143,7 +143,7 @@ final class Drain extends BlockPopulator {
         } else if (biome.equals(DECAY)) {
             double d = Math.hypot(x0 + 8, z0 + 8);
             double start = Zones.START.get("decay");
-            decay(region, chunkX, chunkZ, minY, maxY, Math.min(1, Math.max(0, (d - start) / Zones.RING)),
+            decay(region, chunkX, chunkZ, minY, maxY, Math.min(1, Math.max(0, (d - start) / Zones.DECAY)),
                     new Random(chunkX * 341873128712L + chunkZ * 132897987541L));
         } else if (biome.equals(VOID)) {
             Random r = new Random(chunkX * 341873128712L + chunkZ * 132897987541L + 7);
