@@ -175,7 +175,7 @@ else
   [ "$(r decay land)" -ge 30 ] || fail "the Decay is gone in its middle ($(r decay land)% land)"
   [ "$(r decay max)" -ge 200 ] || fail "the Decay isn't Far Lands (max $(r decay max))"
   preview overworld 32 116800 0
-  [ "$(st overworld 116800 0 land)" -le 60 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 116800 0 land)% land)"
+  [ "$(st overworld 116800 0 solid-in-cut)" -le 10 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 116800 0 solid-in-cut)% solid)"
   [ "$(r furtherlands max)" -ge 200 ] || fail "no building in the Furtherlands (max $(r furtherlands max))"
   [ "$(r voidlands void)" -ge 85 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
   # the Far Lands between two far rings
