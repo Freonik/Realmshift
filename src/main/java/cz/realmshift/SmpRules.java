@@ -250,7 +250,12 @@ final class SmpRules implements Listener {
         if (!c.getBoolean("enabled", true) || !c.getBoolean("block-private-messages.enabled", true)) {
             return List.of();
         }
-        return c.getStringList("block-private-messages.commands").stream().map(x -> x.toLowerCase(Locale.ROOT)).toList();
+        List<String> list = c.getStringList("block-private-messages.commands");
+        if (list.isEmpty()) {  // a config without the list still blocks the usual ones
+            list = List.of("msg", "tell", "w", "teammsg", "tm",
+                    "minecraft:msg", "minecraft:tell", "minecraft:w", "minecraft:teammsg", "minecraft:tm");
+        }
+        return list.stream().map(x -> x.toLowerCase(Locale.ROOT)).toList();
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)

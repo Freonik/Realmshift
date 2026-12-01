@@ -39,6 +39,11 @@ smp:
   hide-advancements: true
   # no private messages (players with realmshift.msg.bypass, operators by default, can still use them)
   block-private-messages:
+    enabled: true
+    commands: [msg, tell, w, teammsg, tm, minecraft:msg, minecraft:tell, minecraft:w, minecraft:teammsg, minecraft:tm]
+
+# MiniMessage format. An empty message is not sent.
+messages:
   prefix: "<dark_gray>[<#8f7cff>Realmshift<dark_gray>] <gray>"
   reloaded: "Config reloaded."
   zone: "You are in <white><zone></white> <dark_gray>(<distance> blocks from 0 0)"

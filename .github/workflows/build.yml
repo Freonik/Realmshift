@@ -35,6 +35,16 @@ jobs:
       - name: Every id in the datapacks exists, no feature order cycles
         run: python3 tools/check_datapack.py target/vanilla-26.3
 
+      - name: The default config has every section
+        run: |
+          python3 - <<'PY'
+          import yaml
+          d = yaml.safe_load(open('src/main/resources/config.yml'))
+          smp, msgs = d['smp'], d['messages']
+          assert 'msg' in smp['block-private-messages']['commands'], 'no blocked commands'
+          assert smp['spawn-limits']['monsters'] >= 0 and 'no-private-messages' in msgs, 'config sections missing'
+          PY
+
       - name: Build plugin
         run: mvn -B clean package 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
         shell: bash
