@@ -35,11 +35,9 @@ From the spawn outwards, in every direction (distance from 0 0):
 | 100 000 | 105 000 | **The Chunks**: whole chunks missing, down to the void |
 | 105 000 | 107 000 | Far Lands |
 | 107 000 | 112 000 | **The Fabric**: a black fog, you see only a few blocks |
-| 112 000 | 114 000 | Far Lands |
-| 114 000 | 119 000 | **The Decay**: Far Lands breaking into a grid, then into the void |
-| 119 000 | 121 000 | Far Lands |
-| 121 000 | 126 000 | **The Furtherlands**: a building standing in the void |
-| 128 000 | | **The Void**: forever |
+| 112 000 | 117 000 | **The Decay**: the same chunk of Far Lands over and over, falling apart block by block into the void |
+| 117 000 | 122 000 | **The Furtherlands**: a building standing in the void |
+| 122 000 | | **The Void**: forever |
 
 Neighbouring rings blend into each other over about 50 blocks, along borders that wobble; from the end of the Far Lands on every ring is cut off sheer, straight down. From the Far Lands outwards no animals spawn.
 

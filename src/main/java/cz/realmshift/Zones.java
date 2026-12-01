@@ -26,9 +26,18 @@ final class Zones {
         String[] far = {"flowery_plains", "red_plains", "wavy_lands", "midnight_forest", "rainbow_forest",
                 "ravager_desert", "spikes", "floating", "sand", "chunks", "fabric", "decay", "furtherlands",
                 "voidlands"};
+        int at = 37000;
         for (int k = 0; k < far.length; k++) {
-            START.put(far[k], 37000 + (RING + GAP) * k);
+            if (k > 0) {
+                at += RING + (hasGapBefore(far[k]) ? GAP : 0);
+            }
+            START.put(far[k], at);
         }
+    }
+
+    /** Far Lands stand before each far ring but these (the Decay is Far Lands itself, falling apart). */
+    static boolean hasGapBefore(String zone) {
+        return !zone.equals("decay") && !zone.equals("furtherlands") && !zone.equals("voidlands");
     }
 
     /** The zone at x z, or "vanilla". */
@@ -46,7 +55,9 @@ final class Zones {
             }
         }
         Integer start = START.get(zone);
-        if (start != null && start >= START.get("flowery_plains") && !zone.equals("voidlands") && d >= start + RING) {
+        if (start != null && start >= START.get("flowery_plains") && d >= start + RING
+                && !zone.equals("voidlands") && !zone.equals("decay") && !zone.equals("furtherlands")
+                && !zone.equals("fabric")) {
             return "classic"; // the Far Lands between two far rings
         }
         if (zone.equals("mist") || zone.equals("great_sea")) {

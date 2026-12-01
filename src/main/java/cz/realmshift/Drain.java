@@ -97,9 +97,9 @@ final class Drain extends BlockPopulator {
     }
 
     /**
-     * What a density function can't do, because it needs whole chunks or a grid: the Chunks lose whole chunks down
-     * to the void, the Decay breaks into a grid that gets thinner outwards until only the void is left, and the
-     * Furtherlands get their building.
+     * What a density function can't do, because it needs whole chunks: the Chunks lose whole chunks down to the
+     * void, the Decay repeats one chunk of Far Lands that falls apart block by block, and the Furtherlands get their
+     * building.
      */
     /** The Great Sea's islands (south half, along the middle of its ring): very rarely a tree. */
     private static void islandTree(Random random, int x0, int z0, LimitedRegion region) {
@@ -138,13 +138,64 @@ final class Drain extends BlockPopulator {
         } else if (biome.equals(DECAY)) {
             double d = Math.hypot(x0 + 8, z0 + 8);
             double start = Zones.START.get("decay");
-            double progress = Math.min(1, Math.max(0, (d - start) / Zones.RING));
-            int gap = (int) Math.round(progress * 9); // of every 8 blocks this many are gone (9: all of them)
-            if (gap > 0) {
-                clear(region, x0, z0, minY, maxY, (x, z) -> (x & 7) < gap || (z & 7) < gap);
-            }
+            decay(region, x0, z0, minY, maxY, Math.min(1, Math.max(0, (d - start) / Zones.RING)),
+                    new Random(chunkX * 341873128712L + chunkZ * 132897987541L));
         } else if (biome.equals(FURTHERLANDS)) {
             building(region, x0, z0, minY, maxY);
+        }
+    }
+
+    /** The one chunk of Far Lands the Decay repeats: [x][y - minY][z], 0 air, 1 stone, 2 dirt, 3 grass. */
+    private static byte[][][] decayChunk;
+
+    private static synchronized byte[][][] decayChunk(int minY, int maxY) {
+        if (decayChunk == null || decayChunk[0].length != maxY - minY) {
+            org.bukkit.util.noise.SimplexOctaveGenerator n = new org.bukkit.util.noise.SimplexOctaveGenerator(20261201L, 4);
+            byte[][][] c = new byte[16][maxY - minY][16];
+            int top = Math.min(maxY - 8, 300);
+            for (int x = 0; x < 16; x++) {
+                for (int z = 0; z < 16; z++) {
+                    for (int y = minY; y < top; y++) {
+                        // like the Far Lands: holes and ledges, stretched along x
+                        double v = n.noise(x * 0.01, y * 0.045, z * 0.09, 0.5, 0.5, true);
+                        c[x][y - minY][z] = (byte) (v > -0.1 ? 1 : 0);
+                    }
+                    for (int y = top - 1, above = 0; y >= minY; y--) {
+                        byte b = c[x][y - minY][z];
+                        if (b == 0) {
+                            above = 0;
+                        } else {
+                            c[x][y - minY][z] = (byte) (above == 0 ? 3 : above < 3 ? 2 : 1);
+                            above++;
+                        }
+                    }
+                }
+            }
+            decayChunk = c;
+        }
+        return decayChunk;
+    }
+
+    /**
+     * The Decay: every chunk is the same chunk of Far Lands, with more of its blocks missing the further out it lies,
+     * until only the void is left.
+     */
+    private static void decay(LimitedRegion region, int x0, int z0, int minY, int maxY, double progress, Random random) {
+        if (progress >= 0.97) {
+            return;
+        }
+        byte[][][] c = decayChunk(minY, maxY);
+        double gone = progress * progress * 0.4 + progress * 0.6;
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                for (int y = minY; y < maxY; y++) {
+                    byte b = c[x][y - minY][z];
+                    if (b == 0 || random.nextDouble() < gone) {
+                        continue;
+                    }
+                    region.setType(x0 + x, y, z0 + z, b == 3 ? Material.GRASS_BLOCK : b == 2 ? Material.DIRT : Material.STONE);
+                }
+            }
         }
     }
 

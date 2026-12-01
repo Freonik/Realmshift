@@ -10,7 +10,7 @@ The pack changes the normal worlds instead of adding new ones:
 
 The overworld stays vanilla up to 10,000 blocks from 0,0. Then the Amplified, vanilla again, the Mist (north half) and
 the Great Sea (south half), vanilla again, the Far Lands, the strange lands (Flowery Plains, Red Plains, ...) and
-finally the Void from 128,000 on; between the far rings stand 2,000 blocks of Far Lands. Neighbouring rings blend into each other over 50 blocks.
+finally the Void from 122,000 on; between the far rings up to the Fabric stand 2,000 blocks of Far Lands. Neighbouring rings blend into each other over 50 blocks.
 
 The Nether gets the Underworld below its bedrock floor: the world goes down to y -128 and under the nether's floor
 (y 0-4) lie the deepslate caverns of the Underworld, down to a second bedrock floor.
@@ -281,17 +281,20 @@ FAR = ['flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'rainbow
 # From the spawn outwards: vanilla up to 10,000, the Amplified (5,000), vanilla again (2,000), the Mist in the north
 # half and the Great Sea in the south half (5,000), vanilla again (5,000), the Far Lands (10,000), then the far rings,
 # 5,000 each with 2,000 blocks of Far Lands ('gap') between each two, and the Void.
+# (the Decay is Far Lands itself, breaking apart: no Far Lands before it, and none after it)
 FAR_GAP = 2000
+NO_GAP_BEFORE = ('decay', 'furtherlands', 'voidlands')
 ZONES = ['vanilla', 'amplified', 'vanilla_2', 'split', 'vanilla_3', 'classic', FAR[0]]
 for _z in FAR[1:]:
-    ZONES += ['gap', _z]
+    ZONES += ([] if _z in NO_GAP_BEFORE else ['gap']) + [_z]
 VANILLA_ZONES = ('vanilla', 'vanilla_2', 'vanilla_3')
 CORRUPTION_START = 10000
 RING_WIDTH = 5000
 RINGS = [10000, 15000, 17000, 22000, 27000, 37000]
-for _k in range(len(FAR) - 1):
-    _start = 37000 + (RING_WIDTH + FAR_GAP) * _k
-    RINGS += [_start + RING_WIDTH, _start + RING_WIDTH + FAR_GAP]
+_at = 37000
+for _prev, _z in zip(ZONES[6:], ZONES[7:]):
+    _at += FAR_GAP if _prev == 'gap' else RING_WIDTH
+    RINGS.append(_at)
 TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
 FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
@@ -446,8 +449,9 @@ def far_terrain(g):
     fb = new_noise(g, 'fiber_b', -5, (1.0,))
     fibers = mn(sub(0.14, add(absf(noise(fa, 1.0, 1.0)), absf(noise(fb, 1.0, 1.0)))), band(45, 240, 15))
     named('fabric', mx(heightmap(g, 'fabric_floor', 40, 2), fibers))
-    # the Decay: Far Lands that the plugin breaks into a grid, ever thinner, down to the void (Drain.java)
-    named('decay', far_lands_wall(g, 'decay_wall', 0.04, 300))
+    # the Decay: the same chunk of Far Lands over and over, falling apart block by block into the void: the plugin
+    # builds it (Drain.java)
+    named('decay', -1.0)
     # the Furtherlands: the void, with a building the plugin puts into it (Drain.java)
     named('furtherlands', -1.0)
     void_n = new_noise(g, 'void_islands', -6)

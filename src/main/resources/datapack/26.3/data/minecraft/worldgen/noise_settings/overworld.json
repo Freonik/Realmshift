@@ -54,11 +54,8 @@
         105000,
         107000,
         112000,
-        114000,
-        119000,
-        121000,
-        126000,
-        128000
+        117000,
+        122000
       ],
       "functions": [
         {
@@ -129,9 +126,6 @@
         -1.0,
         -1.0,
         -1.0,
-        -1.0,
-        -1.0,
-        -1.0,
         -1.0
       ]
     },
@@ -178,11 +172,8 @@
         105000,
         107000,
         112000,
-        114000,
-        119000,
-        121000,
-        126000,
-        128000
+        117000,
+        122000
       ],
       "functions": [
         "minecraft:overworld/preliminary_surface_level",
@@ -204,9 +195,6 @@
           "when_out_of_range": "realmshift:great_sea/height"
         },
         "minecraft:overworld/preliminary_surface_level",
-        1000.0,
-        1000.0,
-        1000.0,
         1000.0,
         1000.0,
         1000.0,
@@ -336,11 +324,8 @@
           105000,
           107000,
           112000,
-          114000,
-          119000,
-          121000,
-          126000,
-          128000
+          117000,
+          122000
         ],
         "functions": [
           "minecraft:overworld/preliminary_surface_level",
@@ -362,9 +347,6 @@
             "when_out_of_range": "realmshift:great_sea/height"
           },
           "minecraft:overworld/preliminary_surface_level",
-          -64.0,
-          -64.0,
-          -64.0,
           -64.0,
           -64.0,
           -64.0,
@@ -424,11 +406,8 @@
         105000,
         107000,
         112000,
-        114000,
-        119000,
-        121000,
-        126000,
-        128000
+        117000,
+        122000
       ],
       "functions": [
         "minecraft:overworld/continents",
@@ -450,9 +429,6 @@
           "when_out_of_range": -0.8
         },
         "minecraft:overworld/continents",
-        0.0,
-        0.0,
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -511,11 +487,8 @@
         105000,
         107000,
         112000,
-        114000,
-        119000,
-        121000,
-        126000,
-        128000
+        117000,
+        122000
       ],
       "functions": [
         "minecraft:overworld/depth",
@@ -537,9 +510,6 @@
           "when_out_of_range": 0.0
         },
         "minecraft:overworld/depth",
-        0.0,
-        0.0,
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -598,11 +568,8 @@
         105000,
         107000,
         112000,
-        114000,
-        119000,
-        121000,
-        126000,
-        128000
+        117000,
+        122000
       ],
       "functions": [
         "minecraft:overworld/erosion",
@@ -624,9 +591,6 @@
           "when_out_of_range": "realmshift:great_sea/overworld/erosion"
         },
         "minecraft:overworld/erosion",
-        0.0,
-        0.0,
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -1934,11 +1898,8 @@
         105000,
         107000,
         112000,
-        114000,
-        119000,
-        121000,
-        126000,
-        128000
+        117000,
+        122000
       ],
       "functions": [
         "minecraft:overworld/ridges",
@@ -1960,9 +1921,6 @@
           "when_out_of_range": "realmshift:great_sea/overworld/ridges"
         },
         "minecraft:overworld/ridges",
-        0.0,
-        0.0,
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -2021,11 +1979,8 @@
         105000,
         107000,
         112000,
-        114000,
-        119000,
-        121000,
-        126000,
-        128000
+        117000,
+        122000
       ],
       "functions": [
         {
@@ -2094,11 +2049,8 @@
         1.67,
         1.37,
         1.7,
-        1.37,
         1.73,
-        1.37,
         1.76,
-        1.37,
         1.79
       ]
     },
@@ -2133,11 +2085,8 @@
         105000,
         107000,
         112000,
-        114000,
-        119000,
-        121000,
-        126000,
-        128000
+        117000,
+        122000
       ],
       "functions": [
         "minecraft:overworld/vegetation",
@@ -2159,9 +2108,6 @@
           "when_out_of_range": "realmshift:great_sea/overworld/vegetation"
         },
         "minecraft:overworld/vegetation",
-        0.0,
-        0.0,
-        0.0,
         0.0,
         0.0,
         0.0,
