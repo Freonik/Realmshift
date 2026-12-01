@@ -442,6 +442,12 @@ def far_terrain(g):
 
 # ---------------------------------------------------------------- biomes
 
+def fog_attributes(start, end):
+    """A thick fog of the biome's own (the server sends it with the world; nothing to switch off like an effect)."""
+    return {'minecraft:visual/fog_start_distance': start, 'minecraft:visual/fog_end_distance': end,
+            'minecraft:visual/sky_fog_end_distance': end}
+
+
 def particles_attr(particle, probability):
     return {'argument': [{'particle': {'type': particle}, 'probability': probability}], 'modifier': 'append'}
 
@@ -528,7 +534,7 @@ def far_biomes():
     put(f'data/{NS}/worldgen/biome/wavy_lands.json', far_copy(
         'plains', sky='#86c5ff', effects={'grass_color': '#5fd36a', 'foliage_color': '#4fc05a'}))
     put(f'data/{NS}/worldgen/biome/midnight_forest.json', far_copy(
-        'dark_forest', sky='#000000', fog='#000000', music=silent))
+        'dark_forest', sky='#000000', fog='#000000', music=silent, attributes=fog_attributes(-4.0, 12.0)))
     put(f'data/{NS}/worldgen/biome/rainbow_forest.json', far_copy(
         'flower_forest', sky='#a6e8ff', effects={'grass_color': '#5cff7a', 'foliage_color': '#ff5ad1'}))
     ravager = far_copy('desert', sky='#e8c07a', fog='#d9b06a',
@@ -546,7 +552,7 @@ def far_biomes():
     put(f'data/{NS}/worldgen/biome/chunks.json', far_copy('meadow'))
     put(f'data/{NS}/worldgen/biome/fabric.json', biome_copy(
         'plains', sky='#000000', fog='#000000', music=silent, no_features=True,
-        particles=('minecraft:ash', 0.03)))
+        particles=('minecraft:ash', 0.03), attributes=fog_attributes(-4.0, 12.0)))
     put(f'data/{NS}/worldgen/biome/decay.json', far_copy(
         'plains', sky='#8e8a80', fog='#8a8378', particles=('minecraft:white_ash', 0.01),
         effects={'grass_color': '#7d7a5a', 'foliage_color': '#6f6b4c'}))
@@ -566,13 +572,12 @@ MIST_BIOMES = [
     ('snowy_plains', (-0.35, 0.1), LAND, (-0.2, 2.0)),
     ('snowy_taiga', (0.1, 2.0), LAND, (-0.2, 2.0)),
 ]
-MIST_FOG = '#cdd5de'
+MIST_FOG = '#eef1f4'  # white
 
 
 def mist_biomes():
     for b, _, _, _ in MIST_BIOMES:
-        attrs = {'minecraft:visual/fog_start_distance': 0.0, 'minecraft:visual/fog_end_distance': 16.0,
-                 'minecraft:visual/cloud_color': '#ccd8dde3'}
+        attrs = dict(fog_attributes(0.0, 44.0), **{'minecraft:visual/cloud_color': '#ccf2f4f6'})
         put(f'data/{NS}/worldgen/biome/mist_{b}.json', biome_copy(b, sky=MIST_FOG, fog=MIST_FOG, attributes=attrs))
 
 

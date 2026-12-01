@@ -6,21 +6,18 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.WeatherType;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
 /**
- * What a datapack can't do on its own: in the Midnight Forest, the Fabric and the Mist you see only a few blocks
- * (Blindness), and in the Mist it never stops snowing. The snow is per player (a real storm would reach the whole
+ * What a datapack can't do on its own: in the Mist it never stops snowing. (How far you see in the Mist, the
+ * Midnight Forest and the Fabric is the biomes' own fog, from the datapack - no effect a client mod could hide.) The snow is per player (a real storm would reach the whole
  * world).
  */
 final class Ambience {
 
-    private static final Set<String> DARK_BIOMES = Set.of("midnight_forest", "fabric");
 
     private final Plugin plugin;
     private final Set<UUID> snowing = new HashSet<>();
@@ -43,9 +40,6 @@ final class Ambience {
             NamespacedKey biome = biome(p);
             boolean ours = biome.getNamespace().equals("realmshift");
             boolean inMist = ours && biome.getKey().startsWith("mist_");
-            if (ours && (inMist || DARK_BIOMES.contains(biome.getKey()))) {
-                p.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 60, 0, true, false, false));
-            }
             if (inMist && snowing.add(p.getUniqueId())) {
                 p.setPlayerWeather(WeatherType.DOWNFALL);
             } else if (!inMist && snowing.remove(p.getUniqueId())) {
