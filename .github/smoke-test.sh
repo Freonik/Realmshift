@@ -143,6 +143,10 @@ else
 
   # the normal world around the spawn
   preview overworld 96 0 0
+  # how many animals came with the chunks around the spawn (only every 8th chunk keeps its herd)
+  for a in pig cow sheep chicken; do cmd "execute if entity @e[type=minecraft:$a]"; done
+  sleep 3
+  echo "::notice::Animals loaded after generating the spawn: $(grep -oE 'Test (passed|failed)(, count: [0-9]+)?' "$LOG" | tail -4 | tr '\n' ' ')"
   [ $(( $(st overworld 0 0 land) + $(st overworld 0 0 water) )) -ge 90 ] || fail "the world around 0 0 isn't normal land and sea"
   for v in 9000 16000 24500; do
     check_biome minecraft:overworld $v 70 0 '#minecraft:is_overworld' vanilla_$v || fail "not vanilla at $v"
