@@ -454,8 +454,8 @@ def far_terrain(g):
     named('decay', -1.0)
     # the Furtherlands: the void, with a building the plugin puts into it (Drain.java)
     named('furtherlands', -1.0)
-    void_n = new_noise(g, 'void_islands', -6)
-    named('voidlands', mn(sub(noise(void_n, 1.0, 2.0), 0.78), band(60, 180, 20)))
+    # the Void: empty; now and then a small floating island with a tree (Drain.java)
+    named('voidlands', -1.0)
     return t
 
 

@@ -29,6 +29,9 @@ final class Drain extends BlockPopulator {
     private static final NamespacedKey CHUNKS = new NamespacedKey("realmshift", "chunks");
     private static final NamespacedKey DECAY = new NamespacedKey("realmshift", "decay");
     private static final NamespacedKey FURTHERLANDS = new NamespacedKey("realmshift", "furtherlands");
+    private static final NamespacedKey VOID = new NamespacedKey("realmshift", "voidlands");
+    /** In the Void, one chunk in this many gets a small floating island with a tree. */
+    private static final int VOID_ISLAND_CHUNKS = 50;
     /** In the Chunks, this share of chunks is missing. */
     private static final int MISSING_CHUNKS_PERCENT = 40;
     /** The Underworld keeps its lava below this y. */
@@ -142,6 +145,11 @@ final class Drain extends BlockPopulator {
             double start = Zones.START.get("decay");
             decay(region, chunkX, chunkZ, minY, maxY, Math.min(1, Math.max(0, (d - start) / Zones.RING)),
                     new Random(chunkX * 341873128712L + chunkZ * 132897987541L));
+        } else if (biome.equals(VOID)) {
+            Random r = new Random(chunkX * 341873128712L + chunkZ * 132897987541L + 7);
+            if (r.nextInt(VOID_ISLAND_CHUNKS) == 0) {
+                voidIsland(region, x0 + 8, 70 + r.nextInt(90), z0 + 8, r);
+            }
         } else if (biome.equals(FURTHERLANDS)) {
             building(region, x0, z0, minY, maxY);
         }
@@ -293,6 +301,25 @@ final class Drain extends BlockPopulator {
                 }
             }
         }
+    }
+
+    /** A small floating island: a rounded clump of stone and dirt under grass, with one tree on it. */
+    private static void voidIsland(LimitedRegion region, int cx, int cy, int cz, Random r) {
+        int radius = 4 + r.nextInt(3);
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
+                double edge = Math.sqrt(x * x + z * z);
+                if (edge > radius + 0.3) {
+                    continue;
+                }
+                int depth = (int) Math.round((radius - edge) * 1.3) + 1; // deeper in the middle
+                for (int k = 0; k < depth; k++) {
+                    Material m = k == 0 ? Material.GRASS_BLOCK : k < 3 ? Material.DIRT : Material.STONE;
+                    set(region, cx + x, cy - k, cz + z, m);
+                }
+            }
+        }
+        region.generateTree(new Location(null, cx, cy + 1, cz), r, TreeType.TREE);
     }
 
     private interface Columns {
