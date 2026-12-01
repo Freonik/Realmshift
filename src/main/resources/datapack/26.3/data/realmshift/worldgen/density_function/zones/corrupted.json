@@ -15,30 +15,56 @@
       37001.0,
       41999.0,
       42001.0,
-      46999.0,
-      47001.0,
-      51999.0,
-      52001.0,
-      56999.0,
-      57001.0,
-      61999.0,
-      62001.0,
-      66999.0,
-      67001.0,
+      43999.0,
+      44001.0,
+      48999.0,
+      49001.0,
+      50999.0,
+      51001.0,
+      55999.0,
+      56001.0,
+      57999.0,
+      58001.0,
+      62999.0,
+      63001.0,
+      64999.0,
+      65001.0,
+      69999.0,
+      70001.0,
       71999.0,
       72001.0,
       76999.0,
       77001.0,
-      81999.0,
-      82001.0,
-      86999.0,
-      87001.0,
-      91999.0,
-      92001.0,
-      96999.0,
-      97001.0,
-      101999.0,
-      102001.0
+      78999.0,
+      79001.0,
+      83999.0,
+      84001.0,
+      85999.0,
+      86001.0,
+      90999.0,
+      91001.0,
+      92999.0,
+      93001.0,
+      97999.0,
+      98001.0,
+      99999.0,
+      100001.0,
+      104999.0,
+      105001.0,
+      106999.0,
+      107001.0,
+      111999.0,
+      112001.0,
+      113999.0,
+      114001.0,
+      118999.0,
+      119001.0,
+      120999.0,
+      121001.0,
+      125999.0,
+      126001.0,
+      127999.0,
+      128001.0
     ],
     "functions": [
       0.0,
@@ -426,7 +452,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/red_plains",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -435,6 +461,46 @@
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
                 "right": 41999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 44001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/red_plains",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 43999.0
               },
               "right": 0.5
             },
@@ -455,7 +521,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 47001.0,
+                "left": 49001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 48999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 51001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -474,7 +580,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 46999.0
+                "right": 50999.0
               },
               "right": 0.5
             },
@@ -495,7 +601,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 52001.0,
+                "left": 56001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 55999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 58001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -514,7 +660,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 51999.0
+                "right": 57999.0
               },
               "right": 0.5
             },
@@ -535,7 +681,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 57001.0,
+                "left": 63001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 62999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 65001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -554,7 +740,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 56999.0
+                "right": 64999.0
               },
               "right": 0.5
             },
@@ -575,7 +761,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 62001.0,
+                "left": 70001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 69999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 72001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -594,7 +820,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 61999.0
+                "right": 71999.0
               },
               "right": 0.5
             },
@@ -615,7 +841,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 67001.0,
+                "left": 77001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 76999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 79001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -634,7 +900,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 66999.0
+                "right": 78999.0
               },
               "right": 0.5
             },
@@ -655,7 +921,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 72001.0,
+                "left": 84001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 83999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 86001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -674,7 +980,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 71999.0
+                "right": 85999.0
               },
               "right": 0.5
             },
@@ -695,7 +1001,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 77001.0,
+                "left": 91001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 90999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 93001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -714,7 +1060,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 76999.0
+                "right": 92999.0
               },
               "right": 0.5
             },
@@ -735,7 +1081,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 82001.0,
+                "left": 98001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 97999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 100001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -754,7 +1140,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 81999.0
+                "right": 99999.0
               },
               "right": 0.5
             },
@@ -775,7 +1161,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 87001.0,
+                "left": 105001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 104999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 107001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -794,7 +1220,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 86999.0
+                "right": 106999.0
               },
               "right": 0.5
             },
@@ -815,7 +1241,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 92001.0,
+                "left": 112001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 111999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 114001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -834,7 +1300,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 91999.0
+                "right": 113999.0
               },
               "right": 0.5
             },
@@ -855,7 +1321,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 97001.0,
+                "left": 119001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 118999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 121001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -874,7 +1380,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 96999.0
+                "right": 120999.0
               },
               "right": 0.5
             },
@@ -895,7 +1401,47 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 102001.0,
+                "left": 126001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 125999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 128001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -914,7 +1460,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 101999.0
+                "right": 127999.0
               },
               "right": 0.5
             },

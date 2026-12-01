@@ -138,7 +138,7 @@ final class Drain extends BlockPopulator {
         } else if (biome.equals(DECAY)) {
             double d = Math.hypot(x0 + 8, z0 + 8);
             double start = Zones.START.get("decay");
-            double progress = Math.min(1, Math.max(0, (d - start) / (Zones.START.get("furtherlands") - start)));
+            double progress = Math.min(1, Math.max(0, (d - start) / Zones.RING));
             int gap = (int) Math.round(progress * 9); // of every 8 blocks this many are gone (9: all of them)
             if (gap > 0) {
                 clear(region, x0, z0, minY, maxY, (x, z) -> (x & 7) < gap || (z & 7) < gap);

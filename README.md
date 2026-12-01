@@ -15,19 +15,31 @@ From the spawn outwards, in every direction (distance from 0 0):
 | 22 000 | 27 000 | the normal world |
 | 27 000 | 37 000 | **The Far Lands**: a grassy shore, then the iconic wall: from the bottom of the world to the top, full of holes and ledges; no water, lava, ores, plants, trees or structures |
 | 37 000 | 42 000 | **The Flowery Plains** |
-| 42 000 | 47 000 | **The Red Plains**: red grass and red trees |
-| 47 000 | 52 000 | **The Wavy Lands**: waves of grass and dirt from the top of the world down to the void |
-| 52 000 | 57 000 | **The Midnight Forest**: a black fog, you see only a few blocks |
-| 57 000 | 62 000 | **The Rainbow Forest** |
-| 62 000 | 67 000 | **The Ravager Desert**: big trees, and ravagers |
-| 67 000 | 72 000 | **The Spikes**: thin stone spikes up to the top of the world, snow |
-| 72 000 | 77 000 | **The Floating islands**: from the top of the world down to the void |
-| 77 000 | 82 000 | **The Sand Far Lands** |
-| 82 000 | 87 000 | **The Chunks**: whole chunks missing, down to the void |
-| 87 000 | 92 000 | **The Fabric**: a black fog, you see only a few blocks |
-| 92 000 | 97 000 | **The Decay**: Far Lands breaking into a grid, then into the void |
-| 97 000 | 102 000 | **The Furtherlands**: a building standing in the void |
-| 102 000 |  | **The Void**: forever |
+| 42 000 | 44 000 | Far Lands |
+| 44 000 | 49 000 | **The Red Plains**: red grass and red trees |
+| 49 000 | 51 000 | Far Lands |
+| 51 000 | 56 000 | **The Wavy Lands**: waves of grass and dirt from the top of the world down to the void |
+| 56 000 | 58 000 | Far Lands |
+| 58 000 | 63 000 | **The Midnight Forest**: a black fog, you see only a few blocks |
+| 63 000 | 65 000 | Far Lands |
+| 65 000 | 70 000 | **The Rainbow Forest** |
+| 70 000 | 72 000 | Far Lands |
+| 72 000 | 77 000 | **The Ravager Desert**: big trees, and ravagers |
+| 77 000 | 79 000 | Far Lands |
+| 79 000 | 84 000 | **The Spikes**: thin stone spikes up to the top of the world, snow |
+| 84 000 | 86 000 | Far Lands |
+| 86 000 | 91 000 | **The Floating islands**: from the top of the world down to the void |
+| 91 000 | 93 000 | Far Lands |
+| 93 000 | 98 000 | **The Sand Far Lands** |
+| 98 000 | 100 000 | Far Lands |
+| 100 000 | 105 000 | **The Chunks**: whole chunks missing, down to the void |
+| 105 000 | 107 000 | Far Lands |
+| 107 000 | 112 000 | **The Fabric**: a black fog, you see only a few blocks |
+| 112 000 | 114 000 | Far Lands |
+| 114 000 | 119 000 | **The Decay**: Far Lands breaking into a grid, then into the void |
+| 119 000 | 121 000 | Far Lands |
+| 121 000 | 126 000 | **The Furtherlands**: a building standing in the void |
+| 128 000 | | **The Void**: forever |
 
 Neighbouring rings blend into each other over about 50 blocks, along borders that wobble; from the end of the Far Lands on every ring is cut off sheer, straight down. From the Far Lands outwards no animals spawn.
 

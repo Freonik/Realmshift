@@ -10,7 +10,7 @@ The pack changes the normal worlds instead of adding new ones:
 
 The overworld stays vanilla up to 10,000 blocks from 0,0. Then the Amplified, vanilla again, the Mist (north half) and
 the Great Sea (south half), vanilla again, the Far Lands, the strange lands (Flowery Plains, Red Plains, ...) and
-finally the Void from 102,000 on. Neighbouring rings blend into each other over 50 blocks.
+finally the Void from 128,000 on; between the far rings stand 2,000 blocks of Far Lands. Neighbouring rings blend into each other over 50 blocks.
 
 The Nether gets the Underworld below its bedrock floor: the world goes down to y -128 and under the nether's floor
 (y 0-4) lie the deepslate caverns of the Underworld, down to a second bedrock floor.
@@ -280,12 +280,18 @@ FAR = ['flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'rainbow
        'spikes', 'floating', 'sand', 'chunks', 'fabric', 'decay', 'furtherlands', 'voidlands']
 # From the spawn outwards: vanilla up to 10,000, the Amplified (5,000), vanilla again (2,000), the Mist in the north
 # half and the Great Sea in the south half (5,000), vanilla again (5,000), the Far Lands (10,000), then the far rings,
-# 5,000 each, and the Void.
-ZONES = ['vanilla', 'amplified', 'vanilla_2', 'split', 'vanilla_3', 'classic'] + FAR
+# 5,000 each with 2,000 blocks of Far Lands ('gap') between each two, and the Void.
+FAR_GAP = 2000
+ZONES = ['vanilla', 'amplified', 'vanilla_2', 'split', 'vanilla_3', 'classic', FAR[0]]
+for _z in FAR[1:]:
+    ZONES += ['gap', _z]
 VANILLA_ZONES = ('vanilla', 'vanilla_2', 'vanilla_3')
 CORRUPTION_START = 10000
 RING_WIDTH = 5000
-RINGS = [10000, 15000, 17000, 22000, 27000, 37000] + [37000 + RING_WIDTH * (k + 1) for k in range(len(FAR) - 1)]
+RINGS = [10000, 15000, 17000, 22000, 27000, 37000]
+for _k in range(len(FAR) - 1):
+    _start = 37000 + (RING_WIDTH + FAR_GAP) * _k
+    RINGS += [_start + RING_WIDTH, _start + RING_WIDTH + FAR_GAP]
 TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
 FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
@@ -302,6 +308,7 @@ assert len(RINGS) == len(ZONES) - 1
 MIST_TEMPERATURE = 2.0
 FAR_TEMPERATURE = {z: round(1.4 + 0.03 * k, 4) for k, z in enumerate(FAR)}
 FAR_TEMPERATURE['classic'] = 1.37  # the Far Lands have one biome of their own too
+FAR_TEMPERATURE['gap'] = 1.37
 # far rings that use a vanilla biome instead of one of ours
 FAR_BIOME = {}
 
@@ -411,6 +418,7 @@ def far_terrain(g):
     shore = heightmap(g, 'shore', 68, 5, -6)
     named('classic', {'type': 'minecraft:interval_select', 'input': distance(),
                       'thresholds': [FAR_LANDS_START + FAR_LANDS_SHORE], 'functions': [shore, far_lands_wall(g)]})
+    named('gap', far_lands_wall(g))  # the Far Lands between the far rings
     named('flowery_plains', heightmap(g, 'flowery_ground', 72, 5))
     named('red_plains', heightmap(g, 'red_ground', 70, 8))
     # the Wavy Lands: ribbons of grass and dirt stacked from the top of the world down to the void, no ground

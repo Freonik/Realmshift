@@ -14,6 +14,9 @@ final class Zones {
     static final Map<String, Integer> START = new LinkedHashMap<>();
     /** where the vanilla terrain comes back: start -> end */
     private static final int[][] VANILLA = {{15000, 17000}, {22000, 27000}};
+    /** the far rings are this wide, with this much Far Lands between each two */
+    static final int RING = 5000;
+    static final int GAP = 2000;
 
     static {
         START.put("amplified", 10000);
@@ -24,7 +27,7 @@ final class Zones {
                 "ravager_desert", "spikes", "floating", "sand", "chunks", "fabric", "decay", "furtherlands",
                 "voidlands"};
         for (int k = 0; k < far.length; k++) {
-            START.put(far[k], 37000 + 5000 * k);
+            START.put(far[k], 37000 + (RING + GAP) * k);
         }
     }
 
@@ -41,6 +44,10 @@ final class Zones {
             if (d >= e.getValue()) {
                 zone = e.getKey();
             }
+        }
+        Integer start = START.get(zone);
+        if (start != null && start >= START.get("flowery_plains") && !zone.equals("voidlands") && d >= start + RING) {
+            return "classic"; // the Far Lands between two far rings
         }
         if (zone.equals("mist") || zone.equals("great_sea")) {
             return z < 0 ? "mist" : "great_sea";
