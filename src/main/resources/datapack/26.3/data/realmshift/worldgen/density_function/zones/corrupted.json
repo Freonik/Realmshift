@@ -55,10 +55,10 @@
       107001.0,
       111999.0,
       112001.0,
-      211999.0,
-      212001.0,
-      216999.0,
-      217001.0
+      121999.0,
+      122001.0,
+      126999.0,
+      127001.0
     ],
     "functions": [
       0.0,
@@ -1275,7 +1275,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 212001.0,
+                "left": 122001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1294,7 +1294,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 211999.0
+                "right": 121999.0
               },
               "right": 0.5
             },
@@ -1315,7 +1315,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 217001.0,
+                "left": 127001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1334,7 +1334,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 216999.0
+                "right": 126999.0
               },
               "right": 0.5
             },

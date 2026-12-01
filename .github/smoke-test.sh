@@ -100,9 +100,9 @@ if wait_for 'Done (' 900; then
     R1=no; R2=no
     check_biome minecraft:overworld 46500 100 0 realmshift:red_plains existing_red && R1=yes
     check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' existing_under && R2=yes
-    preview overworld 32 219500 0
-    echo "EXISTING WORLD: overworld biomes $R1, underworld biome $R2, void ring $(st overworld 219500 0 void)% void $(st overworld 219500 0 water)% water"
-    echo "::notice::Existing world: corrupted biomes $R1, Underworld $R2, Void ring $(st overworld 219500 0 void)% empty"
+    preview overworld 32 129500 0
+    echo "EXISTING WORLD: overworld biomes $R1, underworld biome $R2, void ring $(st overworld 129500 0 void)% void $(st overworld 129500 0 water)% water"
+    echo "::notice::Existing world: corrupted biomes $R1, Underworld $R2, Void ring $(st overworld 129500 0 void)% empty"
     grep -n 'Realmshift\|realmshift' "$LOG" | tail -20 || true
   else
     fail "the existing world didn't start with Realmshift"
@@ -126,7 +126,7 @@ start_server "$DIR"
 declare -A MID=(
   [amplified]=12500 [mist]=0 [great_sea]=0 [classic]=32000 [flowery_plains]=39500 [red_plains]=46500
   [wavy_lands]=53500 [midnight_forest]=60500 [rainbow_forest]=67500 [ravager_desert]=74500 [spikes]=81500 [floating]=88500
-  [sand]=95500 [chunks]=102500 [fabric]=109500 [decay]=162000 [furtherlands]=214500 [voidlands]=219500)
+  [sand]=95500 [chunks]=102500 [fabric]=109500 [decay]=117000 [furtherlands]=124500 [voidlands]=129500)
 declare -A ZP=([mist]=-19500 [great_sea]=19500)
 RINGS="amplified mist great_sea classic flowery_plains red_plains wavy_lands midnight_forest rainbow_forest
   ravager_desert spikes floating sand chunks fabric decay furtherlands voidlands"
@@ -135,7 +135,7 @@ r() { st overworld "${MID[$1]}" "${ZP[$1]:-0}" "$2"; }
 if ! wait_for 'Done (' 900; then
   fail "The server didn't start"
 else
-  grep -q '\[Realmshift\] Corrupted rings from 10000 blocks, the Void from 217000; the Underworld below the nether (y -368 to 0)' "$LOG" \
+  grep -q '\[Realmshift\] Corrupted rings from 10000 blocks, the Void from 127000; the Underworld below the nether (y -368 to 0)' "$LOG" \
     || fail "Realmshift didn't report the rings and the Underworld"
   wait_for 'Mob caps in force: world 5/2' 20 || fail "the mob caps weren't applied after the server loaded"
   cmd "datapack list enabled"
@@ -175,8 +175,8 @@ else
   [ "$(r chunks land)" -ge 30 ] || fail "the Chunks are all gone ($(r chunks land)% land)"
   [ "$(r decay land)" -ge 30 ] || fail "the Decay is gone in its middle ($(r decay land)% land)"
   [ "$(r decay max)" -ge 200 ] || fail "the Decay isn't Far Lands (max $(r decay max))"
-  preview overworld 32 211800 0
-  [ "$(st overworld 211800 0 solid-in-cut)" -le 10 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 211800 0 solid-in-cut)% solid)"
+  preview overworld 32 121800 0
+  [ "$(st overworld 121800 0 solid-in-cut)" -le 10 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 121800 0 solid-in-cut)% solid)"
   [ "$(r furtherlands max)" -ge 200 ] || fail "no building in the Furtherlands (max $(r furtherlands max))"
   [ "$(r voidlands void)" -ge 85 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
   # the Far Lands between two far rings
@@ -207,7 +207,7 @@ else
   preview underworld 96 0 0
   [ "$(st underworld 0 0 lava)" -le 30 ] || fail "lava floods the Underworld ($(st underworld 0 0 lava)%)"
   [ "$(st underworld 0 0 void)" -le 50 ] || fail "the Underworld has no caverns ($(st underworld 0 0 void)% without a floor)"
-  [ "$(st overworld 219500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 219500 0 lava)%)"
+  [ "$(st overworld 129500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 129500 0 lava)%)"
   [ "$(st underworld 0 0 max)" -le -10 ] || fail "the Underworld's floors reach the nether ($(st underworld 0 0 max))"
   [ "$(st underworld 0 0 avg)" -le -305 ] || fail "the Underworld's floor isn't 325 blocks down (avg $(st underworld 0 0 avg))"
   # from the middle out: plain, maze, the Frost and the Fire in quadrants (maze between), maze, breaking apart, void

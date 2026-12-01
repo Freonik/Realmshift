@@ -18,7 +18,7 @@ final class Zones {
     static final int RING = 5000;
     static final int GAP = 2000;
     /** the Decay alone is this wide */
-    static final int DECAY = 100000;
+    static final int DECAY = 10000;
 
     static {
         START.put("amplified", 10000);
