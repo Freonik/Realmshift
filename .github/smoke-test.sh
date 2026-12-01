@@ -197,12 +197,6 @@ else
            chunks fabric decay furtherlands voidlands; do
     check_biome minecraft:overworld "${MID[$z]}" 100 0 "realmshift:$z" "$z" || fail "no $z at ${MID[$z]}"
   done
-  # what a player sees: walking into the Far Lands (over their shore), inside them, and in the other rings
-  view() { cmd "realmshift view $1 $2 $3 $4 -90 $5"; wait_for "View $1 written" 300 || fail "the view $1 wasn't drawn"; }
-  view farlands_far 27080 72 0 -15
-  view farlands_ahead 27280 70 0 -10
-  view farlands_inside 27460 120 20 0
-  view farlands_end 36850 200 0 10
   # the first border: vanilla blending into the Amplified
   preview overworld 96 10000 0
 

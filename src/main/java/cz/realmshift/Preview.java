@@ -215,7 +215,7 @@ final class Preview {
         });
     }
 
-    private static final int VIEW_DISTANCE = 400;
+    private static final int VIEW_DISTANCE = 240;
 
     private File drawView(World world, String name, double ox, double oy, double oz, float yaw, float pitch)
             throws IOException {
@@ -224,8 +224,8 @@ final class Preview {
                 (int) Math.floor(oz)).getType().isAir()) {
             oy += 1;
         }
-        int w = 640;
-        int h = 360;
+        int w = 480;
+        int h = 270;
         BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
         double yr = Math.toRadians(yaw);
         double pr = Math.toRadians(pitch);
