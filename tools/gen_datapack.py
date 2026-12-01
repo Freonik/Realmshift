@@ -298,7 +298,6 @@ for _prev, _z in zip(ZONES[6:], ZONES[7:]):
     RINGS.append(_at)
 TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
-FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
 FAR_LANDS_STRETCH = 0.0  # the Far Lands never change on the way out (like the original): every hole runs through
 FAR_LANDS_END = RINGS[ZONES.index('classic')]
 SHARP_BORDERS = {b: 2.0 for b in RINGS if b >= FAR_LANDS_START}  # from the Far Lands on: sheer cuts, 90 degrees
@@ -343,13 +342,16 @@ def great_sea_terrain():
 
 def distance():
     """The distance from 0,0 in blocks (the zones are rings around the centre), moved in and out a little by a slow
-    noise so the borders between the rings wobble; cached per column."""
+    noise so the borders between the rings wobble - up to the Far Lands, whose wall and every border after it are
+    straight (the wobble fades out before them); cached per column."""
     path = f'data/{NS}/worldgen/density_function/zones/distance.json'
     if path not in files:
         warp = new_noise('zones', 'border_warp', -7, (1.0, 0.5))
         exact = {'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
                  'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [0, 0, 0]}}
-        put(path, {'type': 'minecraft:cache', 'input': add(exact, mul(noise(warp, 1.0, 0.0), BORDER_WARP * 2))})
+        fade = clamp01(mul(sub(FAR_LANDS_START - 300.0, exact), 1.0 / 1000))
+        put(path, {'type': 'minecraft:cache', 'input': add(exact, mul(mul(noise(warp, 1.0, 0.0), fade),
+                                                                       BORDER_WARP * 2))})
     return f'{NS}:zones/distance'
 
 
@@ -397,16 +399,16 @@ def coordinate(axis):
             'to_coordinate': 1000000, 'to_value': 1000000.0}
 
 
-def far_lands_wall(g, name='far_lands', bias=0.14, top=318):
+def far_lands_wall(g, name='far_lands', bias=0.0, top=318):
     """The real Far Lands: a wall of stone from the bottom to the top of the world, full of holes and ledges, that runs on and on
     outwards. Like in old Minecraft, its pattern only changes across the way out and up, never along it: where x is
     the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
-    n = new_noise(g, name, -4, (1.0, 0.6, 0.3, 0.15))
+    n = new_noise(g, name, -4, (1.0, 0.8, 0.6, 0.4))
 
     def stretched(across, along):
-        # (more stone than holes, so the holes stay apart instead of merging into wide open spaces)
-        # (narrow holes, drawn out upwards, like the original's)
-        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.25, 'shift_x': mul(across, 1.6),
+        # sized after a re-run of Beta 1.7.3's terrain generator at the edge: about half hole, half stone; holes
+        # some 6-12 blocks wide and 1.5-2 times as tall, rough, with the straight edges the 4x8 cells give them
+        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 1.0, 'shift_x': mul(across, 3.4),
                 'shift_z': mul(along, FAR_LANDS_STRETCH)}
     x, z = coordinate('x'), coordinate('z')
     pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z, x), stretched(x, z))
@@ -421,10 +423,8 @@ def far_terrain(g):
         put(df_file(g, 'zone/' + name), f)
         t[name] = df(g, 'zone/' + name)
 
-    # the Far Lands: a strip of grassy shore, then the wall rises sheer, from the bottom of the world to the top
-    shore = heightmap(g, 'shore', 68, 5, -6)
-    named('classic', {'type': 'minecraft:interval_select', 'input': distance(),
-                      'thresholds': [FAR_LANDS_START + FAR_LANDS_SHORE], 'functions': [shore, far_lands_wall(g)]})
+    # the Far Lands: the wall rises sheer right at the border, from the bottom of the world to the top
+    named('classic', far_lands_wall(g))
     named('gap', far_lands_wall(g))  # the Far Lands between the far rings
     named('flowery_plains', heightmap(g, 'flowery_ground', 72, 5))
     named('red_plains', heightmap(g, 'red_ground', 70, 8))
@@ -446,7 +446,7 @@ def far_terrain(g):
     isl_n = new_noise(g, 'islands', -6)
     named('floating', mn(sub(noise(isl_n, 1.0, 2.5), 0.32), band(-50, 300, 10)))
     # the Sand Far Lands: Far Lands of sand and sandstone
-    named('sand', far_lands_wall(g, 'sand_far_lands', 0.14, 260))
+    named('sand', far_lands_wall(g, 'sand_far_lands', 0.0, 260))
     # the Chunks: land down to the bottom of the world; the plugin takes whole chunks out (Drain.java)
     named('chunks', heightmap(g, 'chunk_ground', 70, 10, -6))
     fa = new_noise(g, 'fiber_a', -5, (1.0,))

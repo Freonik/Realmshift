@@ -187,6 +187,9 @@ else
   preview overworld 64 43000 0
   [ "$(st overworld 43000 0 max)" -ge 300 ] || fail "no Far Lands between the Flowery and the Red Plains (max $(st overworld 43000 0 max))"
   check_biome minecraft:overworld 43000 100 0 realmshift:far_lands gap_far_lands || fail "no Far Lands biome at 43000"
+  # no shore: the wall stands right at the Far Lands' border
+  preview overworld 32 27100 0
+  [ "$(st overworld 27100 0 max)" -ge 300 ] || fail "the Far Lands wall doesn't rise right at 27000 (max $(st overworld 27100 0 max))"
   # the far rings are dry: no sea fills them below y 63
   for z in classic flowery_plains red_plains wavy_lands chunks fabric decay furtherlands voidlands; do
     [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"

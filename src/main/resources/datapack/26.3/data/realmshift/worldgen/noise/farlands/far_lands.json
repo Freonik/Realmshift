@@ -1,9 +1,9 @@
 {
   "amplitude_modifiers": [
     1.0,
+    0.8,
     0.6,
-    0.3,
-    0.15
+    0.4
   ],
   "base_amplitude": 1.0,
   "base_octave": -4,
