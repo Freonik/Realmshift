@@ -166,7 +166,7 @@ final class Drain extends BlockPopulator {
     /**
      * The chunk a row of the Decay repeats outwards: Far Lands, [along][y - minY][across] - along the way out it never
      * changes, across it goes on like normal terrain, so the rows fit together. Grass and flowers on top; in every
-     * third row a mob spawner; very rarely ("legendary") a huge old tree.
+     * third row a mob spawner; in one row in 500 ("legendary") a huge old tree.
      */
     private static byte[][][] decayRow(int row, boolean alongX, int minY, int maxY) {
         long key = ((long) row << 1) | (alongX ? 1 : 0);
@@ -214,7 +214,7 @@ final class Drain extends BlockPopulator {
                 }
             }
         }
-        if (hash % 30 == 1) { // the legendary tree: on the highest ground in the middle
+        if (hash % 500 == 1) { // the legendary tree (one row in 500): on the highest ground in the middle
             int ground = -1;
             for (int y = top - 1; y >= minY; y--) {
                 if (c[8][y - minY][8] == GRASS) {

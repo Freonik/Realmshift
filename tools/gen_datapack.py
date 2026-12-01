@@ -298,6 +298,7 @@ for _prev, _z in zip(ZONES[6:], ZONES[7:]):
 TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
 FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
+FAR_LANDS_STRETCH = 0.2  # how much slower the Far Lands change on the way out than across it
 FAR_LANDS_END = RINGS[ZONES.index('classic')]
 SHARP_BORDERS = {b: 2.0 for b in RINGS if b >= FAR_LANDS_START}  # from the Far Lands on: sheer cuts, 90 degrees
 # the borders are not perfect circles: a slow noise moves them in and out by up to ~this many blocks (corrupted)
@@ -401,11 +402,13 @@ def far_lands_wall(g, name='far_lands', bias=-0.02, top=318):
     the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
     n = new_noise(g, name, -4, (1.0, 0.6, 0.3, 0.15))
 
-    def stretched(across):
+    def stretched(across, along):
+        # (the pattern changes slowly on the way out too, so the holes end after a few dozen blocks instead of
+        # running on as tunnels forever)
         return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.45, 'shift_x': across,
-                'shift_z': 0.0}
+                'shift_z': mul(along, FAR_LANDS_STRETCH)}
     x, z = coordinate('x'), coordinate('z')
-    pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z), stretched(x))
+    pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z, x), stretched(x, z))
     return mn(add(pattern, bias), gradient(top - 6, 1.0, top, -1.0))  # a flat top at the top of the world
 
 

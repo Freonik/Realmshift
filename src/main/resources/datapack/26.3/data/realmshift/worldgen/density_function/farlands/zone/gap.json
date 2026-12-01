@@ -44,7 +44,18 @@
           "to_coordinate": 1000000,
           "to_value": 1000000.0
         },
-        "shift_z": 0.0
+        "shift_z": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "x",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          },
+          "right": 0.2
+        }
       },
       "when_out_of_range": {
         "type": "minecraft:noise",
@@ -59,7 +70,18 @@
           "to_coordinate": 1000000,
           "to_value": 1000000.0
         },
-        "shift_z": 0.0
+        "shift_z": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "z",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          },
+          "right": 0.2
+        }
       }
     },
     "right": -0.02
