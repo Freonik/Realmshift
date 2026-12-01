@@ -16,7 +16,7 @@ From the spawn outwards, in every direction (distance from 0 0):
 | 27 000 | 37 000 | **The Far Lands**: a grassy shore, then the iconic wall: from the bottom of the world to the top, full of holes and ledges; no water, lava, ores, plants, trees or structures |
 | 37 000 | 42 000 | **The Flowery Plains** |
 | 42 000 | 44 000 | Far Lands |
-| 44 000 | 49 000 | **The Red Plains**: red grass and red trees |
+| 44 000 | 49 000 | **The Red Plains**: bright red grass under a forest of tall white trees |
 | 49 000 | 51 000 | Far Lands |
 | 51 000 | 56 000 | **The Wavy Lands**: waves of grass and dirt from the top of the world down to the void |
 | 56 000 | 58 000 | Far Lands |

@@ -522,16 +522,18 @@ def far_copy(vanilla, **kw):
     return b
 
 
-def big_tree(name, log, leaves):
-    """A big tree (the fancy oak's shape) of other blocks, placed now and then."""
+def big_tree(name, log, leaves, counts=((0, 3), (1, 2)), base_height=None):
+    """A big tree (the fancy oak's shape) of other blocks, placed now and then (counts: (trees per chunk, weight))."""
     tree = vload('worldgen', 'feature', 'fancy_oak.json')
     tree['trunk_provider'] = {'id': log, 'properties': {'axis': 'y'}}
+    if base_height is not None:
+        tree['trunk_placer']['base_height'] = base_height
     tree['foliage_provider'] = {'id': leaves} if leaves.endswith('_block') else \
         {'id': leaves, 'properties': {'distance': '7', 'persistent': 'false', 'waterlogged': 'false'}}
     put(f'data/{NS}/worldgen/feature/far/{name}.json', tree)
     put(f'data/{NS}/worldgen/placed_feature/far/{name}.json', {'feature': f'{NS}:far/{name}', 'placement': [
         {'type': 'minecraft:count', 'count': {'type': 'minecraft:weighted_list', 'distribution': [
-            {'data': 0, 'weight': 3}, {'data': 1, 'weight': 2}]}},
+            {'data': n, 'weight': w} for n, w in counts]}},
         {'type': 'minecraft:in_square'},
         {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR'},
         {'type': 'minecraft:biome'}]})
@@ -551,8 +553,10 @@ def far_biomes():
         extra_vegetation=['minecraft:flower_flower_forest', 'minecraft:flower_meadow', 'minecraft:forest_flowers']))
     put(f'data/{NS}/worldgen/biome/red_plains.json', far_copy(
         'plains', sky='#c9645a', fog='#b0473f', particles=('minecraft:crimson_spore', 0.02),
-        effects={'grass_color': '#b33a2e', 'foliage_color': '#a3302a', 'water_color': '#a8322b'},
-        extra_vegetation=[big_tree('red_tree', 'minecraft:dark_oak_log', 'minecraft:nether_wart_block')]))
+        # bright red grass under a forest of tall white trees (birch trunks, leaves tinted pale grey)
+        effects={'grass_color': '#e01c24', 'foliage_color': '#dcdcdc', 'water_color': '#a8322b'},
+        extra_vegetation=[big_tree('red_tree', 'minecraft:birch_log', 'minecraft:oak_leaves',
+                                   counts=((1, 1), (2, 2), (3, 2)), base_height=9)]))
     put(f'data/{NS}/worldgen/biome/wavy_lands.json', far_copy(
         'plains', sky='#86c5ff', effects={'grass_color': '#5fd36a', 'foliage_color': '#4fc05a'}))
     put(f'data/{NS}/worldgen/biome/midnight_forest.json', far_copy(
