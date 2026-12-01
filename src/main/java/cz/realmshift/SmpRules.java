@@ -29,6 +29,9 @@ import java.util.List;
 import java.util.Locale;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.WorldLoadEvent;
+import org.bukkit.event.server.ServerLoadEvent;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.entity.Entity;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -278,6 +281,51 @@ final class SmpRules implements Listener {
     @EventHandler
     public void onWorldLoad(WorldLoadEvent event) {
         applySpawnLimits(event.getWorld());
+    }
+
+    /** Once everything has loaded (Paper applies its own world settings while worlds load), once more - and say so. */
+    @EventHandler
+    public void onServerLoad(ServerLoadEvent event) {
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            StringBuilder caps = new StringBuilder();
+            for (World w : Bukkit.getWorlds()) {
+                applySpawnLimits(w);
+                caps.append(caps.isEmpty() ? "" : ", ").append(w.getName()).append(' ')
+                        .append(w.getSpawnLimit(SpawnCategory.MONSTER)).append('/')
+                        .append(w.getSpawnLimit(SpawnCategory.ANIMAL));
+            }
+            if (cfg().getBoolean("enabled", true)) {
+                plugin.getLogger().info("Mob caps in force: " + caps);
+            }
+        }, 20L);
+    }
+
+    /**
+     * The world's mob cap is shared out per player and scales with the loaded chunks, so on top of it: no new
+     * monster (or animal) spawns by itself where that many of its kind are already within 64 blocks.
+     */
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onNaturalSpawn(CreatureSpawnEvent event) {
+        if (event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.NATURAL) {
+            return;
+        }
+        ConfigurationSection c = cfg();
+        if (!c.getBoolean("enabled", true)) {
+            return;
+        }
+        SpawnCategory category = event.getEntity().getSpawnCategory();
+        int limit = category == SpawnCategory.MONSTER ? c.getInt("spawn-limits.monsters", 5)
+                : category == SpawnCategory.ANIMAL ? c.getInt("spawn-limits.animals", 2) : -1;
+        if (limit < 0) {
+            return;
+        }
+        int near = 0;
+        for (Entity e : event.getLocation().getWorld().getNearbyLivingEntities(event.getLocation(), 64)) {
+            if (e != event.getEntity() && e.getSpawnCategory() == category && ++near >= limit) {
+                event.setCancelled(true);
+                return;
+            }
+        }
     }
 
     private void applySpawnLimits(World w) {

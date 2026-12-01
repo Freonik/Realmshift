@@ -137,6 +137,7 @@ if ! wait_for 'Done (' 900; then
 else
   grep -q '\[Realmshift\] Corrupted rings from 10000 blocks, the Void from 217000; the Underworld below the nether (y -368 to 0)' "$LOG" \
     || fail "Realmshift didn't report the rings and the Underworld"
+  wait_for 'Mob caps in force: world 5/2' 20 || fail "the mob caps weren't applied after the server loaded"
   cmd "datapack list enabled"
   wait_for 'enabled.*realmshift' 20 || fail "the Realmshift datapack isn't enabled"
 
