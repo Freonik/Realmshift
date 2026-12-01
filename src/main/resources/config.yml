@@ -10,8 +10,11 @@
 underworld:
   protect: true
 
-# no animals spawn by themselves from the Far Lands (78,000 blocks) outwards
+# no animals spawn by themselves from the Far Lands (27,000 blocks) outwards
 far-lands-without-animals: true
+
+# in the Ravager Desert ravagers keep coming (by day too) until a player has this many within 64 blocks (0: off)
+ravager-desert-ravagers: 6
 
 # The server rules, Unstable SMP style.
 smp:
