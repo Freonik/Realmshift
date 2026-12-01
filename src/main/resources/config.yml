@@ -30,6 +30,8 @@ smp:
   spawn-limits:
     monsters: 5
     animals: 2
+    # animals that come with new chunks: only one chunk in this many keeps them (1: all, as vanilla)
+    animal-chunks: 8
   # trial chambers without vaults (removed when their chunks load)
   remove-vaults: true
   # chat is heard only nearby (in the same world). Players with realmshift.chat.spy read everything.
