@@ -404,7 +404,8 @@ def far_lands_wall(g, name='far_lands', bias=0.14, top=318):
 
     def stretched(across, along):
         # (more stone than holes, so the holes stay apart instead of merging into wide open spaces)
-        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.45, 'shift_x': across,
+        # (narrow holes, drawn out upwards, like the original's)
+        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.25, 'shift_x': mul(across, 1.6),
                 'shift_z': mul(along, FAR_LANDS_STRETCH)}
     x, z = coordinate('x'), coordinate('z')
     pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z, x), stretched(x, z))
@@ -751,8 +752,9 @@ def overworld():
                              block('minecraft:sandstone'))),
         on_biome('spikes', seq(cond(ON_FLOOR, block('minecraft:snow_block')), block('minecraft:stone'))),
         on_biome(['mist_frozen_peaks', 'mist_snowy_slopes'], cond(ON_FLOOR, block('minecraft:snow_block'))),
-        # the Far Lands: stone, with grass and dirt on every ledge (no deepslate, no ore veins), a sandy shore
-        on_biome('far_lands', seq(cond(negate(y_above(SEA_LEVEL + 3)), sandy), grassy)),
+        # the Far Lands: stone, with grass and dirt on every ledge (no deepslate, no ore veins, no sand - sand is the
+        # Sand Far Lands')
+        on_biome('far_lands', grassy),
         on_biome('decay', grassy),
         on_biome(['flowery_plains', 'red_plains', 'midnight_forest', 'floating', 'chunks', 'voidlands'],
                  seq(cond(ON_FLOOR, block('minecraft:grass_block')), cond(UNDER_FLOOR, block('minecraft:dirt')))),

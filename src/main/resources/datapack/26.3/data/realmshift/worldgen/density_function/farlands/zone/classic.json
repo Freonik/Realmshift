@@ -63,14 +63,18 @@
             "type": "minecraft:noise",
             "noise": "realmshift:farlands/far_lands",
             "xz_scale": 0.0,
-            "y_scale": 0.45,
+            "y_scale": 0.25,
             "shift_x": {
-              "type": "minecraft:gradient",
-              "axis": "z",
-              "from_coordinate": -1000000,
-              "from_value": -1000000.0,
-              "to_coordinate": 1000000,
-              "to_value": 1000000.0
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:gradient",
+                "axis": "z",
+                "from_coordinate": -1000000,
+                "from_value": -1000000.0,
+                "to_coordinate": 1000000,
+                "to_value": 1000000.0
+              },
+              "right": 1.6
             },
             "shift_z": {
               "type": "minecraft:mul",
@@ -89,14 +93,18 @@
             "type": "minecraft:noise",
             "noise": "realmshift:farlands/far_lands",
             "xz_scale": 0.0,
-            "y_scale": 0.45,
+            "y_scale": 0.25,
             "shift_x": {
-              "type": "minecraft:gradient",
-              "axis": "x",
-              "from_coordinate": -1000000,
-              "from_value": -1000000.0,
-              "to_coordinate": 1000000,
-              "to_value": 1000000.0
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:gradient",
+                "axis": "x",
+                "from_coordinate": -1000000,
+                "from_value": -1000000.0,
+                "to_coordinate": 1000000,
+                "to_value": 1000000.0
+              },
+              "right": 1.6
             },
             "shift_z": {
               "type": "minecraft:mul",

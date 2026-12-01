@@ -261,63 +261,23 @@
         "sequence": [
           {
             "type": "minecraft:condition",
-            "if_true": {
-              "type": "minecraft:not",
-              "invert": {
-                "type": "minecraft:y_above",
-                "add_stone_depth": false,
-                "anchor": {
-                  "absolute": 66
-                },
-                "surface_depth_multiplier": 0
-              }
-            },
+            "if_true": "minecraft:on_floor",
             "then_run": {
-              "type": "minecraft:sequence",
-              "sequence": [
-                {
-                  "type": "minecraft:condition",
-                  "if_true": "minecraft:on_floor",
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": "minecraft:sand"
-                  }
-                },
-                {
-                  "type": "minecraft:condition",
-                  "if_true": "minecraft:under_floor",
-                  "then_run": {
-                    "type": "minecraft:block",
-                    "result_state": "minecraft:sandstone"
-                  }
-                }
-              ]
+              "type": "minecraft:block",
+              "result_state": "minecraft:grass_block"
             }
           },
           {
-            "type": "minecraft:sequence",
-            "sequence": [
-              {
-                "type": "minecraft:condition",
-                "if_true": "minecraft:on_floor",
-                "then_run": {
-                  "type": "minecraft:block",
-                  "result_state": "minecraft:grass_block"
-                }
-              },
-              {
-                "type": "minecraft:condition",
-                "if_true": "minecraft:under_floor",
-                "then_run": {
-                  "type": "minecraft:block",
-                  "result_state": "minecraft:dirt"
-                }
-              },
-              {
-                "type": "minecraft:block",
-                "result_state": "minecraft:stone"
-              }
-            ]
+            "type": "minecraft:condition",
+            "if_true": "minecraft:under_floor",
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "minecraft:dirt"
+            }
+          },
+          {
+            "type": "minecraft:block",
+            "result_state": "minecraft:stone"
           }
         ]
       }
