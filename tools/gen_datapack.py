@@ -290,7 +290,7 @@ TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
 FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
 FAR_LANDS_END = RINGS[ZONES.index('classic')]
-SHARP_BORDERS = {b: 2.0 for b in RINGS if b >= FAR_LANDS_END}  # from the Far Lands' end: every ring cut off sheer
+SHARP_BORDERS = {b: 2.0 for b in RINGS if b >= FAR_LANDS_START}  # from the Far Lands on: sheer cuts, 90 degrees
 # the borders are not perfect circles: a slow noise moves them in and out by up to ~this many blocks (corrupted)
 BORDER_WARP = 40.0
 assert len(RINGS) == len(ZONES) - 1
@@ -318,10 +318,13 @@ GREAT_SEA_BIOMES = ['minecraft:deep_frozen_ocean', 'minecraft:deep_cold_ocean', 
 def great_sea_terrain():
     g = 'great_sea'
     floor = add(GREAT_SEA_FLOOR, mul(noise(new_noise(g, 'sea_floor', -6, (1.0, 0.5)), 1.0, 0.0), 12.0))
-    # few, round islands: the rare tops of a smooth noise, domes rising gently from the floor to a few blocks above
-    # the water
-    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -6, (1.0,)), 1.0, 0.0), 0.56))
-    island = mn(SEA_LEVEL + 4.0, add(GREAT_SEA_FLOOR, mul(peaks, 1200.0)))
+    # small round islands, only along the middle of the ring and far apart (about one in 2,000 blocks): the highest
+    # tops of a slow, smooth noise rise as gentle domes from the floor to a few blocks above the water - sand, a bit
+    # of grass, now and then a tree (the plugin)
+    middle = (RINGS[2] + RINGS[3]) / 2
+    along = clamp01(mul(sub(250.0, absf(sub(distance(), middle))), 1.0 / 100))
+    peaks = mul(mx(0.0, sub(noise(new_noise(g, 'islands', -8, (1.0,)), 1.0, 0.0), 0.72)), along)
+    island = mn(SEA_LEVEL + 3.0, add(GREAT_SEA_FLOOR, mul(peaks, 2600.0)))
     put(df_file(g, 'height'), {'type': 'minecraft:cache', 'input': mx(floor, island)})
     return mul(sub(df(g, 'height'), y_value()), 0.02)
 
@@ -524,8 +527,7 @@ def far_biomes():
     silent = {}
     # the Far Lands: grass, flowers and a few trees on top; no ores, springs, lakes or caves
     far_lands = biome_copy('plains')
-    keep = (9, 10)  # vegetal decoration, top layer
-    far_lands['features'] = [step if i in keep else [] for i, step in enumerate(far_lands['features'])]
+    far_lands['features'] = [[] for _ in far_lands['features']]  # no plants or trees (and no structures: ours)
     far_lands['carvers'] = []
     put(f'data/{NS}/worldgen/biome/far_lands.json', far_lands)
     put(f'data/{NS}/worldgen/biome/flowery_plains.json', far_copy(

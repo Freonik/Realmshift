@@ -512,8 +512,8 @@
           17025.0,
           21975.0,
           22025.0,
-          26975.0,
-          27025.0
+          26999.0,
+          27001.0
         ],
         "functions": [
           {
@@ -1712,10 +1712,10 @@
                   "type": "minecraft:mul",
                   "left": {
                     "type": "minecraft:sub",
-                    "left": 27025.0,
+                    "left": 27001.0,
                     "right": "realmshift:zones/distance"
                   },
-                  "right": 0.02
+                  "right": 0.5
                 },
                 "min": 0.0,
                 "max": 1.0
@@ -1731,9 +1731,9 @@
                   "left": {
                     "type": "minecraft:sub",
                     "left": "realmshift:zones/distance",
-                    "right": 26975.0
+                    "right": 26999.0
                   },
-                  "right": 0.02
+                  "right": 0.5
                 },
                 "min": 0.0,
                 "max": 1.0

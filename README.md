@@ -11,7 +11,7 @@ From the spawn outwards, in every direction (distance from 0 0):
 | 0 | 10 000 | the normal world |
 | 10 000 | 15 000 | **The Amplified**: mountains up to the build limit and deep valleys |
 | 15 000 | 17 000 | the normal world |
-| 17 000 | 22 000 | north half (z < 0): **The Mist**, frozen land under a thick white fog, and it always snows; south half (z > 0): **The Great Sea**, an ocean about 90 blocks deep with only a few small round islands |
+| 17 000 | 22 000 | north half (z < 0): **The Mist**, frozen land under a thick white fog, and it always snows; south half (z > 0): **The Great Sea**, an ocean about 90 blocks deep; only along the middle of the ring, far apart, a small round island of sand and a bit of grass, rarely with a tree |
 | 22 000 | 27 000 | the normal world |
 | 27 000 | 37 000 | **The Far Lands**: a grassy shore, then the iconic wall: from the bottom of the world to the top, full of holes and ledges; no water, lava, ores, plants, trees or structures |
 | 37 000 | 42 000 | **The Flowery Plains** |

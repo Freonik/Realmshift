@@ -67,6 +67,7 @@ final class Drain extends BlockPopulator {
                 return; // no Underworld in this nether
             }
         } else {
+            islandTree(random, x0, z0, region);
             double nearest = Math.hypot(Math.max(0, Math.abs(x0 + 8) - 8), Math.max(0, Math.abs(z0 + 8) - 8));
             if (nearest < FAR_RINGS) {
                 return;
@@ -100,6 +101,29 @@ final class Drain extends BlockPopulator {
      * to the void, the Decay breaks into a grid that gets thinner outwards until only the void is left, and the
      * Furtherlands get their building.
      */
+    /** The Great Sea's islands (south half, along the middle of its ring): now and then a tree. */
+    private static void islandTree(Random random, int x0, int z0, LimitedRegion region) {
+        double d = Math.hypot(x0 + 8, z0 + 8);
+        double middle = Zones.START.get("great_sea") + 2500;
+        if (z0 < 0 || Math.abs(d - middle) > 400 || random.nextInt(4) != 0) {
+            return;
+        }
+        for (int i = 0; i < 6; i++) {
+            int x = x0 + 3 + random.nextInt(10);
+            int z = z0 + 3 + random.nextInt(10);
+            for (int y = 70; y >= 64; y--) {
+                Material m = region.getType(x, y, z);
+                if (m == Material.GRASS_BLOCK) {
+                    region.generateTree(new Location(null, x, y + 1, z), random, TreeType.TREE);
+                    return;
+                }
+                if (!m.isAir()) {
+                    break;
+                }
+            }
+        }
+    }
+
     private static void farRings(WorldInfo info, int chunkX, int chunkZ, LimitedRegion region) {
         int x0 = chunkX << 4;
         int z0 = chunkZ << 4;

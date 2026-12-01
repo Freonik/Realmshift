@@ -154,12 +154,15 @@ else
   [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
   # the Great Sea, a bigger piece: deep water, only small sandy islands
   preview overworld 160 0 19500
-  [ "$(r great_sea water)" -ge 93 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
+  [ "$(r great_sea water)" -ge 95 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
   [ "$(r great_sea max)" -le 70 ] || fail "the Great Sea has high islands (max $(r great_sea max))"
   echo "GREAT SEA: $(grep -o 'Preview of overworld at 0 19500 written: .*' "$LOG" | tail -1)"
-  cmd "execute in minecraft:overworld run forceload add -40 19460 40 19540"
+  cmd "execute in minecraft:overworld run forceload add -64 19436 64 19564"
   sleep 5
-  cmd "execute in minecraft:overworld positioned 0 0 19500 if block ~ ~ ~ minecraft:water if block ~40 0 ~40 minecraft:water if block ~-40 0 ~-40 minecraft:water run say DEEP_SEA_OK"
+  for o in "0 0" "60 60" "-60 -60" "60 -60" "-60 60"; do
+    read -r ox oz <<< "$o"
+    cmd "execute in minecraft:overworld if block $ox 0 $((19500 + oz)) minecraft:water run say DEEP_SEA_OK"
+  done
   wait_for 'DEEP_SEA_OK' 30 || fail "the Great Sea isn't deep (no water at y 0)"
   [ "$(r classic max)" -ge 300 ] || fail "the Far Lands wall doesn't reach the top (max $(r classic max))"
   [ "$(r wavy_lands max)" -ge 200 ] || fail "the Wavy Lands have no waves up high (max $(r wavy_lands max))"
