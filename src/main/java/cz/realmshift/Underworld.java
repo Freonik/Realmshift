@@ -216,7 +216,7 @@ final class Underworld implements Listener {
         Location l = e.getLocation();
         if (!animalsOff || e.getEntity().getSpawnCategory() != SpawnCategory.ANIMAL
                 || l.getWorld().getEnvironment() != World.Environment.NORMAL
-                || Math.hypot(l.getX(), l.getZ()) < Zones.START.get("classic")) {
+                || Zones.distance(l.getX(), l.getZ()) < Zones.START.get("classic")) {
             return;
         }
         switch (e.getSpawnReason()) {

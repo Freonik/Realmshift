@@ -42,9 +42,19 @@ final class Zones {
         return !zone.equals("decay") && !zone.equals("furtherlands") && !zone.equals("voidlands");
     }
 
+    /** Up to the middle of the vanilla ring before the Far Lands the rings are circles; from there on squares, like
+     * the original Far Lands (whose walls are straight lines at x and z = 12,550,821). */
+    static final int SQUARE_FROM = 24500;
+
+    /** How far x z is in the rings' terms: the distance from 0,0 inside, the bigger of |x| and |z| outside. */
+    static double distance(double x, double z) {
+        double d = Math.hypot(x, z);
+        return d < SQUARE_FROM ? d : Math.max(SQUARE_FROM, Math.max(Math.abs(x), Math.abs(z)));
+    }
+
     /** The zone at x z, or "vanilla". */
     static String at(double x, double z) {
-        double d = Math.hypot(x, z);
+        double d = distance(x, z);
         for (int[] v : VANILLA) {
             if (d >= v[0] && d < v[1]) {
                 return "vanilla";

@@ -25,7 +25,7 @@ final class Drain extends BlockPopulator {
     /** Below this y the overworld's generator puts lava instead of air. */
     private static final int OVERWORLD_LAVA_TOP = -54;
     /** From the Far Lands outwards there is no lava at the bottom (minus a margin). */
-    private static final double FAR_RINGS = Zones.START.get("classic") - 100; // (the borders wobble by ~40)
+    private static final double FAR_RINGS = Zones.START.get("classic") - 100;
     private static final NamespacedKey CHUNKS = new NamespacedKey("realmshift", "chunks");
     private static final NamespacedKey DECAY = new NamespacedKey("realmshift", "decay");
     private static final NamespacedKey FURTHERLANDS = new NamespacedKey("realmshift", "furtherlands");
@@ -73,7 +73,7 @@ final class Drain extends BlockPopulator {
             }
         } else {
             islandTree(random, x0, z0, region);
-            double nearest = Math.hypot(Math.max(0, Math.abs(x0 + 8) - 8), Math.max(0, Math.abs(z0 + 8) - 8));
+            double nearest = Zones.distance(Math.max(0, Math.abs(x0 + 8) - 8), Math.max(0, Math.abs(z0 + 8) - 8));
             if (nearest < FAR_RINGS) {
                 return;
             }
@@ -141,7 +141,7 @@ final class Drain extends BlockPopulator {
                 clear(region, x0, z0, minY, maxY, (x, z) -> true);
             }
         } else if (biome.equals(DECAY)) {
-            double d = Math.hypot(x0 + 8, z0 + 8);
+            double d = Zones.distance(x0 + 8, z0 + 8);
             double start = Zones.START.get("decay");
             decay(region, chunkX, chunkZ, minY, maxY, Math.min(1, Math.max(0, (d - start) / Zones.DECAY)),
                     new Random(chunkX * 341873128712L + chunkZ * 132897987541L));

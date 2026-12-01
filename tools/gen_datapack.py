@@ -303,6 +303,7 @@ FAR_LANDS_END = RINGS[ZONES.index('classic')]
 SHARP_BORDERS = {b: 2.0 for b in RINGS if b >= FAR_LANDS_START}  # from the Far Lands on: sheer cuts, 90 degrees
 # the borders are not perfect circles: a slow noise moves them in and out by up to ~this many blocks (corrupted)
 BORDER_WARP = 40.0
+SQUARE_FROM = 24500  # from here on (the middle of the vanilla ring before the Far Lands) the rings are squares
 assert len(RINGS) == len(ZONES) - 1
 
 # How the biome source tells the rings apart: every ring with biomes of its own has a temperature outside the
@@ -342,16 +343,19 @@ def great_sea_terrain():
 
 def distance():
     """The distance from 0,0 in blocks (the zones are rings around the centre), moved in and out a little by a slow
-    noise so the borders between the rings wobble - up to the Far Lands, whose wall and every border after it are
-    straight (the wobble fades out before them); cached per column."""
+    noise so the borders between the rings wobble - up to the Far Lands: from SQUARE_FROM on the rings are squares
+    with straight sides (the bigger of |x| and |z|), like the original Far Lands; cached per column."""
     path = f'data/{NS}/worldgen/density_function/zones/distance.json'
     if path not in files:
         warp = new_noise('zones', 'border_warp', -7, (1.0, 0.5))
         exact = {'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
                  'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [0, 0, 0]}}
-        fade = clamp01(mul(sub(FAR_LANDS_START - 300.0, exact), 1.0 / 1000))
-        put(path, {'type': 'minecraft:cache', 'input': add(exact, mul(mul(noise(warp, 1.0, 0.0), fade),
-                                                                       BORDER_WARP * 2))})
+        fade = clamp01(mul(sub(SQUARE_FROM - 500.0, exact), 1.0 / 1000))
+        wobbly = add(exact, mul(mul(noise(warp, 1.0, 0.0), fade), BORDER_WARP * 2))
+        # from the middle of the vanilla ring before the Far Lands on: squares (the bigger of |x| and |z|), so the
+        # Far Lands and every ring after them have straight walls along x and z, like the original
+        square = mx(SQUARE_FROM, mx(absf(coordinate('x')), absf(coordinate('z'))))
+        put(path, {'type': 'minecraft:cache', 'input': range_choice(exact, 0.0, SQUARE_FROM, wobbly, square)})
     return f'{NS}:zones/distance'
 
 
@@ -399,14 +403,14 @@ def coordinate(axis):
             'to_coordinate': 1000000, 'to_value': 1000000.0}
 
 
-def far_lands_wall(g, name='far_lands', bias=0.0, top=318):
+def far_lands_wall(g, name='far_lands', bias=0.04, top=318):
     """The real Far Lands: a wall of stone from the bottom to the top of the world, full of holes and ledges, that runs on and on
     outwards. Like in old Minecraft, its pattern only changes across the way out and up, never along it: where x is
     the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
     n = new_noise(g, name, -4, (1.0, 0.8, 0.6, 0.4))
 
     def stretched(across, along):
-        # sized after a re-run of Beta 1.7.3's terrain generator at the edge: about half hole, half stone; holes
+        # sized after a re-run of Beta 1.7.3's terrain generator at the edge (a little more stone: ~60:40); holes
         # some 6-12 blocks wide and 1.5-2 times as tall, rough, with the straight edges the 4x8 cells give them
         return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 1.0, 'shift_x': mul(across, 3.4),
                 'shift_z': mul(along, FAR_LANDS_STRETCH)}
@@ -446,7 +450,7 @@ def far_terrain(g):
     isl_n = new_noise(g, 'islands', -6)
     named('floating', mn(sub(noise(isl_n, 1.0, 2.5), 0.32), band(-50, 300, 10)))
     # the Sand Far Lands: Far Lands of sand and sandstone
-    named('sand', far_lands_wall(g, 'sand_far_lands', 0.0, 260))
+    named('sand', far_lands_wall(g, 'sand_far_lands', 0.04, 260))
     # the Chunks: land down to the bottom of the world; the plugin takes whole chunks out (Drain.java)
     named('chunks', heightmap(g, 'chunk_ground', 70, 10, -6))
     fa = new_noise(g, 'fiber_a', -5, (1.0,))

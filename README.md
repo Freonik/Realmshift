@@ -4,7 +4,7 @@ A Paper 26.3 plugin that changes the normal worlds of a server. Players don't ne
 
 ## The overworld corrupts
 
-From the spawn outwards, in every direction (distance from 0 0):
+From the spawn outwards, in every direction. Up to the Mist and the Great Sea the rings are circles (distance from 0 0); from the Far Lands on they are squares with straight walls, like the original Far Lands (the bigger of |x| and |z| counts, so in the corners they lie further out):
 
 | From | To | |
 |---|---|---|

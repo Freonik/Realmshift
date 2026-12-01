@@ -187,6 +187,9 @@ else
   preview overworld 64 43000 0
   [ "$(st overworld 43000 0 max)" -ge 300 ] || fail "no Far Lands between the Flowery and the Red Plains (max $(st overworld 43000 0 max))"
   check_biome minecraft:overworld 43000 100 0 realmshift:far_lands gap_far_lands || fail "no Far Lands biome at 43000"
+  # from the Far Lands on the rings are squares: Far Lands on the diagonal at 27,500 x and z, vanilla at 20,000
+  check_biome minecraft:overworld 27500 100 27500 realmshift:far_lands square_far_lands || fail "the Far Lands aren't a square (none at 27500 27500)"
+  check_biome minecraft:overworld 20000 70 20000 '#minecraft:is_overworld' square_vanilla || fail "not vanilla at 20000 20000"
   # no shore: the wall stands right at the Far Lands' border
   preview overworld 32 27100 0
   [ "$(st overworld 27100 0 max)" -ge 300 ] || fail "the Far Lands wall doesn't rise right at 27000 (max $(st overworld 27100 0 max))"
