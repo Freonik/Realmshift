@@ -13,7 +13,7 @@ From the spawn outwards, in every direction (distance from 0 0):
 | 15 000 | 17 000 | the normal world |
 | 17 000 | 22 000 | north half (z < 0): **The Mist**, frozen land under a thick white fog, and it always snows; south half (z > 0): **The Great Sea**, an ocean about 90 blocks deep with only a few small round islands |
 | 22 000 | 27 000 | the normal world |
-| 27 000 | 37 000 | **The Far Lands**: a grassy shore, then the iconic wall: from the bottom of the world to the top, full of holes and ledges; no water, lava or ores |
+| 27 000 | 37 000 | **The Far Lands**: a grassy shore, then the iconic wall: from the bottom of the world to the top, full of holes and ledges; no water, lava, ores, plants, trees or structures |
 | 37 000 | 42 000 | **The Flowery Plains** |
 | 42 000 | 47 000 | **The Red Plains**: red grass and red trees |
 | 47 000 | 52 000 | **The Wavy Lands**: waves of grass and dirt from the top of the world down to the void |
