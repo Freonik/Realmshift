@@ -54,7 +54,7 @@
             "to_coordinate": 1000000,
             "to_value": 1000000.0
           },
-          "right": 0.2
+          "right": 0.0
         }
       },
       "when_out_of_range": {
@@ -80,11 +80,11 @@
             "to_coordinate": 1000000,
             "to_value": 1000000.0
           },
-          "right": 0.2
+          "right": 0.0
         }
       }
     },
-    "right": -0.02
+    "right": 0.14
   },
   "right": {
     "type": "minecraft:gradient",

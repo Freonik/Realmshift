@@ -298,7 +298,7 @@ for _prev, _z in zip(ZONES[6:], ZONES[7:]):
 TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
 FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
-FAR_LANDS_STRETCH = 0.2  # how much slower the Far Lands change on the way out than across it
+FAR_LANDS_STRETCH = 0.0  # the Far Lands never change on the way out (like the original): every hole runs through
 FAR_LANDS_END = RINGS[ZONES.index('classic')]
 SHARP_BORDERS = {b: 2.0 for b in RINGS if b >= FAR_LANDS_START}  # from the Far Lands on: sheer cuts, 90 degrees
 # the borders are not perfect circles: a slow noise moves them in and out by up to ~this many blocks (corrupted)
@@ -396,15 +396,14 @@ def coordinate(axis):
             'to_coordinate': 1000000, 'to_value': 1000000.0}
 
 
-def far_lands_wall(g, name='far_lands', bias=-0.02, top=318):
+def far_lands_wall(g, name='far_lands', bias=0.14, top=318):
     """The real Far Lands: a wall of stone from the bottom to the top of the world, full of holes and ledges, that runs on and on
     outwards. Like in old Minecraft, its pattern only changes across the way out and up, never along it: where x is
     the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
     n = new_noise(g, name, -4, (1.0, 0.6, 0.3, 0.15))
 
     def stretched(across, along):
-        # (the pattern changes slowly on the way out too, so the holes end after a few dozen blocks instead of
-        # running on as tunnels forever)
+        # (more stone than holes, so the holes stay apart instead of merging into wide open spaces)
         return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 0.45, 'shift_x': across,
                 'shift_z': mul(along, FAR_LANDS_STRETCH)}
     x, z = coordinate('x'), coordinate('z')
