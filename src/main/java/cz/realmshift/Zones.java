@@ -10,25 +10,40 @@ import java.util.Map;
  */
 final class Zones {
 
-    /** zone id -> distance where it starts (the vanilla world is everything closer than the first one). */
+    /** zone id -> distance where it starts. The Mist and the Great Sea share their ring: north and south half. */
     static final Map<String, Integer> START = new LinkedHashMap<>();
+    /** where the vanilla terrain comes back: start -> end */
+    private static final int[][] VANILLA = {{15000, 17000}, {22000, 27000}};
 
     static {
-        String[] zones = {"amplified", "mist", "great_sea", "classic", "flowery_plains", "red_plains", "wavy_lands",
-                "midnight_forest", "rainbow_forest", "ravager_desert", "spikes", "floating", "sand", "chunks", "fabric",
-                "decay", "furtherlands", "voidlands"};
-        for (int k = 0; k < zones.length; k++) {
-            START.put(zones[k], 75000 + 5000 * k);
+        START.put("amplified", 10000);
+        START.put("mist", 17000);
+        START.put("great_sea", 17000);
+        START.put("classic", 27000);
+        String[] far = {"flowery_plains", "red_plains", "wavy_lands", "midnight_forest", "rainbow_forest",
+                "ravager_desert", "spikes", "floating", "sand", "chunks", "fabric", "decay", "furtherlands",
+                "voidlands"};
+        for (int k = 0; k < far.length; k++) {
+            START.put(far[k], 37000 + 5000 * k);
         }
     }
 
-    /** The zone at a distance from 0,0, or "vanilla". */
-    static String at(double distance) {
+    /** The zone at x z, or "vanilla". */
+    static String at(double x, double z) {
+        double d = Math.hypot(x, z);
+        for (int[] v : VANILLA) {
+            if (d >= v[0] && d < v[1]) {
+                return "vanilla";
+            }
+        }
         String zone = "vanilla";
         for (Map.Entry<String, Integer> e : START.entrySet()) {
-            if (distance >= e.getValue()) {
+            if (d >= e.getValue()) {
                 zone = e.getKey();
             }
+        }
+        if (zone.equals("mist") || zone.equals("great_sea")) {
+            return z < 0 ? "mist" : "great_sea";
         }
         return zone;
     }

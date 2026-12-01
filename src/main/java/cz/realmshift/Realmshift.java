@@ -121,9 +121,8 @@ public final class Realmshift extends JavaPlugin implements Listener {
                 .then(Commands.literal("zone").executes(ctx -> {
                     Location l = ctx.getSource().getLocation();
                     String zone = Underworld.isUnderworld(l) ? "underworld"
-                            : Math.hypot(l.getX(), l.getZ()) >= Zones.START.get("amplified")
-                            && l.getWorld().getEnvironment() == World.Environment.NORMAL
-                            ? Zones.at(Math.hypot(l.getX(), l.getZ())) : "vanilla";
+                            : l.getWorld().getEnvironment() == World.Environment.NORMAL
+                            ? Zones.at(l.getX(), l.getZ()) : "vanilla";
                     send(ctx.getSource().getSender(), "zone", Placeholder.unparsed("zone", Zones.name(zone)),
                             Placeholder.unparsed("distance", String.valueOf((long) Math.hypot(l.getX(), l.getZ()))));
                     return Command.SINGLE_SUCCESS;
@@ -201,15 +200,16 @@ public final class Realmshift extends JavaPlugin implements Listener {
             return Command.SINGLE_SUCCESS;
         }
         World world = Bukkit.getWorlds().getFirst();
-        int x = start + 300;
-        int z = 0;
+        // east of 0 0; the Mist lies north, the Great Sea south
+        int x = zone.equals("mist") || zone.equals("great_sea") ? 0 : start + 300;
+        int z = zone.equals("mist") ? -(start + 300) : zone.equals("great_sea") ? start + 300 : 0;
         world.getChunkAtAsync(x >> 4, z >> 4, true).thenAccept(chunk -> {
             int y = world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
             Location to = new Location(world, x + 0.5, y <= world.getMinHeight() ? 120 : y + 1, z + 0.5);
             p.teleportAsync(to, PlayerTeleportEvent.TeleportCause.COMMAND).thenAccept(ok -> {
                 if (ok) {
                     send(p, "zone", Placeholder.unparsed("zone", Zones.name(zone)),
-                            Placeholder.unparsed("distance", String.valueOf(x)));
+                            Placeholder.unparsed("distance", String.valueOf((long) Math.hypot(x, z))));
                 }
             });
         });

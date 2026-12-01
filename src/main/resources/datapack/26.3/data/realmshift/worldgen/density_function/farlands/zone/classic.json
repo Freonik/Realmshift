@@ -2,7 +2,7 @@
   "type": "minecraft:interval_select",
   "input": "realmshift:zones/distance",
   "thresholds": [
-    90400
+    27400
   ],
   "functions": [
     {

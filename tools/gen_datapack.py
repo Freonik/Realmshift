@@ -8,9 +8,9 @@ Usage: python3 tools/gen_datapack.py <vanilla-data-dir>
 
 The pack changes the normal worlds instead of adding new ones:
 
-The overworld stays vanilla up to 75,000 blocks from 0,0. Behind that it corrupts, ring after ring: the Amplified,
-the Mist, the Great Sea, the classic Far Lands, then the strange lands (Flowery Plains, Red Plains, ...) and
-finally the Void from 92,500 on. Neighbouring rings blend into each other over 50 blocks.
+The overworld stays vanilla up to 10,000 blocks from 0,0. Then the Amplified, vanilla again, the Mist (north half) and
+the Great Sea (south half), vanilla again, the Far Lands, the strange lands (Flowery Plains, Red Plains, ...) and
+finally the Void from 102,000 on. Neighbouring rings blend into each other over 50 blocks.
 
 The Nether gets the Underworld below its bedrock floor: the world goes down to y -128 and under the nether's floor
 (y 0-4) lie the deepslate caverns of the Underworld, down to a second bedrock floor.
@@ -278,10 +278,14 @@ def clamp01(x):
 # ends. The Void goes on forever.
 FAR = ['flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'rainbow_forest', 'ravager_desert',
        'spikes', 'floating', 'sand', 'chunks', 'fabric', 'decay', 'furtherlands', 'voidlands']
-ZONES = ['vanilla', 'amplified', 'mist', 'great_sea', 'classic'] + FAR
-CORRUPTION_START = 75000
+# From the spawn outwards: vanilla up to 10,000, the Amplified (5,000), vanilla again (2,000), the Mist in the north
+# half and the Great Sea in the south half (5,000), vanilla again (5,000), the Far Lands (10,000), then the far rings,
+# 5,000 each, and the Void.
+ZONES = ['vanilla', 'amplified', 'vanilla_2', 'split', 'vanilla_3', 'classic'] + FAR
+VANILLA_ZONES = ('vanilla', 'vanilla_2', 'vanilla_3')
+CORRUPTION_START = 10000
 RING_WIDTH = 5000
-RINGS = [CORRUPTION_START + RING_WIDTH * k for k in range(len(ZONES) - 1)]
+RINGS = [10000, 15000, 17000, 22000, 27000, 37000] + [37000 + RING_WIDTH * (k + 1) for k in range(len(FAR) - 1)]
 TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
 FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
@@ -601,7 +605,7 @@ def vanilla_biome_parameters(dimension):
 # ---------------------------------------------------------------- the overworld
 
 def overworld():
-    """The vanilla overworld, corrupting ring by ring from 75,000 blocks on."""
+    """The vanilla overworld, corrupting ring by ring from 10,000 blocks on."""
     vanilla = vload('worldgen', 'noise_settings', 'overworld.json')
     vr = vanilla['noise_router']
     v_final = without_beardifier(vload('worldgen', 'density_function', 'overworld', 'final_density.json'))
@@ -622,60 +626,93 @@ def overworld():
         return without_beardifier(files[df_file(c, 'overworld_amplified/final_density' if c == 'amplified'
                                                 else 'overworld/final_density')])
 
-    terrain = {'amplified': final('amplified'), 'mist': final('mist'), 'great_sea': great_sea_terrain()}
+    z_axis = coordinate('z')
+    big = 1000000.0
+
+    def by_side(north, south):
+        """The Mist's value in the north half (z < 0), the Great Sea's in the south half."""
+        return range_choice(z_axis, -big, 0.0, north, south)
+
+    side = clamp01(mul(add(z_axis, TRANSITION / 2), 1.0 / TRANSITION))  # 0 north .. 1 south, over 50 blocks
+    terrain = {'amplified': final('amplified'),
+               'split': add(mul(final('mist'), sub(1.0, side)), mul(great_sea_terrain(), side))}
     terrain.update(far_terrain('farlands'))
 
-    # the corrupted terrain, interpolated as a whole; within the vanilla terrain it is a constant and costs nothing
-    corrupted = zone_blend(RINGS[1:], [terrain[z] for z in ZONES[1:]])
-    corrupted = {'type': 'minecraft:interval_select', 'input': distance(),
-                 'thresholds': [CORRUPTION_START - 100], 'functions': [0.0, corrupted]}
-    put(f'data/{NS}/worldgen/density_function/zones/corrupted.json', interp(corrupted))
-    final_density = add(zone_blend(RINGS[:1], [v_final, f'{NS}:zones/corrupted']), BEARDIFIER)
+    # The corrupted terrain, interpolated as a whole: where the terrain is vanilla it is a constant and costs nothing.
+    # Next to a vanilla ring it already is the corrupted ring's terrain, so the two can blend across the border.
+    thresholds, parts = [], [0.0]
+    for k, border in enumerate(RINGS):
+        a, b = ZONES[k], ZONES[k + 1]
+        fa = None if a in VANILLA_ZONES else terrain[a]
+        fb = None if b in VANILLA_ZONES else terrain[b]
+        if fa is None:
+            thresholds.append(border - TRANSITION)
+            parts.append(fb)
+        elif fb is None:
+            thresholds.append(border + TRANSITION)
+            parts.append(0.0)
+        else:
+            half = SHARP_BORDERS.get(border, TRANSITION) / 2
+            start = border - half
+            t = clamp01(mul(sub(distance(), start), 1.0 / (2 * half)))
+            rest = clamp01(mul(sub(start + 2 * half, distance()), 1.0 / (2 * half)))
+            thresholds += [start, border + half]
+            parts += [add(mul(fa, rest), mul(fb, t)), fb]
+    put(f'data/{NS}/worldgen/density_function/zones/corrupted.json',
+        interp({'type': 'minecraft:interval_select', 'input': distance(), 'thresholds': thresholds,
+                'functions': parts}))
+    corrupted = f'{NS}:zones/corrupted'
+    kind_borders = [border for k, border in enumerate(RINGS)
+                    if (ZONES[k] in VANILLA_ZONES) != (ZONES[k + 1] in VANILLA_ZONES)]
+    kinds = [v_final if (i % 2 == 0) else corrupted for i in range(len(kind_borders) + 1)]
+    final_density = add(zone_blend(kind_borders, kinds), BEARDIFIER)
 
-    def router(key, mist_value=None, far_value=0.0):
-        """The router function for each ring: vanilla, the copies', then constants for the far rings."""
-        values = [vr[key]]
-        for z in ('amplified', 'mist', 'great_sea', 'classic'):
-            if z == 'classic':  # like the rings behind: its own biome, picked by temperature alone
-                values.append(far_value(z) if callable(far_value) else far_value)
-            elif z == 'mist' and mist_value is not None:
-                values.append(mist_value)
-            elif z == 'great_sea' and key in GREAT_SEA_ROUTER:
-                values.append(GREAT_SEA_ROUTER[key])
+    def zone_value(z, key):
+        """One router function's value in one ring."""
+        if z in VANILLA_ZONES or z == 'amplified':
+            v = vr[key] if z in VANILLA_ZONES else copies['amplified']['noise_router'][key]
+            return clamp(v, -1.0, 1.0) if key == 'temperature' else v
+        if z == 'split':
+            north = {'temperature': MIST_TEMPERATURE, 'ridges': 0.0, 'depth': 0.0}.get(
+                key, copies['mist']['noise_router'][key])
+            if key == 'temperature':
+                south = clamp(copies['great_sea']['noise_router'][key], -1.0, 0.5)  # no warm oceans (not deep)
             else:
-                values.append(copies[z]['noise_router'][key])
-        if key == 'temperature':
-            values = [v if isinstance(v, (float, int)) else clamp(v, -1.0, 1.0) for v in values]
-            values[3] = clamp(copies['great_sea']['noise_router'][key], -1.0, 0.5)  # no warm oceans (not deep)
-        return zone_select(RINGS, values + [far_value(z) if callable(far_value) else far_value for z in FAR])
+                south = GREAT_SEA_ROUTER.get(key, copies['great_sea']['noise_router'][key])
+            return by_side(north, south)
+        # the Far Lands and the rings behind: their own biome each, picked by temperature alone
+        return FAR_TEMPERATURE[z] if key == 'temperature' else 0.0
 
-    def preliminary(c):
-        return f'{NS}:great_sea/height' if c == 'great_sea' else copies[c]['aquifers']['surface_level']
+    def router(key):
+        return zone_select(RINGS, [zone_value(z, key) for z in ZONES])
+
+    def surface_of(z, far):
+        if z in VANILLA_ZONES:
+            return vanilla['aquifers']['surface_level']
+        if z == 'amplified':
+            return copies['amplified']['aquifers']['surface_level']
+        if z == 'split':
+            return by_side(copies['mist']['aquifers']['surface_level'], f'{NS}:great_sea/height')
+        return far
 
     s = copy.deepcopy(vanilla)
     r = s['noise_router']
     r['final_density'] = final_density
-    r['temperature'] = router('temperature', MIST_TEMPERATURE, lambda z: FAR_TEMPERATURE[z])
-    r['vegetation'] = router('vegetation')
-    r['continents'] = router('continents')
-    r['erosion'] = router('erosion')
-    r['ridges'] = router('ridges', 0.0)
-    r['depth'] = router('depth', 0.0)
-    surface = zone_select(RINGS, [vanilla['aquifers']['surface_level']] + [preliminary(c) for c in
-                                                                           ('amplified', 'mist', 'great_sea')]
-                          + [-64.0] * (1 + len(FAR)))  # from the Far Lands on: every ledge and island gets its surface
+    for key in ('temperature', 'vegetation', 'continents', 'erosion', 'ridges', 'depth'):
+        r[key] = router(key)
     assert vr['chunk_surface_level'] == 'minecraft:overworld/chunk_surface_level'
-    r['chunk_surface_level'] = interp(surface, 16, 1)
-    # the far rings stay dry: their aquifers are never flooded and lie under a surface far above them, so no sea
+    # (from the Far Lands on: every ledge and island gets its surface)
+    r['chunk_surface_level'] = interp(zone_select(RINGS, [surface_of(z, -64.0) for z in ZONES]), 16, 1)
+    # The far rings stay dry: their aquifers are never flooded and lie under a surface far above them, so no sea
     # fills the void below y 63 (the sea level is the same everywhere in a world). Below y -54 the generator puts
-    # lava into every open space; the plugin takes it out of the far rings (Drain.java)
+    # lava into every open space; the plugin takes it out of the far rings (Drain.java). The Great Sea is flooded
+    # everywhere below the sea level, so its deep water has no dry pockets.
     aq = s['aquifers']
-    # (the Great Sea is flooded everywhere below the sea level, so its deep water has no dry pockets)
-    floods = [aq['fluid_level_floodedness']] * 5
-    floods[3] = 1.0
-    floods[4] = -1.0  # the Far Lands are dry: no water and no lava
-    aq['fluid_level_floodedness'] = zone_select(RINGS, floods + [-1.0] * len(FAR))
-    aq['surface_level'] = zone_select(RINGS, surface['functions'][:4] + [1000.0] * (1 + len(FAR)))
+    flood = aq['fluid_level_floodedness']
+    aq['fluid_level_floodedness'] = zone_select(RINGS, [
+        flood if z in VANILLA_ZONES or z == 'amplified' else by_side(flood, 1.0) if z == 'split' else -1.0
+        for z in ZONES])
+    aq['surface_level'] = zone_select(RINGS, [surface_of(z, 1000.0) for z in ZONES])
     s['material_rule'] = f'{NS}:overworld'
     put('data/minecraft/worldgen/noise_settings/overworld.json', s)
 
