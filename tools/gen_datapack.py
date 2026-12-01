@@ -444,7 +444,7 @@ def far_terrain(g):
     isl_n = new_noise(g, 'islands', -6)
     named('floating', mn(sub(noise(isl_n, 1.0, 2.5), 0.32), band(-50, 300, 10)))
     # the Sand Far Lands: Far Lands of sand and sandstone
-    named('sand', far_lands_wall(g, 'sand_far_lands', 0.0, 260))
+    named('sand', far_lands_wall(g, 'sand_far_lands', 0.14, 260))
     # the Chunks: land down to the bottom of the world; the plugin takes whole chunks out (Drain.java)
     named('chunks', heightmap(g, 'chunk_ground', 70, 10, -6))
     fa = new_noise(g, 'fiber_a', -5, (1.0,))
