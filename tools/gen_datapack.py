@@ -290,7 +290,7 @@ TRANSITION = 50.0
 FAR_LANDS_START = RINGS[ZONES.index('classic') - 1]
 FAR_LANDS_SHORE = 400  # a strip of land before the wall rises
 FAR_LANDS_END = RINGS[ZONES.index('classic')]
-SHARP_BORDERS = {FAR_LANDS_END: 2.0}  # the Far Lands end cut off sheer
+SHARP_BORDERS = {b: 2.0 for b in RINGS if b >= FAR_LANDS_END}  # from the Far Lands' end: every ring cut off sheer
 # the borders are not perfect circles: a slow noise moves them in and out by up to ~this many blocks (corrupted)
 BORDER_WARP = 40.0
 assert len(RINGS) == len(ZONES) - 1
@@ -320,7 +320,7 @@ def great_sea_terrain():
     floor = add(GREAT_SEA_FLOOR, mul(noise(new_noise(g, 'sea_floor', -6, (1.0, 0.5)), 1.0, 0.0), 12.0))
     # few, round islands: the rare tops of a smooth noise, domes rising gently from the floor to a few blocks above
     # the water
-    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -6, (1.0,)), 1.0, 0.0), 0.5))
+    peaks = mx(0.0, sub(noise(new_noise(g, 'islands', -6, (1.0,)), 1.0, 0.0), 0.56))
     island = mn(SEA_LEVEL + 4.0, add(GREAT_SEA_FLOOR, mul(peaks, 1200.0)))
     put(df_file(g, 'height'), {'type': 'minecraft:cache', 'input': mx(floor, island)})
     return mul(sub(df(g, 'height'), y_value()), 0.02)
@@ -370,7 +370,7 @@ def walls(g):
     pillars = new_noise(g, 'pillars', -4, (1.0, 0.4))
     ridge = mx(sub(0.05, absf(noise(walls_a, 1.0, 0.0))), sub(0.04, absf(noise(walls_b, 1.0, 0.0))))
     gated = range_choice(noise(region, 1.0, 0.0), -0.15, 1000000.0, ridge, -1.0)
-    shape = mx(gated, sub(noise(pillars, 1.0, 0.0), 0.5))
+    shape = mx(gated, sub(noise(pillars, 1.0, 0.0), 0.56))
     gaps = mul(0.9, mx(0.0, sub(noise(gaps_n, 0.35, 4.0), 0.18)))
     put(df_file(g, 'walls'), mn(sub(shape, gaps), gradient(270, 0.5, 310, -1.0)))
     return df(g, 'walls')

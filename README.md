@@ -29,7 +29,7 @@ From the spawn outwards, in every direction (distance from 0 0):
 | 97 000 | 102 000 | **The Furtherlands**: a building standing in the void |
 | 102 000 |  | **The Void**: forever |
 
-Neighbouring rings blend into each other over about 50 blocks, along borders that wobble (the Far Lands end cut off sheer). From the Far Lands outwards no animals spawn.
+Neighbouring rings blend into each other over about 50 blocks, along borders that wobble; from the end of the Far Lands on every ring is cut off sheer, straight down. From the Far Lands outwards no animals spawn.
 
 ## The Underworld
 

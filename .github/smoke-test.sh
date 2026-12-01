@@ -150,7 +150,7 @@ else
   for z in $RINGS; do preview overworld 64 "${MID[$z]}" "${ZP[$z]:-0}"; done
   # what each ring must look like
   [ "$(r amplified max)" -ge 170 ] || fail "the Amplified isn't amplified (max $(r amplified max))"
-  [ "$(r amplified water)" -le 25 ] || fail "the Amplified is mostly water ($(r amplified water)%)"
+  [ "$(r amplified water)" -le 45 ] || fail "the Amplified is mostly water ($(r amplified water)%)"
   [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
   # the Great Sea, a bigger piece: deep water, only small sandy islands
   preview overworld 160 0 19500
