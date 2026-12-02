@@ -76,6 +76,7 @@ These are server settings, not part of the plugin:
 | Command | What it does |
 |---|---|
 | `/realmshift zone` | Which ring you are in |
+| `/realmshift mobs` | The world's mob caps, the monsters and animals within 64 blocks, and how many natural spawns the area limit let through / stopped |
 | `/realmshift goto <ring>` | Takes you into a ring (east of 0 0) |
 | `/realmshift preview <overworld\|nether\|underworld> [radius] [x z]` | Renders a map and a side cut (around x z) into `plugins/Realmshift/previews/` |
 | `/realmshift lives <player> [n]` | Shows or sets a player's lives |

@@ -128,6 +128,20 @@ public final class Realmshift extends JavaPlugin implements Listener {
                             Placeholder.unparsed("distance", String.valueOf((long) Math.hypot(l.getX(), l.getZ()))));
                     return Command.SINGLE_SUCCESS;
                 }))
+                .then(Commands.literal("mobs").executes(ctx -> {
+                    // what the mob caps see here: the world's limits, what is around, what the area limit stopped
+                    Location l = ctx.getSource().getLocation();
+                    World w = l.getWorld();
+                    ctx.getSource().getSender().sendMessage(net.kyori.adventure.text.Component.text(
+                            "Mob caps in " + w.getName() + ": monsters " + w.getSpawnLimit(org.bukkit.entity.SpawnCategory.MONSTER)
+                                    + ", animals " + w.getSpawnLimit(org.bukkit.entity.SpawnCategory.ANIMAL)
+                                    + ". Within 64 blocks (any height): monsters "
+                                    + SmpRules.nearby(l, org.bukkit.entity.SpawnCategory.MONSTER, null)
+                                    + ", animals " + SmpRules.nearby(l, org.bukkit.entity.SpawnCategory.ANIMAL, null)
+                                    + ". Natural spawns since the start: " + smp.allowed + " let through, "
+                                    + smp.capped + " stopped by the area limit."));
+                    return Command.SINGLE_SUCCESS;
+                }))
                 .then(Commands.literal("goto").then(Commands.argument("zone", StringArgumentType.word())
                         .suggests(suggest(List.copyOf(Zones.START.keySet())))
                         .executes(this::gotoZone)))

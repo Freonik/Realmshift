@@ -338,13 +338,27 @@ final class SmpRules implements Listener {
         if (limit < 0) {
             return;
         }
-        int near = 0;
-        for (Entity e : event.getLocation().getWorld().getNearbyLivingEntities(event.getLocation(), 64)) {
-            if (e != event.getEntity() && e.getSpawnCategory() == category && ++near >= limit) {
-                event.setCancelled(true);
-                return;
+        // within 64 blocks across, at any height (the Far Lands are one tall wall of dark tunnels)
+        if (nearby(event.getLocation(), category, event.getEntity()) >= limit) {
+            event.setCancelled(true);
+            capped++;
+        } else {
+            allowed++;
+        }
+    }
+
+    /** natural spawns let through / stopped by the area limit since the start */
+    long allowed, capped;
+
+    /** How many living entities of that category are within 64 blocks across of l, at any height. */
+    static int nearby(Location l, SpawnCategory category, Entity except) {
+        int n = 0;
+        for (Entity e : l.getWorld().getNearbyLivingEntities(l, 64, 512)) {
+            if (e != except && e.getSpawnCategory() == category) {
+                n++;
             }
         }
+        return n;
     }
 
     private void applySpawnLimits(World w) {
