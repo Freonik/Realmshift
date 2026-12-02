@@ -311,28 +311,14 @@ final class SmpRules implements Listener {
      */
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onNaturalSpawn(CreatureSpawnEvent event) {
-        CreatureSpawnEvent.SpawnReason reason = event.getSpawnReason();
-        boolean generated = reason == CreatureSpawnEvent.SpawnReason.CHUNK_GEN;
-        if (reason != CreatureSpawnEvent.SpawnReason.NATURAL && !generated) {
-            return;
+        if (event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.NATURAL) {
+            return;  // (the animals new chunks come with are thinned out by the datapack's biomes)
         }
         ConfigurationSection c = cfg();
         if (!c.getBoolean("enabled", true)) {
             return;
         }
         SpawnCategory category = event.getEntity().getSpawnCategory();
-        if (generated) {
-            // most animals come with new chunks (the mob cap never sees them): only one chunk in N keeps its herd
-            int every = c.getInt("spawn-limits.animal-chunks", 8);
-            if (category != SpawnCategory.ANIMAL || every <= 1) {
-                return;
-            }
-            int cx = event.getLocation().getBlockX() >> 4, cz = event.getLocation().getBlockZ() >> 4;
-            if (Math.floorMod(cx * 73856093 ^ cz * 19349663, every) != 0) {
-                event.setCancelled(true);
-            }
-            return;  // (no counting around: this can run while the chunk is generated, off the main thread)
-        }
         int limit = category == SpawnCategory.MONSTER ? c.getInt("spawn-limits.monsters", 5)
                 : category == SpawnCategory.ANIMAL ? c.getInt("spawn-limits.animals", 2) : -1;
         if (limit < 0) {

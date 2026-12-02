@@ -1,6 +1,6 @@
 {
   "attributes": {
-    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.07,
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.007,
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},

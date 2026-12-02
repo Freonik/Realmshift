@@ -1109,6 +1109,40 @@ def sort_features(order):
 
 # ---------------------------------------------------------------- main
 
+# The far rings' biomes: no animals at all. Everywhere else in the overworld: a tenth of the herds new chunks
+# come with (the mob cap keeps the ones spawning later down to a few).
+FAR_BIOMES = ('far_lands', 'flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'rainbow_forest',
+              'ravager_desert', 'spikes', 'floating', 'sand', 'chunks', 'fabric', 'decay', 'furtherlands', 'voidlands')
+ANIMAL_HERDS = 0.1  # times vanilla's chance of a chunk coming with animals
+CREATURE_CHANCE = 'minecraft:gameplay/creature_world_gen_spawn_probability'
+NOT_OVERWORLD = ('nether_wastes', 'soul_sand_valley', 'crimson_forest', 'warped_forest', 'basalt_deltas',
+                 'the_end', 'end_highlands', 'end_midlands', 'small_end_islands', 'end_barrens', 'the_void')
+
+
+def fewer_animals():
+    def thin(b, factor):
+        a = b['attributes']
+        if factor == 0:
+            spawns = a.get('minecraft:gameplay/natural_mob_spawns')
+            if spawns:
+                spawns['argument']['spawns_by_category'].pop('creature', None)
+        a[CREATURE_CHANCE] = round(a.get(CREATURE_CHANCE, 0.1) * factor, 4)
+        return b
+    for path in list(files):
+        if path.startswith(f'data/{NS}/worldgen/biome/'):
+            name = path.rsplit('/', 1)[1][:-5]
+            if name in FAR_BIOMES:
+                thin(files[path], 0)
+            elif name.startswith('mist_'):
+                thin(files[path], ANIMAL_HERDS)
+    for f in sorted(os.listdir(os.path.join(VANILLA, 'worldgen', 'biome'))):
+        name = f[:-5]
+        if name not in NOT_OVERWORLD:
+            put(f'data/minecraft/worldgen/biome/{f}', thin(vload('worldgen', 'biome', f), ANIMAL_HERDS))
+    missing = set(FAR_BIOMES) - {p.rsplit('/', 1)[1][:-5] for p in files if p.startswith(f'data/{NS}/worldgen/biome/')}
+    assert not missing, f'no such biomes of ours: {missing}'
+
+
 def main():
     global VANILLA, V, PACK, files
     if len(sys.argv) != 2:
@@ -1124,6 +1158,7 @@ def main():
     files = {}
     overworld()
     nether()
+    fewer_animals()
     sort_features(feature_order())
     put('pack.mcmeta', {'pack': {'description': f'Realmshift: the corrupted rings and the Underworld ({V})',
                                  'pack_format': PACK[0], 'min_format': [PACK[0], PACK[1]],

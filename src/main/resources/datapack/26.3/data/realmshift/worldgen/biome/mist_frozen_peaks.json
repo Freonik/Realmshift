@@ -96,7 +96,8 @@
     "minecraft:visual/fog_start_distance": 0.0,
     "minecraft:visual/fog_end_distance": 44.0,
     "minecraft:visual/sky_fog_end_distance": 44.0,
-    "minecraft:visual/cloud_color": "#ccf2f4f6"
+    "minecraft:visual/cloud_color": "#ccf2f4f6",
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.01
   },
   "carvers": [
     "minecraft:cave",

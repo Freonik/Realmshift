@@ -18,22 +18,6 @@
               "weight": 10
             }
           ],
-          "creature": [
-            {
-              "type": "minecraft:rabbit",
-              "count": {
-                "type": "minecraft:uniform",
-                "max_inclusive": 3,
-                "min_inclusive": 2
-              },
-              "weight": 12
-            },
-            {
-              "type": "minecraft:camel",
-              "count": 1,
-              "weight": 1
-            }
-          ],
           "monster": [
             {
               "type": "minecraft:ravager",
@@ -80,7 +64,8 @@
     },
     "minecraft:gameplay/snow_golem_melts": true,
     "minecraft:visual/sky_color": "#e8c07a",
-    "minecraft:visual/fog_color": "#d9b06a"
+    "minecraft:visual/fog_color": "#d9b06a",
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.0
   },
   "carvers": [],
   "downfall": 0.0,

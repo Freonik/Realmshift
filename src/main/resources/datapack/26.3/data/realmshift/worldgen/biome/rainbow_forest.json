@@ -18,37 +18,6 @@
               "weight": 10
             }
           ],
-          "creature": [
-            {
-              "type": "minecraft:sheep",
-              "count": 4,
-              "weight": 12
-            },
-            {
-              "type": "minecraft:pig",
-              "count": 4,
-              "weight": 10
-            },
-            {
-              "type": "minecraft:chicken",
-              "count": 4,
-              "weight": 10
-            },
-            {
-              "type": "minecraft:cow",
-              "count": 4,
-              "weight": 8
-            },
-            {
-              "type": "minecraft:rabbit",
-              "count": {
-                "type": "minecraft:uniform",
-                "max_inclusive": 3,
-                "min_inclusive": 2
-              },
-              "weight": 4
-            }
-          ],
           "monster": [
             {
               "type": "minecraft:spider",
@@ -110,7 +79,8 @@
       },
       "modifier": "overlay"
     },
-    "minecraft:visual/sky_color": "#a6e8ff"
+    "minecraft:visual/sky_color": "#a6e8ff",
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.0
   },
   "carvers": [],
   "downfall": 0.8,
