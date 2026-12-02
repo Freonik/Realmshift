@@ -51,6 +51,7 @@ public final class Realmshift extends JavaPlugin implements Listener {
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
                 event.registrar().register(adminCommand().build(), "Realmshift administration", List.of()));
         new Ambience(this).start();
+        new Rockets(this).start();
         smp = new SmpRules(this);
         smp.start();
         underworld = new Underworld(this);

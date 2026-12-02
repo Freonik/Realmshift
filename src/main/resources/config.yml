@@ -16,6 +16,10 @@ far-lands-without-animals: true
 # in the Ravager Desert ravagers keep coming (by day too) until a player has this many within 64 blocks (0: off)
 ravager-desert-ravagers: 6
 
+# from this far out (the bigger of |x| and |z|; 37,000 = past the first Far Lands) firework rockets don't boost an
+# elytra (0: off)
+no-elytra-rockets-from: 37000
+
 # The server rules, Unstable SMP style.
 smp:
   enabled: true
@@ -60,6 +64,7 @@ messages:
   ban-reason: "You ran out of lives. Come back when the ban ends."
   lives-of: "<player> has <white><lives></white> lives."
   unbanned: "<player> is unbanned and has full lives again."
+  no-rockets: "<red>Rockets don't work out here."
   no-private-messages: "<red>Private messages are off. Talk to people in person."
   nobody-heard: "<dark_gray><i>Nobody was close enough to hear you."
   unknown-player: "<red>Nobody called <player> has played here."
