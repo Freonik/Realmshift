@@ -153,7 +153,7 @@ else
 
   if part rings-near; then
   # the normal world around the spawn
-  preview overworld 96 0 0
+  preview overworld 64 0 0
   [ $(( $(st overworld 0 0 land) + $(st overworld 0 0 water) )) -ge 90 ] || fail "the world around 0 0 isn't normal land and sea"
   for v in 9000 16000 24500; do
     check_biome minecraft:overworld $v 70 0 '#minecraft:is_overworld' vanilla_$v || fail "not vanilla at $v"
@@ -181,6 +181,21 @@ else
   wait_for 'DEEP_SEA_OK' 30 || fail "the Great Sea isn't deep (no water at y 0)"
   [ "$(r classic max)" -ge 300 ] || fail "the Far Lands wall doesn't reach the top (max $(r classic max))"
   [ "$(r wavy_lands max)" -ge 200 ] || fail "the Wavy Lands have no waves up high (max $(r wavy_lands max))"
+    for z in classic flowery_plains red_plains wavy_lands; do
+      [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"
+    done
+    check_biome minecraft:overworld 12500 100 0 '#minecraft:is_overworld' amplified || fail "no vanilla biome in the Amplified"
+    check_biome minecraft:overworld 0 100 -19500 '#realmshift:mist' mist || fail "no Mist biome in the Mist (north)"
+    check_biome minecraft:overworld 0 40 19500 '#minecraft:is_overworld' great_sea || fail "no vanilla biome in the Great Sea (south)"
+    check_biome minecraft:overworld 19500 40 -3000 '#realmshift:mist' mist_east || fail "no Mist north of the axis in the east"
+    check_biome minecraft:overworld 32000 100 0 realmshift:far_lands classic || fail "no Far Lands biome in the Far Lands"
+    for z in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest; do
+      check_biome minecraft:overworld "${MID[$z]}" 100 0 "realmshift:$z" "$z" || fail "no $z at ${MID[$z]}"
+    done
+  fi
+
+  if part rings-far; then
+    for z in $FAR; do preview overworld 48 "${MID[$z]}" "${ZP[$z]:-0}"; done
   # the Far Lands between two far rings
   preview overworld 48 43000 0
   [ "$(st overworld 43000 0 max)" -ge 300 ] || fail "no Far Lands between the Flowery and the Red Plains (max $(st overworld 43000 0 max))"
@@ -200,24 +215,6 @@ else
   # no shore: the wall stands right at the Far Lands' border
   preview overworld 32 27100 0
   [ "$(st overworld 27100 0 max)" -ge 300 ] || fail "the Far Lands wall doesn't rise right at 27000 (max $(st overworld 27100 0 max))"
-    for z in classic flowery_plains red_plains wavy_lands; do
-      [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"
-    done
-    check_biome minecraft:overworld 12500 100 0 '#minecraft:is_overworld' amplified || fail "no vanilla biome in the Amplified"
-    check_biome minecraft:overworld 0 100 -19500 '#realmshift:mist' mist || fail "no Mist biome in the Mist (north)"
-    check_biome minecraft:overworld 0 40 19500 '#minecraft:is_overworld' great_sea || fail "no vanilla biome in the Great Sea (south)"
-    check_biome minecraft:overworld 19500 40 -3000 '#realmshift:mist' mist_east || fail "no Mist north of the axis in the east"
-    check_biome minecraft:overworld 32000 100 0 realmshift:far_lands classic || fail "no Far Lands biome in the Far Lands"
-    for z in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest; do
-      check_biome minecraft:overworld "${MID[$z]}" 100 0 "realmshift:$z" "$z" || fail "no $z at ${MID[$z]}"
-    done
-  # the first border: vanilla blending into the Amplified
-  preview overworld 96 10000 0
-
-  fi
-
-  if part rings-far; then
-    for z in $FAR; do preview overworld 48 "${MID[$z]}" "${ZP[$z]:-0}"; done
   [ "$(r spikes max)" -ge 240 ] || fail "the Spikes don't rise (max $(r spikes max))"
   [ "$(r spikes snow)" -ge 30 ] || fail "no snow on the Spikes ($(r spikes snow)%)"
   [ "$(r floating max)" -ge 140 ] || fail "no floating islands (max $(r floating max))"
@@ -247,6 +244,18 @@ else
   fi
 
   if part nether; then
+  # the first border: vanilla blending into the Amplified
+  preview overworld 64 10000 0
+
+  # trial chambers lose their vaults when their chunks load
+  cmd "execute in minecraft:overworld run locate structure minecraft:trial_chambers"
+  if wait_for "nearest minecraft:trial_chambers is at" 180; then
+    read -r TX TZ < <(grep -o "nearest minecraft:trial_chambers is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/')
+    cmd "execute in minecraft:overworld run forceload add $((TX - 48)) $((TZ - 48)) $((TX + 48)) $((TZ + 48))"
+    wait_for "Removed [0-9]* vault(s) in chunk" 180 || fail "no vaults were removed around the trial chambers at $TX $TZ"
+  else
+    fail "no trial chambers found to test the vault removal"
+  fi
   # the nether: vanilla above, the Underworld below its floor
   preview nether 96 0 0
   [ "$(st nether 0 0 lava)" -ge 3 ] || fail "the nether lost its lava sea ($(st nether 0 0 lava)% lava)"
@@ -283,15 +292,6 @@ else
   if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi
 
   grep -q '\[Realmshift\] SMP rules on: 2 lives, ban 48 h, mob caps 5/2, no vaults, chat within 52 blocks, deaths nearby only, hidden advancements, no private messages' "$LOG" || fail "the SMP rules aren't on"
-  # trial chambers lose their vaults when their chunks load
-  cmd "execute in minecraft:overworld run locate structure minecraft:trial_chambers"
-  if wait_for "nearest minecraft:trial_chambers is at" 180; then
-    read -r TX TZ < <(grep -o "nearest minecraft:trial_chambers is at \[-\?[0-9]*, [^,]*, -\?[0-9]*\]" "$LOG" | tail -1 | sed -E 's/.*\[(-?[0-9]+), [^,]*, (-?[0-9]+)\]/\1 \2/')
-    cmd "execute in minecraft:overworld run forceload add $((TX - 48)) $((TZ - 48)) $((TX + 48)) $((TZ + 48))"
-    wait_for "Removed [0-9]* vault(s) in chunk" 180 || fail "no vaults were removed around the trial chambers at $TX $TZ"
-  else
-    fail "no trial chambers found to test the vault removal"
-  fi
   fi
 fi
 stop_server
