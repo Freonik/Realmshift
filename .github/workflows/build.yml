@@ -12,9 +12,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
@@ -56,32 +56,75 @@ jobs:
           grep -E '^\[ERROR\]' build.log | head -30 | while IFS= read -r line; do echo "::error::${line//%/%25}"; done
           true
 
-      - name: Real Paper 26.3 servers (an existing world, a new one) with every ring and the Underworld generated
-        run: MC_VERSION=26.3 bash .github/smoke-test.sh
-
-      - name: Upload previews and console
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: previews
-          path: target/previews
-
-      - name: Previews to the ci-previews branch (readable without downloading artifacts)
-        if: always()
-        shell: bash
-        run: |
-          [ -d target/previews ] || exit 0
-          cd target/previews
-          git init -q -b ci-previews
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Previews of ${GITHUB_SHA::7} (run ${GITHUB_RUN_NUMBER})"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" ci-previews
-
       - name: Upload plugin
         uses: actions/upload-artifact@v4
         with:
           name: Realmshift
           path: target/Realmshift.jar
+
+  # real Paper 26.3 servers, the parts side by side: an existing world; the near and the far rings of a new one;
+  # the nether, the Underworld and the server rules
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [existing, rings-near, rings-far, nether]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: Realmshift
+          path: target
+
+      - name: Smoke test (${{ matrix.part }})
+        run: PART=${{ matrix.part }} MC_VERSION=26.3 bash .github/smoke-test.sh
+
+      - name: Upload previews and console
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews-${{ matrix.part }}
+          path: target/previews
+
+  previews:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: previews-*
+          merge-multiple: true
+          path: previews
+
+      - name: Previews to the ci-previews branch (readable without downloading artifacts)
+        shell: bash
+        run: |
+          [ -d previews ] || exit 0
+          cd previews
+          git init -q -b ci-previews
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Previews of ${GITHUB_SHA::7} (run ${GITHUB_RUN_NUMBER})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}" ci-previews
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: Realmshift
+          path: target
 
       - name: Publish the release
         env:
