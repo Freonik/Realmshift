@@ -450,8 +450,12 @@ def far_terrain(g):
     # the floating islands: from the top of the world down to the void, no ground
     isl_n = new_noise(g, 'islands', -6)
     named('floating', mn(sub(noise(isl_n, 1.0, 2.5), 0.32), band(-50, 300, 10)))
-    # the Sand Far Lands: Far Lands of sand and sandstone
-    named('sand', far_lands_wall(g, 'sand_far_lands', 0.04, 260))
+    # the Sand: steep sand mountains like the Unstable SMP's - sharp ridges and peaks from y 70 up to ~250, narrow
+    # valleys between (a height field, so no overhangs the sand would fall from)
+    sand_n = new_noise(g, 'sand_ridges', -6, (1.0, 0.45, 0.2))
+    ridge = sub(1.0, absf(noise(sand_n, 1.0, 0.0)))
+    k = 0.02
+    named('sand', add(gradient(-64, (70 + 64) * k, 320, (70 - 320) * k), mul(mul(ridge, ridge), 185 * k)))
     # the Chunks: land down to the bottom of the world; the plugin takes whole chunks out (Drain.java)
     named('chunks', heightmap(g, 'chunk_ground', 70, 10, -6))
     fa = new_noise(g, 'fiber_a', -5, (1.0,))
@@ -772,7 +776,7 @@ def overworld():
         on_biome('spikes', seq(cond(ON_FLOOR, block('minecraft:snow_block')), block('minecraft:stone'))),
         on_biome(['mist_frozen_peaks', 'mist_snowy_slopes'], cond(ON_FLOOR, block('minecraft:snow_block'))),
         # the Far Lands: stone, with grass and dirt on every ledge (no deepslate, no ore veins, no sand - sand is the
-        # Sand Far Lands')
+        # Sand's)
         on_biome('far_lands', grassy),
         # the Decay: bare stone like the Unstable SMP's, grass only on the wall's flat top
         on_biome('decay', seq(cond(y_above(300), seq(cond(ON_FLOOR, block('minecraft:grass_block')),
