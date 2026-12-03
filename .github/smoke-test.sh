@@ -180,6 +180,11 @@ else
   [ "$(r chunks land)" -ge 30 ] || fail "the Chunks are all gone ($(r chunks land)% land)"
   [ "$(r decay land)" -ge 30 ] || fail "the Decay is gone in its middle ($(r decay land)% land)"
   [ "$(r decay max)" -ge 200 ] || fail "the Decay isn't Far Lands (max $(r decay max))"
+  # like the Unstable SMP's: whole Far Lands wall at its start, half gone in the middle
+  preview overworld 32 112400 0
+  [ "$(st overworld 112400 0 max)" -ge 300 ] || fail "the Decay doesn't start as the Far Lands wall (max $(st overworld 112400 0 max))"
+  [ "$(st overworld 112400 0 solid-in-cut)" -ge 40 ] || fail "the Decay falls apart right at its start ($(st overworld 112400 0 solid-in-cut)% solid)"
+  [ "$(st overworld 117000 0 solid-in-cut)" -le 45 ] || fail "the Decay is still whole in its middle ($(st overworld 117000 0 solid-in-cut)% solid)"
   preview overworld 32 121800 0
   [ "$(st overworld 121800 0 solid-in-cut)" -le 10 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 121800 0 solid-in-cut)% solid)"
   [ "$(r furtherlands max)" -ge 200 ] || fail "no building in the Furtherlands (max $(r furtherlands max))"

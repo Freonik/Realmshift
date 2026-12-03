@@ -155,149 +155,129 @@ final class Drain extends BlockPopulator {
         }
     }
 
-    // the Decay's blocks
-    private static final byte AIR = 0, STONE = 1, DIRT = 2, GRASS = 3, SHORT_GRASS = 4, POPPY = 5, DANDELION = 6,
-            CORNFLOWER = 7, LOG = 8, LEAVES = 9, SPAWNER = 10;
+    // the Decay
     private static final EntityType[] SPAWNER_MOBS = {EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER,
             EntityType.CAVE_SPIDER};
-    /** The Decay's chunks by row (see decay), the most recent ones. */
-    private static final java.util.Map<Long, byte[][][]> DECAY_ROWS = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Material[] PLANTS = {Material.SHORT_GRASS, Material.SHORT_GRASS, Material.SHORT_GRASS,
+            Material.SHORT_GRASS, Material.SHORT_GRASS, Material.SHORT_GRASS, Material.POPPY, Material.POPPY,
+            Material.DANDELION, Material.CORNFLOWER};
+    /** the grass is only on the wall's top (the datapack's surface) */
+    private static final int DECAY_TOP_FROM = 290;
 
     /**
-     * The chunk a row of the Decay repeats outwards: Far Lands, [along][y - minY][across] - along the way out it never
-     * changes, across it goes on like normal terrain, so the rows fit together. Grass and flowers on top; in every
-     * third row a mob spawner; in one row in 500 ("legendary") a huge old tree.
-     */
-    private static byte[][][] decayRow(int row, boolean alongX, int minY, int maxY) {
-        long key = ((long) row << 1) | (alongX ? 1 : 0);
-        byte[][][] cached = DECAY_ROWS.get(key);
-        if (cached != null) {
-            return cached;
-        }
-        if (DECAY_ROWS.size() > 1024) {
-            DECAY_ROWS.clear();
-        }
-        int hash = Math.floorMod(row * 73856093 ^ (alongX ? 19349663 : 83492791), 1 << 20);
-        Random r = new Random(20261201L + key);
-        org.bukkit.util.noise.SimplexOctaveGenerator n = new org.bukkit.util.noise.SimplexOctaveGenerator(20261201L, 4);
-        int h = maxY - minY;
-        byte[][][] c = new byte[16][h][16];
-        int top = Math.min(maxY - 40, 280);
-        for (int a = 0; a < 16; a++) {
-            for (int i = 0; i < 16; i++) {
-                double across = row * 16 + i;
-                for (int y = minY; y < top; y++) {
-                    // like the Far Lands: holes and ledges, stretched along the way out
-                    double v = n.noise(a * 0.01, y * 0.045, across * 0.09, 0.5, 0.5, true);
-                    c[a][y - minY][i] = v > -0.1 ? STONE : AIR;
-                }
-                for (int y = top - 1, above = 0; y >= minY; y--) {
-                    if (c[a][y - minY][i] == AIR) {
-                        above = 0;
-                    } else {
-                        c[a][y - minY][i] = above == 0 ? GRASS : above < 3 ? DIRT : STONE;
-                        if (above == 0 && y + 1 < top && r.nextInt(4) == 0) {
-                            int p = r.nextInt(10);
-                            c[a][y + 1 - minY][i] = p < 6 ? SHORT_GRASS : p < 8 ? POPPY : p < 9 ? DANDELION : CORNFLOWER;
-                        }
-                        above++;
-                    }
-                }
-            }
-        }
-        if (hash % 3 == 0) { // a mob spawner on a ledge
-            for (int t = 0; t < 200; t++) {
-                int a = 2 + r.nextInt(12), i = 2 + r.nextInt(12), y = minY + 70 + r.nextInt(Math.max(1, top - minY - 80));
-                if (c[a][y - minY][i] == GRASS && c[a][y + 1 - minY][i] != STONE) {
-                    c[a][y + 1 - minY][i] = SPAWNER;
-                    break;
-                }
-            }
-        }
-        if (hash % 500 == 1) { // the legendary tree (one row in 500): on the highest ground in the middle
-            int ground = -1;
-            for (int y = top - 1; y >= minY; y--) {
-                if (c[8][y - minY][8] == GRASS) {
-                    ground = y;
-                    break;
-                }
-            }
-            if (ground > 0 && ground + 30 < maxY) {
-                int height = 16 + r.nextInt(6);
-                for (int y = ground + 1; y <= ground + height; y++) {
-                    for (int a = 7; a <= 8; a++) {
-                        for (int i = 7; i <= 8; i++) {
-                            c[a][y - minY][i] = LOG;
-                        }
-                    }
-                }
-                int cy = ground + height;
-                for (int a = 1; a < 15; a++) {
-                    for (int i = 1; i < 15; i++) {
-                        for (int y = cy - 5; y <= cy + 5 && y < maxY; y++) {
-                            double da = a - 7.5, di = i - 7.5, dy = (y - cy) * 1.3;
-                            if (da * da + dy * dy + di * di <= 42 && c[a][y - minY][i] == AIR) {
-                                c[a][y - minY][i] = LEAVES;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        DECAY_ROWS.put(key, c);
-        return c;
-    }
-
-    /**
-     * The Decay: the first chunk of each row (going outwards) is Far Lands, and every chunk further out repeats the one
-     * before it - with more of its blocks missing the further out it lies, until only the void is left. Like the Far
-     * Lands, the rows run along x where x is the bigger coordinate, elsewhere along z.
+     * The Decay: the Far Lands' wall (the datapack makes it, and like the Far Lands' it never changes along the way
+     * out, so every chunk of a row going outwards is the same) falling apart block by block: the further out, the more
+     * of its blocks are gone and the more of the rest is bedrock, until only scattered blocks hang in the void. On the
+     * row's top grass and flowers; in every third row a mob spawner, in one row in 500 a huge old tree - all of it the
+     * same in every chunk of the row, so it repeats outwards with the wall. Like the Far Lands, the rows run along x
+     * where x is the bigger coordinate, elsewhere along z.
      */
     private static void decay(LimitedRegion region, int chunkX, int chunkZ, int minY, int maxY, double progress,
                               Random random) {
-        if (progress >= 0.97) {
-            return;
-        }
         int x0 = chunkX << 4;
         int z0 = chunkZ << 4;
+        if (progress >= 0.97) {
+            clear(region, x0, z0, minY, maxY, (x, z) -> true);
+            return;
+        }
         boolean alongX = Math.abs(x0 + 8) >= Math.abs(z0 + 8);
-        byte[][][] c = decayRow(alongX ? chunkZ : chunkX, alongX, minY, maxY);
-        double gone = progress * progress * 0.4 + progress * 0.6;
-        org.bukkit.block.data.type.Leaves leaves = (org.bukkit.block.data.type.Leaves) Material.OAK_LEAVES.createBlockData();
-        leaves.setPersistent(true);
+        int row = alongX ? chunkZ : chunkX;
+        int hash = Math.floorMod(row * 73856093 ^ (alongX ? 19349663 : 83492791), 1 << 20);
+        // what lies on the row: it depends only on the position across and the height, so it repeats along the row
         for (int a = 0; a < 16; a++) {
             for (int i = 0; i < 16; i++) {
-                int wx = alongX ? x0 + a : x0 + i;
-                int wz = alongX ? z0 + i : z0 + a;
+                int wx = alongX ? x0 + a : x0 + i, wz = alongX ? z0 + i : z0 + a;
+                int across = alongX ? wz : wx;
+                for (int y = maxY - 2; y >= DECAY_TOP_FROM; y--) {
+                    if (region.getType(wx, y, wz) == Material.GRASS_BLOCK) {
+                        long h = (across * 341873128712L + y * 132897987541L) * 0x5DEECE66DL;
+                        if (Math.floorMod(h >>> 17, 4) == 0 && region.getType(wx, y + 1, wz).isAir()) {
+                            region.setType(wx, y + 1, wz, PLANTS[Math.floorMod(h >>> 23, PLANTS.length)]);
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        if (hash % 3 == 0) {  // a mob spawner on a ledge, the same spot in every chunk of the row
+            int i = 2 + (hash / 3) % 12;
+            int wx = alongX ? x0 + 8 : x0 + i, wz = alongX ? z0 + i : z0 + 8;
+            int start = minY + 60 + (hash / 41) % Math.max(1, DECAY_TOP_FROM - minY - 80);
+            for (int y = start; y > minY + 10; y--) {
+                if (region.getType(wx, y, wz).isAir() && region.getType(wx, y - 1, wz).isSolid()) {
+                    region.setType(wx, y, wz, Material.SPAWNER);
+                    if (region.getBlockState(wx, y, wz) instanceof CreatureSpawner spawner) {
+                        spawner.setSpawnedType(SPAWNER_MOBS[Math.floorMod(row, SPAWNER_MOBS.length)]);
+                        spawner.update(true, false);
+                    }
+                    break;
+                }
+            }
+        }
+        if (hash % 500 == 1) {  // the legendary tree, on the top in the middle of the row
+            legendaryTree(region, alongX, x0, z0, maxY, new Random(20261201L + row));
+        }
+        // falling apart: blocks gone, some of the rest bedrock; plants go with the block they stood on
+        double t = Math.max(0, (progress - 0.06) / 0.91);
+        double gone = Math.min(1, Math.pow(t, 1.3));
+        double bedrock = Math.min(1, Math.max(0, (progress - 0.4) / 0.5)) * 0.3;
+        if (gone <= 0) {
+            return;
+        }
+        for (int x = x0; x < x0 + 16; x++) {
+            for (int z = z0; z < z0 + 16; z++) {
                 boolean below = false;
                 for (int y = minY; y < maxY; y++) {
-                    byte b = c[a][y - minY][i];
-                    boolean plant = b >= SHORT_GRASS && b <= CORNFLOWER;
-                    if (b == AIR || (plant && !below) || random.nextDouble() < gone) {
+                    Material m = region.getType(x, y, z);
+                    if (m.isAir()) {
                         below = false;
-                        continue;
-                    }
-                    switch (b) {
-                        case STONE -> region.setType(wx, y, wz, Material.STONE);
-                        case DIRT -> region.setType(wx, y, wz, Material.DIRT);
-                        case GRASS -> region.setType(wx, y, wz, Material.GRASS_BLOCK);
-                        case SHORT_GRASS -> region.setType(wx, y, wz, Material.SHORT_GRASS);
-                        case POPPY -> region.setType(wx, y, wz, Material.POPPY);
-                        case DANDELION -> region.setType(wx, y, wz, Material.DANDELION);
-                        case CORNFLOWER -> region.setType(wx, y, wz, Material.CORNFLOWER);
-                        case LOG -> region.setType(wx, y, wz, Material.OAK_LOG);
-                        case LEAVES -> region.setBlockData(wx, y, wz, leaves);
-                        case SPAWNER -> {
-                            region.setType(wx, y, wz, Material.SPAWNER);
-                            if (region.getBlockState(wx, y, wz) instanceof CreatureSpawner spawner) {
-                                spawner.setSpawnedType(SPAWNER_MOBS[Math.floorMod(alongX ? chunkZ : chunkX, SPAWNER_MOBS.length)]);
-                                spawner.update(true, false);
-                            }
+                    } else if (!m.isSolid() && !below && m != Material.OAK_LEAVES) {
+                        region.setType(x, y, z, Material.AIR);  // a plant whose ground is gone
+                        below = false;
+                    } else if (random.nextDouble() < gone) {
+                        region.setType(x, y, z, Material.AIR);
+                        below = false;
+                    } else {
+                        if (m.isSolid() && m != Material.SPAWNER && random.nextDouble() < bedrock) {
+                            region.setType(x, y, z, Material.BEDROCK);
                         }
-                        default -> {
-                        }
+                        below = true;
                     }
-                    below = b != LEAVES;
+                }
+            }
+        }
+    }
+
+    /** A huge old oak: a 2x2 trunk 16-21 high under a ball of leaves, on the highest grass in the chunk's middle. */
+    private static void legendaryTree(LimitedRegion region, boolean alongX, int x0, int z0, int maxY, Random r) {
+        int ground = -1;
+        for (int y = maxY - 2; y >= DECAY_TOP_FROM; y--) {
+            if (region.getType(x0 + 8, y, z0 + 8) == Material.GRASS_BLOCK) {
+                ground = y;
+                break;
+            }
+        }
+        if (ground < 0) {
+            return;
+        }
+        int height = 16 + r.nextInt(6);
+        int cy = ground + height;
+        org.bukkit.block.data.type.Leaves leaves = (org.bukkit.block.data.type.Leaves) Material.OAK_LEAVES.createBlockData();
+        leaves.setPersistent(true);
+        for (int a = 1; a < 15; a++) {
+            for (int i = 1; i < 15; i++) {
+                for (int y = cy - 5; y <= cy + 5 && y < maxY; y++) {
+                    double da = a - 7.5, di = i - 7.5, dy = (y - cy) * 1.3;
+                    if (da * da + dy * dy + di * di <= 42 && region.getType(x0 + a, y, z0 + i).isAir()) {
+                        region.setBlockData(x0 + a, y, z0 + i, leaves);
+                    }
+                }
+            }
+        }
+        for (int y = ground + 1; y <= ground + height && y < maxY; y++) {
+            for (int a = 7; a <= 8; a++) {
+                for (int i = 7; i <= 8; i++) {
+                    region.setType(x0 + a, y, z0 + i, Material.OAK_LOG);
                 }
             }
         }

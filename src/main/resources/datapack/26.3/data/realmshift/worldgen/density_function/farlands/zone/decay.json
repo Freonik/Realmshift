@@ -1,1 +1,105 @@
--1.0
+{
+  "type": "minecraft:min",
+  "left": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:range_choice",
+      "input": {
+        "type": "minecraft:sub",
+        "left": {
+          "type": "minecraft:abs",
+          "input": {
+            "type": "minecraft:gradient",
+            "axis": "x",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          }
+        },
+        "right": {
+          "type": "minecraft:abs",
+          "input": {
+            "type": "minecraft:gradient",
+            "axis": "z",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          }
+        }
+      },
+      "min_inclusive": 0.0,
+      "max_exclusive": 1000000.0,
+      "when_in_range": {
+        "type": "minecraft:noise",
+        "noise": "realmshift:farlands/far_lands",
+        "xz_scale": 0.0,
+        "y_scale": 1.0,
+        "shift_x": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "z",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          },
+          "right": 3.4
+        },
+        "shift_z": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "x",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          },
+          "right": 0.0
+        }
+      },
+      "when_out_of_range": {
+        "type": "minecraft:noise",
+        "noise": "realmshift:farlands/far_lands",
+        "xz_scale": 0.0,
+        "y_scale": 1.0,
+        "shift_x": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "x",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          },
+          "right": 3.4
+        },
+        "shift_z": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:gradient",
+            "axis": "z",
+            "from_coordinate": -1000000,
+            "from_value": -1000000.0,
+            "to_coordinate": 1000000,
+            "to_value": 1000000.0
+          },
+          "right": 0.0
+        }
+      }
+    },
+    "right": 0.04
+  },
+  "right": {
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": 312,
+    "from_value": 1.0,
+    "to_coordinate": 318,
+    "to_value": -1.0
+  }
+}

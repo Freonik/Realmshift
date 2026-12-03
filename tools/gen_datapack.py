@@ -458,9 +458,9 @@ def far_terrain(g):
     fb = new_noise(g, 'fiber_b', -5, (1.0,))
     fibers = mn(sub(0.14, add(absf(noise(fa, 1.0, 1.0)), absf(noise(fb, 1.0, 1.0)))), band(45, 240, 15))
     named('fabric', mx(heightmap(g, 'fabric_floor', 40, 2), fibers))
-    # the Decay: the same chunk of Far Lands over and over, falling apart block by block into the void: the plugin
-    # builds it (Drain.java)
-    named('decay', -1.0)
+    # the Decay: the Far Lands' wall (unchanging along the way out, so it repeats chunk by chunk), which the plugin
+    # takes apart block by block into the void (Drain.java)
+    named('decay', far_lands_wall(g))
     # the Furtherlands: the void, with a building the plugin puts into it (Drain.java)
     named('furtherlands', -1.0)
     # the Void: empty; now and then a small floating island with a tree (Drain.java)
@@ -766,7 +766,10 @@ def overworld():
         # the Far Lands: stone, with grass and dirt on every ledge (no deepslate, no ore veins, no sand - sand is the
         # Sand Far Lands')
         on_biome('far_lands', grassy),
-        on_biome('decay', grassy),
+        # the Decay: bare stone like the Unstable SMP's, grass only on the wall's flat top
+        on_biome('decay', seq(cond(y_above(300), seq(cond(ON_FLOOR, block('minecraft:grass_block')),
+                                                    cond(UNDER_FLOOR, block('minecraft:dirt')))),
+                              block('minecraft:stone'))),
         on_biome(['flowery_plains', 'red_plains', 'midnight_forest', 'floating', 'chunks', 'voidlands'],
                  seq(cond(ON_FLOOR, block('minecraft:grass_block')), cond(UNDER_FLOOR, block('minecraft:dirt')))),
         # the Great Sea's islands: sand, with a patch of grass on top (a deep ocean never has land this high
