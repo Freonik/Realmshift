@@ -171,7 +171,7 @@ final class Drain extends BlockPopulator {
      * The Decay: the Far Lands' wall (the datapack makes it, and like the Far Lands' it never changes along the way
      * out, so every chunk of a row going outwards is the same) falling apart block by block: the further out, the more
      * of its blocks are gone and the more of the rest is bedrock, until only scattered blocks hang in the void. On the
-     * row's top grass and flowers; in every third row a mob spawner, in one row in 500 a huge old tree - all of it the
+     * row's top grass and flowers; in every third row a dungeon in the wall, in one row in 500 a huge old tree - all of it the
      * same in every chunk of the row, so it repeats outwards with the wall. Like the Far Lands, the rows run along x
      * where x is the bigger coordinate, elsewhere along z.
      */
@@ -206,20 +206,11 @@ final class Drain extends BlockPopulator {
                 }
             }
         }
-        if (hash % 3 == 0) {  // a mob spawner on a ledge, the same spot in every chunk of the row
-            int i = 2 + (hash / 3) % 12;
-            int wx = alongX ? x0 + 8 : x0 + i, wz = alongX ? z0 + i : z0 + 8;
-            int start = minY + 60 + (hash / 41) % Math.max(1, DECAY_TOP_FROM - minY - 80);
-            for (int y = start; y > minY + 10; y--) {
-                if (region.getType(wx, y, wz).isAir() && region.getType(wx, y - 1, wz).isSolid()) {
-                    region.setType(wx, y, wz, Material.SPAWNER);
-                    if (region.getBlockState(wx, y, wz) instanceof CreatureSpawner spawner) {
-                        spawner.setSpawnedType(SPAWNER_MOBS[Math.floorMod(row, SPAWNER_MOBS.length)]);
-                        spawner.update(true, false);
-                    }
-                    break;
-                }
-            }
+        if (hash % 3 == 0) {  // a dungeon in the wall, the same spot in every chunk of the row
+            int i = 4 + (hash / 3) % 8;
+            int y = minY + 60 + (hash / 41) % Math.max(1, DECAY_TOP_FROM - minY - 90);
+            int cx = alongX ? x0 + 8 : x0 + i, cz = alongX ? z0 + i : z0 + 8;
+            dungeon(region, cx, y, cz, SPAWNER_MOBS[Math.floorMod(row, SPAWNER_MOBS.length)], new Random(hash));
         }
         if (hash % 500 == 1) {  // the legendary tree, on the top in the middle of the row
             legendaryTree(region, alongX, x0, z0, maxY, new Random(20261201L + row));
@@ -255,6 +246,40 @@ final class Drain extends BlockPopulator {
         }
         if (sea) {
             flood(region, x0, z0, minY);
+        }
+    }
+
+    /** A dungeon like vanilla's: a cobblestone room (mossy here and there) with a mob spawner and two chests. */
+    private static void dungeon(LimitedRegion region, int cx, int y, int cz, EntityType mob, Random r) {
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                for (int dy = 0; dy <= 4; dy++) {
+                    int x = cx + dx, z = cz + dz, py = y + dy;
+                    if (!region.isInRegion(x, py, z)) {
+                        continue;
+                    }
+                    boolean shell = Math.abs(dx) == 3 || Math.abs(dz) == 3 || dy == 0 || dy == 4;
+                    region.setType(x, py, z, !shell ? Material.AIR
+                            : (dy == 0 && r.nextInt(3) > 0) || r.nextInt(4) == 0 ? Material.MOSSY_COBBLESTONE
+                            : Material.COBBLESTONE);
+                }
+            }
+        }
+        region.setType(cx, y + 1, cz, Material.SPAWNER);
+        if (region.getBlockState(cx, y + 1, cz) instanceof CreatureSpawner spawner) {
+            spawner.setSpawnedType(mob);
+            spawner.update(true, false);
+        }
+        int[][] chests = {{-2, 0}, {2, 0}, {0, -2}, {0, 2}};
+        for (int k = 0; k < 2; k++) {
+            int[] c = chests[(k * 2 + r.nextInt(2)) % 4];
+            int x = cx + c[0], z = cz + c[1];
+            region.setType(x, y + 1, z, Material.CHEST);
+            if (region.getBlockState(x, y + 1, z) instanceof org.bukkit.block.Chest chest) {
+                chest.setLootTable(org.bukkit.loot.LootTables.SIMPLE_DUNGEON.getLootTable(),
+                        r.nextLong() ^ (x * 341873128712L + z * 132897987541L));  // (other loot in each copy)
+                chest.update(true, false);
+            }
         }
     }
 
