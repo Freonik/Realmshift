@@ -135,7 +135,19 @@ final class Drain extends BlockPopulator {
         NamespacedKey biome = region.getBiome(x0 + 8, 100, z0 + 8).getKey();
         int minY = info.getMinHeight();
         int maxY = info.getMaxHeight();
-        if (biome.equals(CHUNKS)) {
+        if (Zones.at(x0 + 8, z0 + 8).equals("floating")) {
+            // the Floating Islands carry vanilla's biomes, lakes and springs too: no water or lava up there
+            for (int x = x0; x < x0 + 16; x++) {
+                for (int z = z0; z < z0 + 16; z++) {
+                    for (int y = minY; y < maxY; y++) {
+                        Material m = region.getType(x, y, z);
+                        if (m == Material.WATER || m == Material.LAVA) {
+                            region.setType(x, y, z, Material.AIR);
+                        }
+                    }
+                }
+            }
+        } else if (biome.equals(CHUNKS)) {
             long h = (chunkX * 341873128712L + chunkZ * 132897987541L) * 0x5DEECE66DL;
             if (Math.floorMod(h >>> 17, 100) < MISSING_CHUNKS_PERCENT) {
                 clear(region, x0, z0, minY, maxY, (x, z) -> true);

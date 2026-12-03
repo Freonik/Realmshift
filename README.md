@@ -28,7 +28,7 @@ From the spawn outwards, in every direction. Up to the Mist and the Great Sea th
 | 77 000 | 79 000 | Far Lands |
 | 79 000 | 84 000 | **The Spikes**: thin stone spikes up to the top of the world, snow |
 | 84 000 | 86 000 | Far Lands |
-| 86 000 | 91 000 | **The Floating islands**: from the top of the world down to the void |
+| 86 000 | 91 000 | **The Floating islands**: from the top of the world down to the void, carrying every vanilla land biome (no oceans, no water or lava) |
 | 91 000 | 93 000 | Far Lands |
 | 93 000 | 98 000 | **The Sand Far Lands** |
 | 98 000 | 100 000 | Far Lands |

@@ -708,6 +708,14 @@ def overworld():
             else:
                 south = GREAT_SEA_ROUTER.get(key, copies['great_sea']['noise_router'][key])
             return by_side(north, south)
+        if z == 'floating':
+            # the Floating Islands carry every vanilla land biome: vanilla's climate, but always inland (no oceans
+            # or beaches) and at the surface (no cave biomes up in the sky)
+            if key == 'temperature':
+                return clamp(vr[key], -1.0, 1.0)
+            if key == 'continents':
+                return mx(vr[key], 0.2)
+            return 0.0 if key == 'depth' else vr[key]
         # the Far Lands and the rings behind: their own biome each, picked by temperature alone
         return FAR_TEMPERATURE[z] if key == 'temperature' else 0.0
 

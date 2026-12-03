@@ -248,7 +248,16 @@ else
     for z in chunks fabric decay furtherlands voidlands; do
       [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"
     done
-    for z in ravager_desert spikes floating sand chunks fabric decay furtherlands voidlands; do
+    # the Floating Islands carry vanilla's land biomes (not one of ours, no ocean), dry
+    for p in "88500 150 0" "88500 150 2500" "88500 150 -2500" "87000 150 1200"; do
+      read -r bx by bz <<< "$p"
+      check_biome minecraft:overworld $bx $by $bz '#minecraft:is_overworld' "fi_${bx}_${bz}" || fail "no vanilla biome on the Floating Islands at $p"
+    done
+    cmd "execute in minecraft:overworld if biome 88500 150 0 #minecraft:is_ocean run say FLOATING_OCEAN"
+    sleep 2
+    grep -q FLOATING_OCEAN "$LOG" && fail "an ocean biome on the Floating Islands"
+    [ "$(r floating water)" -le 1 ] || fail "water on the Floating Islands ($(r floating water)%)"
+    for z in ravager_desert spikes sand chunks fabric decay furtherlands voidlands; do
       check_biome minecraft:overworld "${MID[$z]}" 100 0 "realmshift:$z" "$z" || fail "no $z at ${MID[$z]}"
     done
   fi
