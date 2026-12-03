@@ -35,7 +35,7 @@ From the spawn outwards, in every direction. Up to the Mist and the Great Sea th
 | 100 000 | 105 000 | **The Chunks**: whole chunks missing, down to the void |
 | 105 000 | 107 000 | Far Lands |
 | 107 000 | 112 000 | **The Fabric**: a black fog, you see only a few blocks |
-| 112 000 | 122 000 | **The Decay**: like the Unstable SMP's - the Far Lands' bare stone wall, the same chunk after chunk along the way out, falling apart block by block: ever more blocks gone and more of the rest bedrock, until single blocks hang in the void (grass and flowers on the top, here and there a mob spawner, in one row in 500 a huge old tree) |
+| 112 000 | 122 000 | **The Decay**: like the Unstable SMP's - the Far Lands' bare stone wall, the same chunk after chunk along the way out, falling apart block by block: ever more blocks gone and more of the rest bedrock, until single blocks hang over a sea that fills its outer part (grass and flowers on the top, here and there a mob spawner, in one row in 500 a huge old tree) |
 | 122 000 | 127 000 | **The Furtherlands**: a building standing in the void |
 | 127 000 | | **The Void**: forever; in about one chunk in 50 a small floating island with a tree |
 

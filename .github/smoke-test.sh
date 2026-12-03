@@ -186,7 +186,9 @@ else
   [ "$(st overworld 112400 0 solid-in-cut)" -ge 40 ] || fail "the Decay falls apart right at its start ($(st overworld 112400 0 solid-in-cut)% solid)"
   [ "$(st overworld 117000 0 solid-in-cut)" -le 45 ] || fail "the Decay is still whole in its middle ($(st overworld 117000 0 solid-in-cut)% solid)"
   preview overworld 32 121800 0
-  [ "$(st overworld 121800 0 solid-in-cut)" -le 10 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 121800 0 solid-in-cut)% solid)"
+  # near its end: only a sea below sea level (counted as solid in the cut: 127 of 384 rows) and nothing above it
+  [ "$(st overworld 121800 0 solid-in-cut)" -le 36 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 121800 0 solid-in-cut)% solid)"
+  [ "$(st overworld 121800 0 water)" -ge 90 ] || fail "no sea under the end of the Decay ($(st overworld 121800 0 water)% water)"
   [ "$(r furtherlands max)" -ge 200 ] || fail "no building in the Furtherlands (max $(r furtherlands max))"
   [ "$(r voidlands void)" -ge 85 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
   # the Far Lands between two far rings

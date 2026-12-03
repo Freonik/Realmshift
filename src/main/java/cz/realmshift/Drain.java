@@ -161,6 +161,9 @@ final class Drain extends BlockPopulator {
     private static final Material[] PLANTS = {Material.SHORT_GRASS, Material.SHORT_GRASS, Material.SHORT_GRASS,
             Material.SHORT_GRASS, Material.SHORT_GRASS, Material.SHORT_GRASS, Material.POPPY, Material.POPPY,
             Material.DANDELION, Material.CORNFLOWER};
+    /** from this far into the Decay (0-1) a sea lies under what is left of it */
+    private static final double DECAY_SEA_FROM = 0.6;
+    private static final int SEA_LEVEL = 63;
     /** the grass is only on the wall's top (the datapack's surface) */
     private static final int DECAY_TOP_FROM = 290;
 
@@ -176,8 +179,12 @@ final class Drain extends BlockPopulator {
                               Random random) {
         int x0 = chunkX << 4;
         int z0 = chunkZ << 4;
+        boolean sea = progress >= DECAY_SEA_FROM;
         if (progress >= 0.97) {
             clear(region, x0, z0, minY, maxY, (x, z) -> true);
+            if (sea) {
+                flood(region, x0, z0, minY);
+            }
             return;
         }
         boolean alongX = Math.abs(x0 + 8) >= Math.abs(z0 + 8);
@@ -242,6 +249,22 @@ final class Drain extends BlockPopulator {
                             region.setType(x, y, z, Material.BEDROCK);
                         }
                         below = true;
+                    }
+                }
+            }
+        }
+        if (sea) {
+            flood(region, x0, z0, minY);
+        }
+    }
+
+    /** Further out the Decay falls apart into a sea: everything below sea level that isn't a block is water. */
+    private static void flood(LimitedRegion region, int x0, int z0, int minY) {
+        for (int x = x0; x < x0 + 16; x++) {
+            for (int z = z0; z < z0 + 16; z++) {
+                for (int y = minY; y < SEA_LEVEL; y++) {
+                    if (region.getType(x, y, z).isAir()) {
+                        region.setType(x, y, z, Material.WATER);
                     }
                 }
             }
