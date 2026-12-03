@@ -75,6 +75,15 @@ preview() {
   { [ "$3" = 0 ] && [ "$4" = 0 ]; } || line="Preview of $1 at $3 $4 written"
   wait_for "$line" 900 || fail "the preview of the $1 at $3 $4 wasn't written"
 }
+# previews <world> <radius> "<x> <z>"...: renders them all at once (the server generates their chunks side by side)
+previews() {
+  local world=$1 radius=$2 p
+  shift 2
+  for p in "$@"; do cmd "realmshift preview $world $radius $p"; done
+  for p in "$@"; do
+    wait_for "Preview of $world at $p written" 900 || fail "the preview of the $world at $p wasn't written"
+  done
+}
 # st <world> <x> <z> <name> -> the number after "<name> " in that preview's line
 st() {
   local line="Preview of $1 written: "
@@ -87,6 +96,9 @@ check_biome() {
   sleep 3
   cmd "execute in $1 if biome $2 $3 $4 $5 run say BIOME_OK_$6"
   wait_for "BIOME_OK_$6" 30
+  local ok=$?
+  cmd "execute in $1 run forceload remove $2 $4"
+  return $ok
 }
 
 # ---------------------------------------------------------------- 1. an existing world
@@ -160,10 +172,10 @@ else
   done
 
     # (the Amplified a bigger piece: its peaks are few and far between)
-    for z in $NEAR; do
-      rad=48; [ "$z" = amplified ] && rad=64
-      preview overworld $rad "${MID[$z]}" "${ZP[$z]:-0}"
-    done
+    cmd "realmshift preview overworld 64 ${MID[amplified]} 0"
+    pts=(); for z in $NEAR; do [ "$z" = amplified ] || pts+=("${MID[$z]} ${ZP[$z]:-0}"); done
+    previews overworld 48 "${pts[@]}"
+    wait_for "Preview of overworld at ${MID[amplified]} 0 written" 900 || fail "the preview of the Amplified wasn't written"
   [ "$(r amplified max)" -ge 170 ] || fail "the Amplified isn't amplified (max $(r amplified max))"
   [ "$(r amplified water)" -le 45 ] || fail "the Amplified is mostly water ($(r amplified water)%)"
   [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
@@ -195,9 +207,10 @@ else
   fi
 
   if part rings-far; then
-    for z in $FAR; do preview overworld 48 "${MID[$z]}" "${ZP[$z]:-0}"; done
+    pts=("43000 0"); for z in $FAR; do pts+=("${MID[$z]} ${ZP[$z]:-0}"); done
+    previews overworld 48 "${pts[@]}"
+    previews overworld 32 "27100 0" "112400 0" "121800 0"
   # the Far Lands between two far rings
-  preview overworld 48 43000 0
   [ "$(st overworld 43000 0 max)" -ge 300 ] || fail "no Far Lands between the Flowery and the Red Plains (max $(st overworld 43000 0 max))"
   check_biome minecraft:overworld 43000 100 0 realmshift:far_lands gap_far_lands || fail "no Far Lands biome at 43000"
   # from the Far Lands on the rings are squares: Far Lands on the diagonal at 27,500 x and z, vanilla at 20,000
@@ -213,7 +226,6 @@ else
     check_biome minecraft:overworld $bx $by $bz realmshift:flowery_plains "fp_${bx}_${by}_${bz}" || fail "not the Flowery Plains biome at $p"
   done
   # no shore: the wall stands right at the Far Lands' border
-  preview overworld 32 27100 0
   [ "$(st overworld 27100 0 max)" -ge 300 ] || fail "the Far Lands wall doesn't rise right at 27000 (max $(st overworld 27100 0 max))"
   [ "$(r spikes max)" -ge 240 ] || fail "the Spikes don't rise (max $(r spikes max))"
   [ "$(r spikes snow)" -ge 30 ] || fail "no snow on the Spikes ($(r spikes snow)%)"
@@ -224,11 +236,9 @@ else
   [ "$(r decay land)" -ge 30 ] || fail "the Decay is gone in its middle ($(r decay land)% land)"
   [ "$(r decay max)" -ge 200 ] || fail "the Decay isn't Far Lands (max $(r decay max))"
   # like the Unstable SMP's: whole Far Lands wall at its start, half gone in the middle
-  preview overworld 32 112400 0
   [ "$(st overworld 112400 0 max)" -ge 300 ] || fail "the Decay doesn't start as the Far Lands wall (max $(st overworld 112400 0 max))"
   [ "$(st overworld 112400 0 solid-in-cut)" -ge 40 ] || fail "the Decay falls apart right at its start ($(st overworld 112400 0 solid-in-cut)% solid)"
   [ "$(st overworld 117000 0 solid-in-cut)" -le 45 ] || fail "the Decay is still whole in its middle ($(st overworld 117000 0 solid-in-cut)% solid)"
-  preview overworld 32 121800 0
   # near its end: only a sea below sea level (counted as solid in the cut: 127 of 384 rows) and nothing above it
   [ "$(st overworld 121800 0 solid-in-cut)" -le 36 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 121800 0 solid-in-cut)% solid)"
   [ "$(st overworld 121800 0 water)" -ge 90 ] || fail "no sea under the end of the Decay ($(st overworld 121800 0 water)% water)"
