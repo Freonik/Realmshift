@@ -584,9 +584,7 @@ def far_biomes():
     put(f'data/{NS}/worldgen/biome/fabric.json', biome_copy(
         'plains', sky='#000000', fog='#000000', music=silent, no_features=True,
         particles=('minecraft:ash', 0.03), attributes=fog_attributes(-4.0, 12.0)))
-    put(f'data/{NS}/worldgen/biome/decay.json', far_copy(
-        'plains', sky='#8e8a80', fog='#8a8378', particles=('minecraft:white_ash', 0.01),
-        effects={'grass_color': '#7d7a5a', 'foliage_color': '#6f6b4c'}))
+    put(f'data/{NS}/worldgen/biome/decay.json', far_copy('plains'))  # looks like the Far Lands it falls apart from
     put(f'data/{NS}/worldgen/biome/furtherlands.json', biome_copy('plains', no_features=True))
     put(f'data/{NS}/worldgen/biome/voidlands.json', far_copy('plains'))
 
