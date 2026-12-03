@@ -171,14 +171,14 @@ final class Drain extends BlockPopulator {
             Material.DANDELION, Material.CORNFLOWER};
     /** from this far into the Decay (0-1) a sea lies under what is left of it */
     private static final double DECAY_SEA_FROM = 0.6;
-    private static final int SEA_LEVEL = 63;
+    private static final int SEA_DEPTH = 4;
     /** the grass is only on the wall's top (the datapack's surface) */
     private static final int DECAY_TOP_FROM = 290;
 
     /**
      * The Decay: the Far Lands' wall (the datapack makes it, and like the Far Lands' it never changes along the way
      * out, so every chunk of a row going outwards is the same) falling apart block by block: the further out, the more
-     * of its blocks are gone and the more of the rest is bedrock, until only scattered blocks hang in the void. On the
+     * of its blocks are gone, until only scattered blocks hang over a shallow sea at the bottom of the world. On the
      * row's top grass and flowers; in every third row a dungeon in the wall, in one row in 500 a huge old tree - all of it the
      * same in every chunk of the row, so it repeats outwards with the wall. Like the Far Lands, the rows run along x
      * where x is the bigger coordinate, elsewhere along z.
@@ -223,10 +223,9 @@ final class Drain extends BlockPopulator {
         if (hash % 500 == 1) {  // the legendary tree, on the top in the middle of the row
             legendaryTree(region, alongX, x0, z0, maxY, new Random(20261201L + row));
         }
-        // falling apart: blocks gone, some of the rest bedrock; plants go with the block they stood on
+        // falling apart: blocks gone; plants go with the block they stood on
         double t = Math.max(0, (progress - 0.06) / 0.91);
         double gone = Math.min(1, Math.pow(t, 1.3));
-        double bedrock = Math.min(1, Math.max(0, (progress - 0.4) / 0.5)) * 0.3;
         if (gone <= 0) {
             return;
         }
@@ -244,9 +243,6 @@ final class Drain extends BlockPopulator {
                         region.setType(x, y, z, Material.AIR);
                         below = false;
                     } else {
-                        if (m.isSolid() && m != Material.SPAWNER && random.nextDouble() < bedrock) {
-                            region.setType(x, y, z, Material.BEDROCK);
-                        }
                         below = true;
                     }
                 }
@@ -291,11 +287,12 @@ final class Drain extends BlockPopulator {
         }
     }
 
-    /** Further out the Decay falls apart into a sea: everything below sea level that isn't a block is water. */
+    /** Further out a shallow sea lies at the bottom of the Decay, among what is left of the bedrock: the lowest
+     * four layers, wherever there is no block, are water. */
     private static void flood(LimitedRegion region, int x0, int z0, int minY) {
         for (int x = x0; x < x0 + 16; x++) {
             for (int z = z0; z < z0 + 16; z++) {
-                for (int y = minY; y < SEA_LEVEL; y++) {
+                for (int y = minY; y < minY + SEA_DEPTH; y++) {
                     if (region.getType(x, y, z).isAir()) {
                         region.setType(x, y, z, Material.WATER);
                     }
