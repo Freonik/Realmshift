@@ -1,1 +1,97 @@
--1.0
+{
+  "type": "minecraft:max",
+  "left": {
+    "type": "minecraft:max",
+    "left": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": -64,
+        "from_value": 1.3800000000000001,
+        "to_coordinate": 320,
+        "to_value": -6.3
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "realmshift:farlands/further_floor",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "right": 0.2
+      }
+    },
+    "right": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:sub",
+          "left": {
+            "type": "minecraft:noise",
+            "noise": "realmshift:farlands/further_columns",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "right": 0.42
+        },
+        "right": 3.0
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": -64,
+          "from_value": 5.08,
+          "to_coordinate": 320,
+          "to_value": -2.6
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:noise",
+            "noise": "realmshift:farlands/further_tops",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "right": 2.2
+        }
+      }
+    }
+  },
+  "right": {
+    "type": "minecraft:min",
+    "left": {
+      "type": "minecraft:sub",
+      "left": {
+        "type": "minecraft:noise",
+        "noise": "realmshift:farlands/further_islands",
+        "xz_scale": 1.0,
+        "y_scale": 1.6
+      },
+      "right": 0.35
+    },
+    "right": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": 140,
+        "from_value": -1.0,
+        "to_coordinate": 160,
+        "to_value": 0.5
+      },
+      "right": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": 250,
+        "from_value": 0.5,
+        "to_coordinate": 270,
+        "to_value": -1.0
+      }
+    }
+  }
+}

@@ -28,7 +28,6 @@ final class Drain extends BlockPopulator {
     private static final double FAR_RINGS = Zones.START.get("classic") - 100;
     private static final NamespacedKey CHUNKS = new NamespacedKey("realmshift", "chunks");
     private static final NamespacedKey DECAY = new NamespacedKey("realmshift", "decay");
-    private static final NamespacedKey FURTHERLANDS = new NamespacedKey("realmshift", "furtherlands");
     private static final NamespacedKey VOID = new NamespacedKey("realmshift", "voidlands");
     /** In the Void, one chunk in this many gets a small floating island with a tree. */
     private static final int VOID_ISLAND_CHUNKS = 50;
@@ -103,8 +102,7 @@ final class Drain extends BlockPopulator {
 
     /**
      * What a density function can't do, because it needs whole chunks: the Chunks lose whole chunks down to the
-     * void, the Decay repeats one chunk of Far Lands that falls apart block by block, and the Furtherlands get their
-     * building.
+     * void and the Decay falls apart block by block.
      */
     /** The Great Sea's islands (south half, along the middle of its ring): very rarely a tree. */
     private static void islandTree(Random random, int x0, int z0, LimitedRegion region) {
@@ -162,8 +160,6 @@ final class Drain extends BlockPopulator {
             if (r.nextInt(VOID_ISLAND_CHUNKS) == 0) {
                 voidIsland(region, x0 + 8, 70 + r.nextInt(90), z0 + 8, r);
             }
-        } else if (biome.equals(FURTHERLANDS)) {
-            building(region, x0, z0, minY, maxY);
         }
     }
 
@@ -375,32 +371,6 @@ final class Drain extends BlockPopulator {
                 for (int y = minY; y < maxY; y++) {
                     if (!region.getType(x, y, z).isAir()) {
                         region.setType(x, y, z, Material.AIR);
-                    }
-                }
-            }
-        }
-    }
-
-    /** A huge empty building standing in the void: floors every 40 blocks with wide openings, on a grid of pillars. */
-    private static void building(LimitedRegion region, int x0, int z0, int minY, int maxY) {
-        for (int x = x0; x < x0 + 16; x++) {
-            for (int z = z0; z < z0 + 16; z++) {
-                int gx = Math.floorMod(x, 32);
-                int gz = Math.floorMod(z, 32);
-                boolean pillar = gx < 3 && gz < 3;
-                boolean opening = gx >= 10 && gx < 22 && gz >= 10 && gz < 22;
-                for (int y = minY + 24; y < maxY - 16; y++) {
-                    int level = Math.floorMod(y, 40);
-                    Material m = null;
-                    if (pillar) {
-                        m = Material.POLISHED_ANDESITE;
-                    } else if (level < 2 && !opening) {
-                        m = level == 0 ? Material.STONE_BRICKS : Material.SMOOTH_STONE;
-                    } else if (level == 2 && (gx == 3 || gz == 3) && !opening) {
-                        m = Material.STONE_BRICK_WALL;
-                    }
-                    if (m != null) {
-                        region.setType(x, y, z, m);
                     }
                 }
             }

@@ -465,8 +465,17 @@ def far_terrain(g):
     # the Decay: the Far Lands' wall (unchanging along the way out, so it repeats chunk by chunk), which the plugin
     # takes apart block by block into the void (Drain.java)
     named('decay', far_lands_wall(g))
-    # the Furtherlands: the void, with a building the plugin puts into it (Drain.java)
-    named('furtherlands', -1.0)
+    # the Furtherlands, like the Unstable SMP's: a broken landscape - separate columns of land rising from a much
+    # lower floor (about y 5) to between y 80 and 300, and steep islands floating between them
+    k = 0.02
+    further_floor = heightmap(g, 'further_floor', 5, 10, -6)
+    cn = new_noise(g, 'further_columns', -5, (1.0, 0.4))
+    tn = new_noise(g, 'further_tops', -6, (1.0,))
+    columns = mn(mul(sub(noise(cn, 1.0, 0.0), 0.42), 3.0),
+                 add(gradient(-64, (190 + 64) * k, 320, (190 - 320) * k), mul(noise(tn, 1.0, 0.0), 110 * k)))
+    isl = new_noise(g, 'further_islands', -5, (1.0, 0.5))
+    islands = mn(sub(noise(isl, 1.0, 1.6), 0.35), band(160, 250, 20))
+    named('furtherlands', mx(further_floor, columns, islands))
     # the Void: empty; now and then a small floating island with a tree (Drain.java)
     named('voidlands', -1.0)
     return t

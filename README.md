@@ -36,7 +36,7 @@ From the spawn outwards, in every direction. Up to the Mist and the Great Sea th
 | 105 000 | 107 000 | Far Lands |
 | 107 000 | 112 000 | **The Fabric**: a black fog, you see only a few blocks |
 | 112 000 | 122 000 | **The Decay**: like the Unstable SMP's - the Far Lands' bare stone wall, the same chunk after chunk along the way out, falling apart block by block: ever more blocks gone and more of the rest bedrock, until single blocks hang over a sea that fills its outer part (grass and flowers on the top, in every third row a dungeon with a spawner and chests, in one row in 500 a huge old tree) |
-| 122 000 | 127 000 | **The Furtherlands**: a building standing in the void |
+| 122 000 | 127 000 | **The Furtherlands**: like the Unstable SMP's - a broken landscape of separate columns of land rising from a much lower floor (about y 5) up to y 80-300, with steep islands floating between them |
 | 127 000 | | **The Void**: forever; in about one chunk in 50 a small floating island with a tree |
 
 Neighbouring rings blend into each other over about 50 blocks, along borders that wobble; from the end of the Far Lands on every ring is cut off sheer, straight down. From the Far Lands outwards there are no animals at all; everywhere else new chunks come with a tenth of the usual herds. Past the first Far Lands (37 000) and in the Underworld firework rockets no longer boost an elytra.
