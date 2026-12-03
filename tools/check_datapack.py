@@ -80,6 +80,12 @@ def main():
         OLD = version == '26.2'
         before = len(problems)
         check_pack()
+        # nothing generates in the Far Lands, the Decay and the Void but what the terrain and the plugin make: no ores
+        for b in ('far_lands', 'decay', 'voidlands', 'furtherlands'):
+            with open(os.path.join(PACK, 'data', 'realmshift', 'worldgen', 'biome', b + '.json')) as f:
+                biome = json.load(f)
+            if any(biome['features']) or biome.get('carvers'):
+                problems.append(f'{b}: has features or carvers (ores, plants...): it must have none')
         if len(problems) == before:
             print(f'{version}: datapack OK')
         else:

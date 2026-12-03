@@ -597,9 +597,11 @@ def far_biomes():
     put(f'data/{NS}/worldgen/biome/fabric.json', biome_copy(
         'plains', sky='#000000', fog='#000000', music=silent, no_features=True,
         particles=('minecraft:ash', 0.03), attributes=fog_attributes(-4.0, 12.0)))
-    put(f'data/{NS}/worldgen/biome/decay.json', far_copy('plains'))  # looks like the Far Lands it falls apart from
+    # the Decay: looks like the Far Lands it falls apart from, and like them has no ores or anything else (its grass,
+    # flowers, dungeons and tree are the plugin's)
+    put(f'data/{NS}/worldgen/biome/decay.json', biome_copy('plains', no_features=True))
     put(f'data/{NS}/worldgen/biome/furtherlands.json', biome_copy('plains', no_features=True))
-    put(f'data/{NS}/worldgen/biome/voidlands.json', far_copy('plains'))
+    put(f'data/{NS}/worldgen/biome/voidlands.json', biome_copy('plains', no_features=True))  # (its islands: the plugin's)
 
 
 # The Mist's biomes: the snowy vanilla ones under a thick fog. (vanilla biome, humidity, continentalness, erosion)
