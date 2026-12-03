@@ -245,6 +245,7 @@ else
   [ "$(st overworld 121800 0 water)" -ge 90 ] || fail "no sea under the end of the Decay ($(st overworld 121800 0 water)% water)"
   [ "$(r furtherlands max)" -ge 180 ] || fail "no high columns in the Furtherlands (max $(r furtherlands max))"
   [ "$(r furtherlands min)" -le 30 ] || fail "the Furtherlands have no low floor between their columns (min $(r furtherlands min))"
+  [ "$(r furtherlands avg)" -le 110 ] || fail "the Furtherlands' columns stand too close (avg height $(r furtherlands avg))"
   [ "$(r furtherlands void)" -le 5 ] || fail "the Furtherlands' floor has holes into the void ($(r furtherlands void)% void)"
   [ "$(r voidlands void)" -ge 85 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
   [ "$(st overworld 129500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 129500 0 lava)%)"
