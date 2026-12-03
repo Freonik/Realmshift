@@ -311,9 +311,10 @@ assert len(RINGS) == len(ZONES) - 1
 # at 0 on every other climate axis, which the router gives in that ring, so nothing else can be closer there -
 # and in the vanilla terrain they are always further away than a vanilla biome.
 MIST_TEMPERATURE = 2.0
-FAR_TEMPERATURE = {z: round(1.4 + 0.03 * k, 4) for k, z in enumerate(FAR)}
-FAR_TEMPERATURE['classic'] = 1.37  # the Far Lands have one biome of their own too
-FAR_TEMPERATURE['gap'] = 1.37
+# (well above anything vanilla's temperature noise reaches, so no ring's biome turns up in the vanilla rings)
+FAR_TEMPERATURE = {z: round(1.62 + 0.02 * k, 4) for k, z in enumerate(FAR)}
+FAR_TEMPERATURE['classic'] = 1.6  # the Far Lands have one biome of their own too
+FAR_TEMPERATURE['gap'] = 1.6
 # far rings that use a vanilla biome instead of one of ours
 FAR_BIOME = {}
 
@@ -615,6 +616,9 @@ def point(v):
     return [v, v]
 
 
+ANY = (-2.0, 2.0)
+
+
 def entry(biome, temperature, humidity=0.0, continentalness=0.0, erosion=0.0, weirdness=0.0, depth=0.0):
     def p(v):
         return list(v) if isinstance(v, (tuple, list)) else point(v)
@@ -780,11 +784,14 @@ def overworld():
     mist_biomes()
     put(f'data/{NS}/tags/worldgen/biome/mist.json', {'values': [f'{NS}:mist_{b}' for b, _, _, _ in MIST_BIOMES]})
     biomes = list(vanilla_biome_parameters('overworld'))
+    # Our biomes match whatever the other parameters are (only the temperature the router gives a ring picks
+    # them), so no vanilla biome - with its trees and animals - turns up in a ring, at any height.
     for b, h, c, e in MIST_BIOMES:
-        biomes.append(entry(f'{NS}:mist_{b}', MIST_TEMPERATURE, humidity=h, continentalness=c, erosion=e))
-    biomes.append(entry(f'{NS}:far_lands', FAR_TEMPERATURE['classic']))
+        biomes.append(entry(f'{NS}:mist_{b}', MIST_TEMPERATURE, humidity=h, continentalness=c, erosion=e,
+                            weirdness=ANY, depth=ANY))
+    biomes.append(entry(f'{NS}:far_lands', FAR_TEMPERATURE['classic'], *[ANY] * 5))
     for z in FAR:
-        biomes.append(entry(FAR_BIOME.get(z, f'{NS}:{z}'), FAR_TEMPERATURE[z]))
+        biomes.append(entry(FAR_BIOME.get(z, f'{NS}:{z}'), FAR_TEMPERATURE[z], *[ANY] * 5))
     put('data/minecraft/dimension/overworld.json', {
         'type': 'minecraft:overworld',
         'generator': {'type': 'minecraft:noise', 'settings': 'minecraft:overworld',
@@ -1109,7 +1116,7 @@ def sort_features(order):
 
 # ---------------------------------------------------------------- main
 
-# The far rings' biomes: no animals at all. Everywhere else in the overworld: a tenth of the herds new chunks
+# The far rings' biomes: no animals at all (and the Far Lands' own: no mobs at all). Everywhere else in the overworld: a tenth of the herds new chunks
 # come with (the mob cap keeps the ones spawning later down to a few).
 FAR_BIOMES = ('far_lands', 'flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'rainbow_forest',
               'ravager_desert', 'spikes', 'floating', 'sand', 'chunks', 'fabric', 'decay', 'furtherlands', 'voidlands')
@@ -1133,6 +1140,8 @@ def fewer_animals():
             name = path.rsplit('/', 1)[1][:-5]
             if name in FAR_BIOMES:
                 thin(files[path], 0)
+                if name == 'far_lands':  # nothing at all spawns in the Far Lands themselves
+                    files[path]['attributes'].pop('minecraft:gameplay/natural_mob_spawns', None)
             elif name.startswith('mist_'):
                 thin(files[path], ANIMAL_HERDS)
     for f in sorted(os.listdir(os.path.join(VANILLA, 'worldgen', 'biome'))):

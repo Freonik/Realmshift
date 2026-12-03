@@ -5,6 +5,9 @@ import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.SpawnCategory;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Tameable;
+import com.destroystokyo.paper.event.entity.EntityAddToWorldEvent;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.entity.Player;
@@ -210,19 +213,49 @@ final class Underworld implements Listener {
 
     // ---------------------------------------------------------------- nothing spawns
 
-    /** From the Far Lands outwards no animals spawn by themselves (natural spawns and with new chunks). */
+    /** From the Far Lands outwards no animals spawn by themselves (natural spawns and with new chunks), and in the
+     * Far Lands themselves (and their strips between the rings) no monsters either. */
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onAnimalSpawn(CreatureSpawnEvent e) {
         Location l = e.getLocation();
-        if (!animalsOff || e.getEntity().getSpawnCategory() != SpawnCategory.ANIMAL
-                || l.getWorld().getEnvironment() != World.Environment.NORMAL
-                || Zones.distance(l.getX(), l.getZ()) < Zones.START.get("classic")) {
+        if (!animalsOff || l.getWorld().getEnvironment() != World.Environment.NORMAL) {
+            return;
+        }
+        SpawnCategory category = e.getEntity().getSpawnCategory();
+        boolean off = category == SpawnCategory.ANIMAL
+                ? Zones.distance(l.getX(), l.getZ()) >= Zones.START.get("classic")
+                : category == SpawnCategory.MONSTER && Zones.at(l.getX(), l.getZ()).equals("classic");
+        if (!off) {
             return;
         }
         switch (e.getSpawnReason()) {
             case NATURAL, CHUNK_GEN, DEFAULT -> e.setCancelled(true);
             default -> {
             }
+        }
+    }
+
+    /** Whatever got past the spawn events: an animal from the Far Lands on, or a monster in the Far Lands' own
+     * strips, that came by itself (spawned or with its chunk) is taken away as it enters the world - also the ones
+     * from before, when their chunk loads. Named and tamed ones stay. */
+    @EventHandler
+    public void onAdd(EntityAddToWorldEvent e) {
+        Entity en = e.getEntity();
+        if (!animalsOff || en.getWorld().getEnvironment() != World.Environment.NORMAL || en.customName() != null
+                || en instanceof Tameable t && t.isTamed()) {
+            return;
+        }
+        CreatureSpawnEvent.SpawnReason reason = en.getEntitySpawnReason();
+        if (reason != CreatureSpawnEvent.SpawnReason.NATURAL && reason != CreatureSpawnEvent.SpawnReason.CHUNK_GEN) {
+            return;
+        }
+        SpawnCategory category = en.getSpawnCategory();
+        Location l = en.getLocation();
+        boolean gone = category == SpawnCategory.ANIMAL
+                ? Zones.distance(l.getX(), l.getZ()) >= Zones.START.get("classic")
+                : category == SpawnCategory.MONSTER && Zones.at(l.getX(), l.getZ()).equals("classic");
+        if (gone) {
+            Bukkit.getScheduler().runTask(plugin, en::remove);
         }
     }
 

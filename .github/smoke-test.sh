@@ -191,6 +191,15 @@ else
   # from the Far Lands on the rings are squares: Far Lands on the diagonal at 27,500 x and z, vanilla at 20,000
   check_biome minecraft:overworld 27500 100 27500 realmshift:far_lands square_far_lands || fail "the Far Lands aren't a square (none at 27500 27500)"
   check_biome minecraft:overworld 20000 70 20000 '#minecraft:is_overworld' square_vanilla || fail "not vanilla at 20000 20000"
+  # the rings' biomes hold at every height and spot (no vanilla biome - trees, animals - leaking in)
+  for p in "32000 -50 0" "32000 60 1500" "32000 200 -2500" "32000 300 700" "30500 -20 3300" "27200 120 -900"; do
+    read -r bx by bz <<< "$p"
+    check_biome minecraft:overworld $bx $by $bz realmshift:far_lands "fl_${bx}_${by}_${bz}" || fail "not the Far Lands biome at $p"
+  done
+  for p in "39500 -50 0" "39500 250 2100" "39500 100 -3700"; do
+    read -r bx by bz <<< "$p"
+    check_biome minecraft:overworld $bx $by $bz realmshift:flowery_plains "fp_${bx}_${by}_${bz}" || fail "not the Flowery Plains biome at $p"
+  done
   # no shore: the wall stands right at the Far Lands' border
   preview overworld 32 27100 0
   [ "$(st overworld 27100 0 max)" -ge 300 ] || fail "the Far Lands wall doesn't rise right at 27000 (max $(st overworld 27100 0 max))"
