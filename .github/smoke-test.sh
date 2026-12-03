@@ -159,7 +159,11 @@ else
     check_biome minecraft:overworld $v 70 0 '#minecraft:is_overworld' vanilla_$v || fail "not vanilla at $v"
   done
 
-    for z in $NEAR; do preview overworld 48 "${MID[$z]}" "${ZP[$z]:-0}"; done
+    # (the Amplified a bigger piece: its peaks are few and far between)
+    for z in $NEAR; do
+      rad=48; [ "$z" = amplified ] && rad=64
+      preview overworld $rad "${MID[$z]}" "${ZP[$z]:-0}"
+    done
   [ "$(r amplified max)" -ge 170 ] || fail "the Amplified isn't amplified (max $(r amplified max))"
   [ "$(r amplified water)" -le 45 ] || fail "the Amplified is mostly water ($(r amplified water)%)"
   [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
