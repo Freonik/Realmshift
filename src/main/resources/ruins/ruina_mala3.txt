@@ -1,0 +1,26 @@
+7 5 7
+23
+minecraft:air
+minecraft:mud
+minecraft:soul_soil
+minecraft:soul_sand
+minecraft:deepslate_tile_slab[type=bottom,waterlogged=false]
+minecraft:cobbled_deepslate_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+minecraft:cobbled_deepslate_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+minecraft:deepslate_tiles
+minecraft:polished_blackstone_slab[type=bottom,waterlogged=false]
+minecraft:polished_deepslate_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+minecraft:polished_deepslate_slab[type=bottom,waterlogged=false]
+minecraft:deepslate_bricks
+minecraft:cracked_polished_blackstone_bricks
+minecraft:tuff
+minecraft:blackstone_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+minecraft:polished_blackstone_bricks
+minecraft:polished_deepslate_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+minecraft:weathered_copper_chest[facing=north,type=single,waterlogged=false]
+minecraft:polished_deepslate_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+minecraft:cobbled_deepslate
+minecraft:blackstone_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+minecraft:polished_deepslate_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+minecraft:cracked_deepslate_tiles
+12123322311312232452113267331117321232211333212328900a000bc0de00fc00f09gh00da0d400i40jfccj00800e0000000000kg0fj00a000900c000000d000f00if0cl0000000000000000a848m000004d008a00c008800d00848el0000000000000000000040000000000000a00000a80000a4400000000

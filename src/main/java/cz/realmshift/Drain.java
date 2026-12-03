@@ -398,7 +398,7 @@ final class Drain extends BlockPopulator {
     private static final int CRYSTAL_CHUNKS = 90;
     private static final int RUIN_CHUNKS = 2500;
 
-    /** Now and then green crystals on the Underworld's plain and in the maze, very rarely a ruin on the plain. */
+    /** Now and then green crystals on the Underworld's plain and in the maze, very rarely a ruin (one of the built ones) on the plain. */
     private static void decorate(Random random, int x0, int z0, LimitedRegion region) {
         NamespacedKey biome = region.getBiome(x0 + 8, FLOOR_SEARCH - 30, z0 + 8).getKey();
         boolean plain = biome.equals(PLAIN);
@@ -416,7 +416,7 @@ final class Drain extends BlockPopulator {
         if (plain && random.nextInt(RUIN_CHUNKS) == 0) {
             int y = floor(region, x0 + 8, z0 + 8);
             if (y != Integer.MIN_VALUE) {
-                ruin(random, x0 + 4, y, z0 + 4, region);
+                Ruins.place(random, x0 + 8, y, z0 + 8, region);
             }
         }
     }
@@ -445,37 +445,6 @@ final class Drain extends BlockPopulator {
                     }
                 }
             }
-        }
-    }
-
-    /** A small ruined shrine: a cracked floor, broken pillars and part of an arch. */
-    private static void ruin(Random random, int x0, int y, int z0, LimitedRegion region) {
-        Material[] stone = {Material.DEEPSLATE_BRICKS, Material.CRACKED_DEEPSLATE_BRICKS, Material.DEEPSLATE_TILES,
-                Material.POLISHED_BLACKSTONE_BRICKS, Material.CRACKED_POLISHED_BLACKSTONE_BRICKS};
-        for (int x = 0; x < 9; x++) {
-            for (int z = 0; z < 9; z++) {
-                if (random.nextInt(5) > 0) {
-                    set(region, x0 + x, y, z0 + z, stone[random.nextInt(stone.length)]);
-                }
-            }
-        }
-        int[][] pillars = {{0, 0}, {8, 0}, {0, 8}, {8, 8}, {4, 0}, {4, 8}};
-        for (int[] p : pillars) {
-            int height = 2 + random.nextInt(9);
-            for (int k = 1; k <= height; k++) {
-                set(region, x0 + p[0], y + k, z0 + p[1], stone[random.nextInt(stone.length)]);
-            }
-        }
-        // what is left of an arch between two pillars
-        int top = 8 + random.nextInt(3);
-        for (int x = 0; x <= 8; x++) {
-            if (random.nextInt(3) > 0) {
-                set(region, x0 + x, y + top, z0, stone[random.nextInt(stone.length)]);
-            }
-        }
-        for (int k = 1; k < top; k++) {
-            set(region, x0, y + k, z0, Material.DEEPSLATE_BRICKS);
-            set(region, x0 + 8, y + k, z0, Material.DEEPSLATE_BRICKS);
         }
     }
 

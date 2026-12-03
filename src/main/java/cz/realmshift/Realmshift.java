@@ -46,6 +46,7 @@ public final class Realmshift extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
+        Ruins.load(getLogger());
         saveDefaultConfig();
         preview = new Preview(this);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->

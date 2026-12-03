@@ -1,0 +1,26 @@
+7 5 7
+23
+minecraft:air
+minecraft:soul_sand
+minecraft:soul_soil
+minecraft:mud
+minecraft:cobbled_deepslate
+minecraft:cracked_polished_blackstone_bricks
+minecraft:polished_deepslate_slab[type=bottom,waterlogged=false]
+minecraft:polished_blackstone_bricks
+minecraft:tuff
+minecraft:blackstone_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+minecraft:cracked_deepslate_bricks
+minecraft:cobbled_deepslate_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+minecraft:cobbled_deepslate_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]
+minecraft:polished_blackstone_slab[type=bottom,waterlogged=false]
+minecraft:cracked_deepslate_tiles
+minecraft:deepslate_bricks
+minecraft:deepslate_tiles
+minecraft:polished_deepslate_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+minecraft:blackstone_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]
+minecraft:polished_deepslate_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+minecraft:deepslate_tile_slab[type=bottom,waterlogged=false]
+minecraft:polished_deepslate_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]
+minecraft:blackstone_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]
+332231132221112242e22112f111322423223223312321223000000004805400800050060066005000700g7d540000000000000000h809400i00080000000005000500e70j90000000000000000ak68a00l000b000000b00d000700dm88c0000000000000000000660006000000000000000kd000000d00000000
