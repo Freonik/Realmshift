@@ -1,4 +1,4 @@
-# Realmshift - the overworld corrupts from 75,000 blocks on, and the Underworld lies below the nether.
+# Realmshift - the overworld corrupts in rings from 10,000 blocks on, and the Underworld lies below the nether.
 #
 # The terrain comes with the plugin (a datapack it enables by itself); nothing here changes it.
 # Admins: /realmshift zone (which ring am I in), /realmshift goto <ring>, /realmshift preview <world> ...
@@ -9,6 +9,8 @@
 # pistons - and nothing spawns there (except by commands and plugins).
 underworld:
   protect: true
+  # firework rockets don't boost an elytra in the Underworld
+  no-elytra-rockets: true
 
 # no animals spawn by themselves from the Far Lands (27,000 blocks) outwards
 far-lands-without-animals: true

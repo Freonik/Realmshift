@@ -10,8 +10,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
 
 /**
- * Past the first Far Lands (where the Flowery Plains start) firework rockets don't boost an elytra any more: the far
- * rings are crossed by walking, or gliding without a boost.
+ * Past the first Far Lands (where the Flowery Plains start) and in the Underworld firework rockets don't boost an
+ * elytra: those are crossed by walking, or gliding without a boost.
  */
 final class Rockets implements Listener {
 
@@ -29,8 +29,11 @@ final class Rockets implements Listener {
     public void onBoost(PlayerElytraBoostEvent event) {
         Player p = event.getPlayer();
         int from = plugin.getConfig().getInt("no-elytra-rockets-from", Zones.START.get("flowery_plains"));
-        if (from <= 0 || p.getWorld().getEnvironment() != World.Environment.NORMAL
-                || Zones.distance(p.getX(), p.getZ()) < from) {
+        boolean far = from > 0 && p.getWorld().getEnvironment() == World.Environment.NORMAL
+                && Zones.distance(p.getX(), p.getZ()) >= from;
+        boolean underworld = plugin.getConfig().getBoolean("underworld.no-elytra-rockets", true)
+                && Underworld.isUnderworld(p.getLocation());
+        if (!far && !underworld) {
             return;
         }
         event.setCancelled(true);
