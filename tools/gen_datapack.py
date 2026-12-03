@@ -471,10 +471,10 @@ def far_terrain(g):
     further_floor = heightmap(g, 'further_floor', 5, 10, -6)
     cn = new_noise(g, 'further_columns', -4, (1.0, 0.3))
     tn = new_noise(g, 'further_tops', -6, (1.0,))
-    columns = mn(mul(sub(noise(cn, 1.0, 0.0), 0.6), 3.0),
+    columns = mn(mul(sub(noise(cn, 1.0, 0.0), 0.3), 3.0),
                  add(gradient(-64, (190 + 64) * k, 320, (190 - 320) * k), mul(noise(tn, 1.0, 0.0), 110 * k)))
     isl = new_noise(g, 'further_islands', -5, (1.0, 0.5))
-    islands = mn(sub(noise(isl, 1.0, 1.6), 0.35), band(160, 250, 20))
+    islands = mn(sub(noise(isl, 1.0, 1.6), 0.55), band(160, 250, 20))
     named('furtherlands', mx(further_floor, columns, islands))
     # the Void: empty; now and then a small floating island with a tree (Drain.java)
     named('voidlands', -1.0)

@@ -35,7 +35,7 @@
             "xz_scale": 1.0,
             "y_scale": 0.0
           },
-          "right": 0.6
+          "right": 0.3
         },
         "right": 3.0
       },
@@ -72,7 +72,7 @@
         "xz_scale": 1.0,
         "y_scale": 1.6
       },
-      "right": 0.35
+      "right": 0.55
     },
     "right": {
       "type": "minecraft:min",
