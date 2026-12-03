@@ -1,7 +1,6 @@
 package cz.realmshift;
 
 import com.destroystokyo.paper.event.player.PlayerElytraBoostEvent;
-import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -38,9 +37,5 @@ final class Rockets implements Listener {
         }
         event.setCancelled(true);
         event.setShouldConsume(false);
-        String text = plugin.getConfig().getString("messages.no-rockets", "");
-        if (!text.isEmpty()) {
-            p.sendActionBar(MiniMessage.miniMessage().deserialize(text));
-        }
     }
 }

@@ -64,7 +64,6 @@ messages:
   ban-reason: "You ran out of lives. Come back when the ban ends."
   lives-of: "<player> has <white><lives></white> lives."
   unbanned: "<player> is unbanned and has full lives again."
-  no-rockets: "<red>Rockets don't work out here."
   no-private-messages: "<red>Private messages are off. Talk to people in person."
   nobody-heard: "<dark_gray><i>Nobody was close enough to hear you."
   unknown-player: "<red>Nobody called <player> has played here."
