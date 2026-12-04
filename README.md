@@ -30,7 +30,7 @@ From the spawn outwards, in every direction. Up to the Mist and the Great Sea th
 | 84 000 | 86 000 | Far Lands |
 | 86 000 | 91 000 | **The Floating islands**: from the top of the world down to the void, carrying every vanilla land biome (no oceans, no water or lava) |
 | 91 000 | 93 000 | Far Lands |
-| 93 000 | 98 000 | **The Sand**: steep sand mountains like the Unstable SMP's, sharp ridges and peaks up to about y 250 with narrow valleys |
+| 93 000 | 98 000 | **The Sand Far Lands** |
 | 98 000 | 100 000 | Far Lands |
 | 100 000 | 105 000 | **The Chunks**: whole chunks missing, down to the void |
 | 105 000 | 107 000 | Far Lands |
