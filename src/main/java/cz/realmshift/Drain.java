@@ -166,22 +166,18 @@ final class Drain extends BlockPopulator {
     // the Decay
     private static final EntityType[] SPAWNER_MOBS = {EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER,
             EntityType.CAVE_SPIDER};
-    private static final Material[] PLANTS = {Material.SHORT_GRASS, Material.SHORT_GRASS, Material.SHORT_GRASS,
-            Material.SHORT_GRASS, Material.SHORT_GRASS, Material.SHORT_GRASS, Material.POPPY, Material.POPPY,
-            Material.DANDELION, Material.CORNFLOWER};
     /** from this far into the Decay (0-1) a sea lies under what is left of it */
     private static final double DECAY_SEA_FROM = 0.6;
     private static final int SEA_DEPTH = 4;
-    /** the grass is only on the wall's top (the datapack's surface) */
+    /** the wall's top, where the legendary tree stands */
     private static final int DECAY_TOP_FROM = 290;
 
     /**
      * The Decay: the Far Lands' wall (the datapack makes it, and like the Far Lands' it never changes along the way
      * out, so every chunk of a row going outwards is the same) falling apart block by block: the further out, the more
-     * of its blocks are gone, until only scattered blocks hang over a shallow sea at the bottom of the world. On the
-     * row's top grass and flowers; in every third row a dungeon in the wall, in one row in 500 a huge old tree - all of it the
-     * same in every chunk of the row, so it repeats outwards with the wall. Like the Far Lands, the rows run along x
-     * where x is the bigger coordinate, elsewhere along z.
+     * of its blocks are gone, until only scattered blocks hang over a shallow sea at the bottom of the world. Bare stone, like the
+     * Unstable SMP's. In every third row a dungeon in the wall, in one row in 500 a huge old tree on its top - both the
+     * same in every chunk of their row, so they repeat outwards with the wall (and fall apart with it).
      */
     private static void decay(LimitedRegion region, int chunkX, int chunkZ, int minY, int maxY, double progress,
                               Random random) {
@@ -198,22 +194,6 @@ final class Drain extends BlockPopulator {
         boolean alongX = Math.abs(x0 + 8) >= Math.abs(z0 + 8);
         int row = alongX ? chunkZ : chunkX;
         int hash = Math.floorMod(row * 73856093 ^ (alongX ? 19349663 : 83492791), 1 << 20);
-        // what lies on the row: it depends only on the position across and the height, so it repeats along the row
-        for (int a = 0; a < 16; a++) {
-            for (int i = 0; i < 16; i++) {
-                int wx = alongX ? x0 + a : x0 + i, wz = alongX ? z0 + i : z0 + a;
-                int across = alongX ? wz : wx;
-                for (int y = maxY - 2; y >= DECAY_TOP_FROM; y--) {
-                    if (region.getType(wx, y, wz) == Material.GRASS_BLOCK) {
-                        long h = (across * 341873128712L + y * 132897987541L) * 0x5DEECE66DL;
-                        if (Math.floorMod(h >>> 17, 4) == 0 && region.getType(wx, y + 1, wz).isAir()) {
-                            region.setType(wx, y + 1, wz, PLANTS[Math.floorMod(h >>> 23, PLANTS.length)]);
-                        }
-                        break;
-                    }
-                }
-            }
-        }
         if (hash % 3 == 0) {  // a dungeon in the wall, the same spot in every chunk of the row
             int i = 4 + (hash / 3) % 8;
             int y = minY + 60 + (hash / 41) % Math.max(1, DECAY_TOP_FROM - minY - 90);
@@ -301,17 +281,22 @@ final class Drain extends BlockPopulator {
         }
     }
 
-    /** A huge old oak: a 2x2 trunk 16-21 high under a ball of leaves, on the highest grass in the chunk's middle. */
+    /** A huge old oak: a 2x2 trunk 16-21 high under a ball of leaves, on the top of the wall in the chunk's middle. */
     private static void legendaryTree(LimitedRegion region, boolean alongX, int x0, int z0, int maxY, Random r) {
         int ground = -1;
         for (int y = maxY - 2; y >= DECAY_TOP_FROM; y--) {
-            if (region.getType(x0 + 8, y, z0 + 8) == Material.GRASS_BLOCK) {
+            if (region.getType(x0 + 8, y, z0 + 8).isSolid()) {
                 ground = y;
                 break;
             }
         }
         if (ground < 0) {
             return;
+        }
+        for (int a = 7; a <= 8; a++) {  // a little dirt for the roots on the bare stone
+            for (int i = 7; i <= 8; i++) {
+                region.setType(x0 + a, ground, z0 + i, Material.DIRT);
+            }
         }
         int height = 16 + r.nextInt(6);
         int cy = ground + height;

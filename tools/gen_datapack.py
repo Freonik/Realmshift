@@ -789,10 +789,8 @@ def overworld():
         # the Far Lands: stone, with grass and dirt on every ledge (no deepslate, no ore veins, no sand - sand is the
         # Sand's)
         on_biome('far_lands', grassy),
-        # the Decay: bare stone like the Unstable SMP's, grass only on the wall's flat top
-        on_biome('decay', seq(cond(y_above(300), seq(cond(ON_FLOOR, block('minecraft:grass_block')),
-                                                    cond(UNDER_FLOOR, block('minecraft:dirt')))),
-                              block('minecraft:stone'))),
+        # the Decay: bare stone like the Unstable SMP's, no grass anywhere
+        on_biome('decay', block('minecraft:stone')),
         on_biome(['flowery_plains', 'red_plains', 'midnight_forest', 'floating', 'chunks', 'voidlands'],
                  seq(cond(ON_FLOOR, block('minecraft:grass_block')), cond(UNDER_FLOOR, block('minecraft:dirt')))),
         # the Great Sea's islands: sand, with a patch of grass on top (a deep ocean never has land this high
