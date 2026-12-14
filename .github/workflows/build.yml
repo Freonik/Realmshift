@@ -94,6 +94,40 @@ jobs:
           name: previews-${{ matrix.part }}
           path: target/previews
 
+  # scripted players (mineflayer, via ViaVersion + ViaBackwards on the test server only) against the server rules:
+  # lives and bans, no private messages, the chat range, the hidden F3 coordinates, no elytra rockets, the locked
+  # Underworld, the mob caps - what the smoke test can't check without a player
+  player-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: Realmshift
+          path: target
+
+      - name: Real Paper 26.3 server with real players
+        run: MC_VERSION=26.3 bash .github/player-test/run.sh
+
+      - name: Upload console
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: player-test-console
+          path: target/player-test/console.log
+
   previews:
     needs: test
     if: always() && github.ref == 'refs/heads/main'

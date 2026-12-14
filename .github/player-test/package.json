@@ -1,0 +1,9 @@
+{
+  "name": "realmshift-player-test",
+  "private": true,
+  "description": "Scripted players against the Realmshift server rules on a real Paper server (CI only)",
+  "dependencies": {
+    "mineflayer": "4.39.1",
+    "vec3": "0.1.10"
+  }
+}
