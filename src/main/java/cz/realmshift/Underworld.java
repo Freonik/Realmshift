@@ -181,8 +181,12 @@ final class Underworld implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onPistonExtend(BlockPistonExtendEvent e) {
-        cancelIf(e, locked(e.getBlock()) || anyLocked(e.getBlocks())
-                || locked(e.getBlock().getRelative(e.getDirection(), e.getBlocks().size() + 1)));
+        // where the head and every pushed block go (with slime blocks they aren't one line in front of the piston)
+        boolean into = locked(e.getBlock().getRelative(e.getDirection()));
+        for (Block b : e.getBlocks()) {
+            into |= locked(b.getRelative(e.getDirection()));
+        }
+        cancelIf(e, into || locked(e.getBlock()) || anyLocked(e.getBlocks()));
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)

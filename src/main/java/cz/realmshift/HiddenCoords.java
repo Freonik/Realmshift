@@ -22,7 +22,8 @@ import java.util.UUID;
  * In the Far Lands (and everything past them) and in the Underworld the F3 screen shows no coordinates: the player's
  * client is switched to reduced debug info there (the same as the reduced_debug_info game rule, but for that player
  * only) and back outside. Paper has no API for it, so the entity event that does it (22 on, 23 off) is sent through
- * the server's own classes, found by reflection; if that ever fails, it is logged once and the feature stays off.
+ * the server's own classes, found by reflection at the start; if they can't be found, that is logged and the feature
+ * stays off.
  */
 final class HiddenCoords implements Listener {
 
@@ -31,18 +32,42 @@ final class HiddenCoords implements Listener {
     private final Plugin plugin;
     /** what each player's client was last told (absent: unknown, e.g. just joined or changed world) */
     private final Map<UUID, Boolean> sent = new HashMap<>();
-    private boolean broken;
+    /** the server's classes, found once at the start (all null when they can't be: the feature is off then) */
     private Constructor<?> packetConstructor;
     private Method getHandle, send;
     private Field connection;
+    private boolean warned;
 
     HiddenCoords(Plugin plugin) {
         this.plugin = plugin;
     }
 
     void start() {
+        try {
+            // CraftPlayer.getHandle() -> ServerPlayer, its public field connection, and that one's send(Packet)
+            Class<?> craftPlayer = Class.forName(Bukkit.getServer().getClass().getPackageName() + ".entity.CraftPlayer");
+            Class<?> serverPlayer = Class.forName("net.minecraft.server.level.ServerPlayer");
+            Class<?> packet = Class.forName("net.minecraft.network.protocol.Packet");
+            Method handle = craftPlayer.getMethod("getHandle");
+            Field conn = serverPlayer.getField("connection");
+            Method sendPacket = conn.getType().getMethod("send", packet);
+            Constructor<?> event = Class.forName("net.minecraft.network.protocol.game.ClientboundEntityEventPacket")
+                    .getConstructor(Class.forName("net.minecraft.world.entity.Entity"), byte.class);
+            getHandle = handle;
+            connection = conn;
+            send = sendPacket;
+            packetConstructor = event;
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            plugin.getLogger().warning("Can't hide the F3 coordinates on this server version (" + e + "); left as they are.");
+            return;
+        }
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         Bukkit.getScheduler().runTaskTimer(plugin, this::check, 20L, 10L);
+    }
+
+    /** Were the server's classes found (the smoke test checks it)? */
+    boolean ready() {
+        return packetConstructor != null;
     }
 
     private boolean hidden(Player p) {
@@ -55,9 +80,6 @@ final class HiddenCoords implements Listener {
     }
 
     private void check() {
-        if (broken) {
-            return;
-        }
         for (Player p : Bukkit.getOnlinePlayers()) {
             boolean want = hidden(p);
             Boolean was = sent.get(p.getUniqueId());
@@ -92,43 +114,21 @@ final class HiddenCoords implements Listener {
         sent.remove(e.getPlayer().getUniqueId());
     }
 
+    /** Tells the client; false when that failed (for this player only, e.g. one leaving right now: tried again later). */
     private boolean send(Player p, boolean reduced) {
         try {
-            if (packetConstructor == null) {
-                Class<?> packet = Class.forName("net.minecraft.network.protocol.game.ClientboundEntityEventPacket");
-                Class<?> entity = Class.forName("net.minecraft.world.entity.Entity");
-                packetConstructor = packet.getConstructor(entity, byte.class);
-                getHandle = p.getClass().getMethod("getHandle");
-            }
             Object handle = getHandle.invoke(p);
-            if (connection == null) {
-                connection = handle.getClass().getField("connection");
-            }
             Object conn = connection.get(handle);
             if (conn == null) {
                 return false;
             }
-            if (send == null) {
-                Class<?> packetType = Class.forName("net.minecraft.network.protocol.Packet");
-                send = conn.getClass().getMethod("send", packetType);
-            }
             send.invoke(conn, packetConstructor.newInstance(handle, reduced ? REDUCED : FULL));
             return true;
         } catch (ReflectiveOperationException | RuntimeException e) {
-            broken = true;
-            plugin.getLogger().warning("Can't hide the F3 coordinates on this server version (" + e + "); left as they are.");
-            return false;
-        }
-    }
-
-    /** For the smoke test: can it reach the server's classes? */
-    boolean ready() {
-        try {
-            Class.forName("net.minecraft.network.protocol.game.ClientboundEntityEventPacket")
-                    .getConstructor(Class.forName("net.minecraft.world.entity.Entity"), byte.class);
-            Class.forName("net.minecraft.network.protocol.Packet");
-            return true;
-        } catch (ReflectiveOperationException e) {
+            if (!warned) {
+                warned = true;
+                plugin.getLogger().warning("Couldn't switch the F3 coordinates for " + p.getName() + " (" + e + "); trying again.");
+            }
             return false;
         }
     }

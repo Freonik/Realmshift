@@ -114,7 +114,8 @@ final class SmpRules implements Listener {
         }
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    /** (A death another plugin cancelled - a second chance, a minigame - costs nothing.) */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         Player p = event.getEntity();
         ConfigurationSection c = cfg();
@@ -192,7 +193,7 @@ final class SmpRules implements Listener {
     }
 
     /** Death messages reach only the players nearby (the dead player too: they stand at the spot). */
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onDeathMessage(PlayerDeathEvent event) {
         ConfigurationSection c = cfg();
         if (!c.getBoolean("enabled", true) || !c.getBoolean("proximity-deaths", true)) {
@@ -376,6 +377,9 @@ final class SmpRules implements Listener {
         }
         // not while the chunk is still loading: a tick later
         Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!event.getChunk().isLoaded()) {
+                return;  // unloaded again already: reading its blocks would load it; done when it next loads
+            }
             int removed = 0;
             for (BlockState state : vaults) {
                 if (state.getBlock().getType() == Material.VAULT) {
