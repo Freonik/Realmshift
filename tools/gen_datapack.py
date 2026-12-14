@@ -914,7 +914,8 @@ FLOOR_Y = -325         # the Underworld's floor: 325 blocks of air below the net
 FLOOR = float(FLOOR_Y)
 GROUND = 10            # at most this many blocks of ground under the floor's surface (and under all that stands on it),
                        # the void below
-CUT = GROUND - 0.5     # the ground's bottom, this far below the surface (half a block to spare: 9 or 10 blocks)
+CUT = GROUND - 1.0     # the ground's bottom, this far below the surface: 9 blocks of ground (10 at the foot of the maze
+                       # walls, where the interpolation rounds the ground up by a block)
 RIFT_GROUND = 3.5      # ... and at the Rift's outer end this far: its slabs thin out into the void
 TRAP_FLOOR = 3         # the trap ravines leave this much of the ground at their bottom
 FIRE_LAVA_TOP = -330   # the Fire's lava lakes: lava up to this y (the plugin drains the rest, see Drain.java)
