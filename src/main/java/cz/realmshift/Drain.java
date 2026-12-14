@@ -109,17 +109,18 @@ final class Drain extends BlockPopulator {
     }
 
     /**
-     * A column of the Fire: its lava lakes lie on its ground, which is only a few blocks thick. Only the lava on the
-     * ground and below FIRE_LAVA_LAKES stays; the lava above that and under the ground (in the void below the
-     * Underworld) goes.
+     * A column of the Fire: its lava lakes lie on its ground, which is only a few blocks thick. The lava under the
+     * ground (in the void below the Underworld) goes, and above it whatever isn't below FIRE_LAVA_LAKES.
      */
     private static void fire(LimitedRegion region, int x, int z, int from, int to) {
-        boolean ground = false;
-        for (int y = to; y >= from; y--) {
-            Material m = region.getType(x, y, z);
-            if (m.isSolid()) {
-                ground = true;
-            } else if (m == Material.LAVA && (ground || y >= FIRE_LAVA_LAKES)) {
+        int y = from;
+        for (; y <= to && !region.getType(x, y, z).isSolid(); y++) {
+            if (region.getType(x, y, z) == Material.LAVA) {
+                region.setBlockData(x, y, z, AIR);
+            }
+        }
+        for (y = Math.max(y, FIRE_LAVA_LAKES); y <= to; y++) {
+            if (region.getType(x, y, z) == Material.LAVA) {
                 region.setBlockData(x, y, z, AIR);
             }
         }
