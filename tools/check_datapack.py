@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks that every id the Realmshift datapacks refer to exists (in the pack or in that version's vanilla data),
 that no dimension has a feature order cycle (Minecraft refuses to load one), and that the plugin (Zones.java,
-Underworld.java, Drain.java) has the same rings and Underworld heights as tools/gen_datapack.py.
+Underworld.java, Drain.java, Ruins.java) has the same rings and Underworld heights as tools/gen_datapack.py.
 
 Usage: python3 tools/check_datapack.py <vanilla-data-dir> [<vanilla-data-dir> ...]
   One vanilla checkout per version (26.3, 26.2); each is checked against src/main/resources/datapack/<version>.
@@ -77,8 +77,8 @@ def java_constant(source, name):
 
 
 def check_java():
-    """The plugin knows the rings and the Underworld's heights too (Zones.java, Underworld.java, Drain.java): its
-    numbers and names must be the generator's."""
+    """The plugin knows the rings and the Underworld's heights too (Zones.java, Underworld.java, Drain.java,
+    Ruins.java): its numbers and names must be the generator's."""
     import gen_datapack as gen
     src = os.path.join(ROOT, 'src', 'main', 'java', 'cz', 'realmshift')
 
@@ -123,6 +123,12 @@ def check_java():
     drain = read('Drain.java')
     differ('the bottom of the Underworld (Drain.UNDERWORLD_LAVA_LAKES)', java_constant(drain, 'UNDERWORLD_LAVA_LAKES'),
            gen.NETHER_MIN_Y)
+    differ('the top of the Fire\'s lava lakes (Drain.FIRE_LAVA_LAKES, the first y without lava)',
+           java_constant(drain, 'FIRE_LAVA_LAKES'), gen.FIRE_LAVA_TOP + 1)
+    foundation = java_constant(read('Ruins.java'), 'FOUNDATION')
+    if foundation is None or foundation > gen.GROUND:
+        problems.append(f'Ruins.FOUNDATION ({foundation}) must not build deeper than the Underworld\'s ground is thick '
+                        f'({gen.GROUND})')
     search = java_constant(drain, 'FLOOR_SEARCH')
     if search is None or not (search > gen.FLOOR_Y + gen.HILLS and search - 50 < gen.FLOOR_Y - gen.HILLS):
         problems.append(f'Drain.FLOOR_SEARCH ({search}) must search the Underworld\'s whole floor (y {gen.FLOOR_Y} '

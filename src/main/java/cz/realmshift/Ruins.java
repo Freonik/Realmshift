@@ -19,15 +19,17 @@ import java.util.logging.Logger;
 /**
  * The Underworld's ruins: built schematics (tools/ruins, turned into resources/ruins by tools/convert_ruins.py),
  * set down on the floor turned any of four ways. Their bottom layer is ground (soul sand, soul soil, mud) and
- * replaces the floor's top; where the floor drops away under it, ground goes down to meet it.
+ * replaces the floor's top; where the floor drops away under it, ground goes down to meet it (not where it drops into
+ * a ravine or the void: the Underworld's ground is only a few blocks thick, with nothing under it).
  */
 final class Ruins {
 
     private static final String ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+/";
     private static final StructureRotation[] TURNS = {StructureRotation.NONE, StructureRotation.CLOCKWISE_90,
             StructureRotation.CLOCKWISE_180, StructureRotation.COUNTERCLOCKWISE_90};
-    /** how far ground is built down under a ruin to the floor below it */
-    private static final int FOUNDATION = 12;
+    /** how far ground is built down under a ruin to the floor below it, at most (the Underworld's ground is 10 blocks
+     * thick: a deeper drop is a ravine or the edge of the void) */
+    private static final int FOUNDATION = 10;
 
     private record Ruin(String name, int sx, int sy, int sz, BlockData[] palette, byte[] blocks) {
         BlockData at(int x, int y, int z) {
@@ -128,14 +130,18 @@ final class Ruins {
         }
     }
 
-    /** Ground under a ruin's ground layer, down to the floor where that drops away. */
+    /** Ground under a ruin's ground layer, down to the floor where that drops away - if it meets the floor at all. */
     private static void foundation(LimitedRegion region, int x, int y, int z, Material top) {
+        int depth = 1;
+        while (depth <= FOUNDATION && region.isInRegion(x, y - depth, z)
+                && !region.getType(x, y - depth, z).isSolid()) {
+            depth++;
+        }
+        if (depth > FOUNDATION || !region.isInRegion(x, y - depth, z)) {
+            return;  // no floor below: nothing to stand on
+        }
         Material fill = top.isOccluding() ? top : Material.MUD;
-        for (int k = 1; k <= FOUNDATION && region.isInRegion(x, y - k, z); k++) {
-            Material below = region.getType(x, y - k, z);
-            if (below.isSolid()) {
-                return;
-            }
+        for (int k = 1; k < depth; k++) {
             region.setType(x, y - k, z, fill);
         }
     }

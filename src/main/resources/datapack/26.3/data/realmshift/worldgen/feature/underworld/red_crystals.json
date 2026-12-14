@@ -26,11 +26,18 @@
     "generate_crack_chance": 1.0
   },
   "invalid_blocks_threshold": 1,
-  "layers": {},
+  "layers": {
+    "filling": 0.92,
+    "inner_layer": 0.59,
+    "middle_layer": 1.1,
+    "outer_layer": 1.7
+  },
   "outer_wall_distance": {
     "type": "minecraft:uniform",
-    "max_inclusive": 6,
-    "min_inclusive": 4
+    "min_inclusive": 4,
+    "max_inclusive": 5
   },
-  "use_alternate_layer0_chance": 0.083
+  "use_alternate_layer0_chance": 0.083,
+  "distribution_points": 3,
+  "noise_multiplier": 0.02
 }

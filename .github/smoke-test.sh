@@ -310,6 +310,31 @@ else
   [ "$(st underworld 17500 0 void)" -ge 10 ] || fail "the Underworld doesn't break apart at 17500 ($(st underworld 17500 0 void)% void)"
   preview underworld 32 21000 0
   [ "$(st underworld 21000 0 void)" -ge 95 ] || fail "the Underworld goes on past 20000 ($(st underworld 21000 0 void)% void)"
+  # the ground under the floor (and under the walls, the ruins, the crystals) is at most 10 blocks thick, with the
+  # void below it: the plain, the maze, the Frost, the Fire (its lakes' lava stays on the ground) and the Rift
+  for p in "0 0 8" "5000 0 8" "11500 0 8" "13000 0 8" "0 -14500 8" "9000 9000 8" "-9000 -9000 8" "9000 -9000 8" \
+           "-9000 9000 8" "17500 0 5"; do
+    read -r gx gz thick <<< "$p"
+    depth=$(st underworld "$gx" "$gz" ground-depth)
+    { [ "$depth" -le 10 ] && [ "$depth" -ge "$thick" ]; } \
+      || fail "the Underworld's ground at $gx $gz isn't $thick to 10 blocks thick ($depth)"
+    [ "$(st underworld "$gx" "$gz" lowest)" -gt -360 ] \
+      || fail "the Underworld's ground at $gx $gz reaches the bottom of the world (lowest block $(st underworld "$gx" "$gz" lowest))"
+  done
+  # ... and its surface is where it was with the ground solid down to the bottom of the world (the numbers of 8392177;
+  # the trap ravines are shallower now - the average of the plain - and the Fire's red crystals are smaller)
+  for p in "11500 0 -334 -310 -246" "13000 0 -337 -313 -247" "0 -14500 -332 -314 -245" "9000 9000 -337 -324 -292" \
+           "-9000 -9000 -336 -326 -297" "0 0 -368 - -307" "5000 0 -368 - -307" "17500 0 -368 - -321"; do
+    read -r gx gz smin savg smax <<< "$p"
+    now="$(st underworld "$gx" "$gz" min) $(st underworld "$gx" "$gz" avg) $(st underworld "$gx" "$gz" max)"
+    [ "$savg" = - ] && savg=$(st underworld "$gx" "$gz" avg)
+    [ "$now" = "$smin $savg $smax" ] || fail "the Underworld's surface at $gx $gz moved (min avg max: $now, was $smin $savg $smax)"
+  done
+  for p in "9000 -9000 3" "-9000 9000 14"; do
+    read -r gx gz lava <<< "$p"
+    [ "$(st underworld "$gx" "$gz" lava)" -ge $((lava - 2)) ] \
+      || fail "the Fire at $gx $gz lost its lava lakes ($(st underworld "$gx" "$gz" lava)% lava, was $lava%)"
+  done
   check_biome minecraft:the_nether 0 -315 0 realmshift:underworld plain_0 || fail "not the plain at 0 0"
   check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' underworld || fail "the Underworld biome isn't there"
   check_biome minecraft:the_nether 0 64 0 '#minecraft:is_nether' nether || fail "no nether biome above the Underworld"

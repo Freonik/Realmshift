@@ -12,8 +12,8 @@ The overworld stays vanilla up to 10,000 blocks from 0,0. Then the Amplified, va
 the Great Sea (south half), vanilla again, the Far Lands, the strange lands (Flowery Plains, Red Plains, ...) and
 finally the Void from 127,000 on (the Decay alone is 10,000 blocks wide); between the far rings up to the Fabric stand 2,000 blocks of Far Lands. Neighbouring rings blend into each other over 50 blocks.
 
-The Nether gets the Underworld below its bedrock floor: the world goes down to y -128 and under the nether's floor
-(y 0-4) lie the deepslate caverns of the Underworld, down to a second bedrock floor.
+The Nether gets the Underworld below its bedrock floor: the world goes down to y -368 and under the nether's floor
+(y 0-4) lies the Underworld, a hilly floor 325 blocks down - at most 10 blocks of ground over the void.
 
 Every ring that is not vanilla terrain gets its own copy of the vanilla terrain functions under its own names.
 Minecraft seeds each noise from its name, so a ring built on the overworld's terrain still gets terrain of its own.
@@ -912,6 +912,12 @@ UNDERWORLD_TOP = 0     # the nether's bedrock floor starts here; the Underworld 
 NETHER_MIN_Y = -368
 FLOOR_Y = -325         # the Underworld's floor: 325 blocks of air below the nether's bedrock
 FLOOR = float(FLOOR_Y)
+GROUND = 10            # at most this many blocks of ground under the floor's surface (and under all that stands on it),
+                       # the void below
+CUT = GROUND - 0.5     # the ground's bottom, this far below the surface (half a block to spare: 9 or 10 blocks)
+RIFT_GROUND = 3.5      # ... and at the Rift's outer end this far: its slabs thin out into the void
+TRAP_FLOOR = 3         # the trap ravines leave this much of the ground at their bottom
+FIRE_LAVA_TOP = -330   # the Fire's lava lakes: lava up to this y (the plugin drains the rest, see Drain.java)
 HILLS = 16.0         # how strong the hills of the floor are (the noise mostly stays within +-0.4: about 6 blocks up and down)
 # from 0,0 outwards: the plain, a ring of maze, the ring of the Frost and the Fire (in quadrants, with maze between
 # them), a ring of maze, the plain breaking apart, the void
@@ -930,9 +936,9 @@ UNDERWORLD_FOG = '#2a6b68'  # a teal fog
 def nether():
     """The Nether as vanilla, with the Underworld below its bedrock floor.
 
-    The Underworld: from the underside of the nether's bedrock about 100 blocks of open air down to a hilly floor of
-    soul sand and soul soil (y -100), cut by ravines - some are traps a few blocks deep above the bottom, some go
-    down into the void (there is no bedrock below). Where the nether's temperature noise is cold lies the Frost
+    The Underworld: from the underside of the nether's bedrock 325 blocks of open air down to a hilly floor of mud,
+    deepslate, tuff and soul soil, at most 10 blocks thick with the void below it (no bedrock), cut by ravines - some
+    are traps a few blocks deep, some go down into the void. Where the nether's temperature noise is cold lies the Frost
     (snow, boulders, spruces and powder snow that leads into the void), where it is hot the Fire (lava lakes,
     volcanoes, red crystals). Both are reached through a maze. Nothing spawns there and its blocks can't be broken
     (the plugin)."""
@@ -967,6 +973,9 @@ def nether():
     height = plain
     # the Fire: hollows for the lava lakes and volcano cones
     height = sub(height, mul(core_fire, mul(clamp01(mul(sub(noise(lakes, 1.0, 0.0), 0.25), 8.0)), 5.0)))
+    # the ground's top without what stands on it (the volcanoes): its bottom lies CUT blocks below (see below)
+    ground = height
+    put(df_file(g, 'ground_top'), {'type': 'minecraft:cache', 'input': column(ground)})
     height = add(height, mul(core_fire, mul(mx(0.0, sub(noise(volcanoes, 1.0, 0.0), 0.4)), 260.0)))
     floor = flat_at(height)
     # ravines in the plain: thin lines of a noise, here and there (a slower noise gates them)
@@ -978,8 +987,8 @@ def nether():
         return add(add(mul(sub(absf(noise(n, 1.0, 0.0)), width), 40.0),
                        mul(mx(0.0, sub(0.15, noise(gate_n, 1.0, 0.0))), 100.0)), no_ravines)
     floor = mn(floor, ravine('void_ravines', -6, 0.035))                       # down into the void
-    floor = mn(floor, mx(ravine('trap_ravines', -5, 0.03),                     # traps, 4 blocks left
-                         gradient(NETHER_MIN_Y + 4, 1.0, NETHER_MIN_Y + 6, -1.0)))
+    floor = mn(floor, mx(ravine('trap_ravines', -5, 0.03),                     # traps, TRAP_FLOOR blocks left
+                         flat_at(sub(ground, CUT - TRAP_FLOOR))))
     # the maze, rings either side of the Frost and the Fire and strips between their quadrants: walls 75 blocks
     # high (no way over them) with openings; closed walls around each part, each with a few gaps
     # (slow noises, so the corridors between the walls are 10 blocks wide and more; the walls are either there or
@@ -1009,12 +1018,19 @@ def nether():
     crack_a, crack_b = new_noise(g, 'cracks_a', -5, (1.0,)), new_noise(g, 'cracks_b', -5, (1.0,))
     cracks = mn(absf(noise(crack_a, 1.0, 0.0)), absf(noise(crack_b, 1.0, 0.0)))
     opened = mul(sub(cracks, mul(decay, 0.16)), 40.0)                       # air where the cracks have opened
-    crust = mul(sub(y_value(), sub(height, add(6.0, mul(sub(1.0, decay), 80.0)))), k)  # the slabs get thinner
+    # (the slabs were cut thinner here: that is now the ground's bottom below, but this still shapes the surface of
+    # the outermost slabs, which stays as it was)
+    crust = mul(sub(y_value(), sub(height, add(6.0, mul(sub(1.0, decay), 80.0)))), k)
     crumble = range_choice(d, PLAIN_END, big, mn(opened, crust), 1000.0)
     crumble = range_choice(d, VOID_START, big, -1.0, crumble)
+    # the ground's bottom: CUT blocks under the ground's top, thinning to RIFT_GROUND through the Rift; the void below.
+    # Interpolated apart from the terrain above (a min inside one interpolation would move the surface where its
+    # cells reach the bottom) but in the same cells, so the bottom follows the surface exactly.
+    bottom = mul(sub(y_value(), sub(df(g, 'ground_top'), sub(CUT, mul(decay, CUT - RIFT_GROUND)))), k)
     # (interpolated over the Underworld only, see split: above it, the nether's terrain is used)
-    put(df_file(g, 'final_density'), interp(range_choice(y_value(), -big, UNDERWORLD_TOP + CELL_ROWS,
-                                                         mn(mx(floor, maze), crumble), 0.0)))
+    put(df_file(g, 'final_density'), mn(
+        interp(range_choice(y_value(), -big, UNDERWORLD_TOP + CELL_ROWS, mn(mx(floor, maze), crumble), 0.0)),
+        interp(range_choice(y_value(), -big, UNDERWORLD_TOP + CELL_ROWS, bottom, 0.0))))
     # the biome source: the part of the Underworld by a temperature code (the nether's own noise above y 0)
     zone = range_choice(d, MAZE_IN, PLAIN_END,
                         add(-0.8, mul(lands, add(-0.8, mul(sub(1.0, same_sign), 3.2)))),  # maze -0.8, Frost -1.6, Fire 1.6
@@ -1116,8 +1132,15 @@ def nether():
         'minecraft:nether'))
 
     # (the Frost's spruces and boulders are placed by the plugin, after it drained the lava: see Drain.java)
-    # the Fire: red crystals, geodes of red glass in the floor
+    # the Fire: red crystals, geodes of red glass in the floor - smaller than amethyst geodes, so they fit into the
+    # ground: their shell reaches at most 4 blocks below and above their points (outer_wall_distance 4-5 blocks from
+    # where they are placed, here 6 below the floor's surface), so it stays inside the ground and stands up to 3 blocks
+    # out of it
     geode = vload('worldgen', 'feature', 'amethyst_geode.json')
+    geode['distribution_points'] = 3
+    geode['outer_wall_distance'] = {'type': 'minecraft:uniform', 'min_inclusive': 4, 'max_inclusive': 5}
+    geode['layers'] = {'filling': 0.92, 'inner_layer': 0.59, 'middle_layer': 1.1, 'outer_layer': 1.7}
+    geode['noise_multiplier'] = 0.02
     geode['blocks'].update({
         'inner_layer_provider': {'id': 'minecraft:red_stained_glass'},
         'alternate_inner_layer_provider': {'id': 'minecraft:redstone_block'},
@@ -1129,8 +1152,18 @@ def nether():
     crystals = vload('worldgen', 'placed_feature', 'amethyst_geode.json')
     crystals['feature'] = f'{NS}:{g}/red_crystals'
     crystals['placement'][0]['chance'] = 3
-    crystals['placement'][2]['height'] = {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': FLOOR_Y - 12},
-                                          'max_inclusive': {'absolute': FLOOR_Y - 2}}
+    # found on the floor: from above its hills straight down to the first solid block (when the features are placed,
+    # the open Underworld is still full of lava: not solid) under the points' column, but only above the lakes' lava
+    scan_from = FLOOR_Y + int(HILLS) + 4
+    assert crystals['placement'][2]['type'] == 'minecraft:height_range'
+    crystals['placement'][2]['height'] = {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': scan_from},
+                                          'max_inclusive': {'absolute': scan_from}}
+    solid = {'type': 'minecraft:solid'}
+    crystals['placement'][3:3] = [
+        {'type': 'minecraft:offset', 'x': 4, 'y': 0, 'z': 4},
+        {'type': 'minecraft:environment_scan', 'direction_of_search': 'down',
+         'max_steps': scan_from - FIRE_LAVA_TOP - 1, 'target_condition': solid, 'allowed_search_condition': {'type': 'minecraft:not', 'predicate': solid}},
+        {'type': 'minecraft:offset', 'x': -4, 'y': -6, 'z': -4}]
     put(f'data/{NS}/worldgen/placed_feature/{g}/red_crystals.json', crystals)
 
     def underworld_biome(name, fog, particle, decoration=(), underground=()):

@@ -20,7 +20,8 @@ import java.util.function.Consumer;
  * Renders what a piece of a world looks like: a map from above (like a filled map, with hill shading) and a cut
  * through the terrain from the side. In a world with a roof the map shows the first floor below open space,
  * looking down from caveStart (or from just under the roof). Generates the chunks it needs first. The images go to plugins/Realmshift/previews/
- * and a line with numbers (land, water, lava, heights) goes to the console - the build checks those numbers.
+ * and a line with numbers (land, water, lava, heights) goes to the console - the build checks those numbers. Under a
+ * roof it also measures the ground: how thick it is under the floor, and how low its lowest block lies.
  */
 final class Preview {
 
@@ -77,6 +78,8 @@ final class Preview {
         long land = 0, water = 0, lava = 0, snow = 0, empty = 0, sum = 0;
         int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
         Material[][] surface = new Material[size][size];
+        int[][] bed = new int[size][size];
+        int[][] lowest = new int[size][size];
         for (int ix = 0; ix < size; ix++) {
             for (int iz = 0; iz < size; iz++) {
                 int x = centerX + ix - radius;
@@ -84,6 +87,10 @@ final class Preview {
                 Block b = world.hasCeiling() ? caveFloor(world, x, z, start) : world.getHighestBlockAt(x, z, HeightMap.WORLD_SURFACE);
                 surface[ix][iz] = b.getType();
                 height[ix][iz] = b.getY();
+                if (caveStart != null) {
+                    bed[ix][iz] = bed(world, b);
+                    lowest[ix][iz] = lowest(world, x, z, b.getY());
+                }
                 Material m = b.getType();
                 if (m == Material.WATER || m == Material.ICE || m == Material.KELP_PLANT || m == Material.SEAGRASS
                         || m == Material.TALL_SEAGRASS || m == Material.KELP) {
@@ -154,7 +161,72 @@ final class Preview {
         String stats = String.format("land %d%% water %d%% lava %d%% void %d%% snow %d%% height min %d avg %d max %d"
                         + " solid-in-cut %d%%", land * 100 / all, water * 100 / all, lava * 100 / all, empty * 100 / all,
                 snow * 100 / all, min, sum / all, max, solid * 100 / ((long) size * h));
+        if (caveStart != null) {
+            stats += ground(bed, lowest, world.getMinHeight());
+        }
         return new Result(topFile, sideFile, stats);
+    }
+
+    /** How far around a column the ground's surface is looked for (what stands on it, like walls, is narrower). */
+    private static final int AROUND = 8;
+
+    /**
+     * The ground under the floor: " ground-depth D lowest L". D is the most blocks from the ground's surface down to
+     * the lowest block of a column, for every column with a floor; the ground's surface there is the lowest floor
+     * (under fluids: their bed) within AROUND blocks, so walls, trees, ruins and crystals standing on the ground don't
+     * count. L is the lowest block of all of them.
+     */
+    private static String ground(int[][] bed, int[][] lowest, int minY) {
+        int size = bed.length;
+        int none = Integer.MAX_VALUE;
+        int[][] rows = new int[size][size];
+        for (int ix = 0; ix < size; ix++) {
+            for (int iz = 0; iz < size; iz++) {
+                int m = none;
+                for (int j = Math.max(0, ix - AROUND); j <= Math.min(size - 1, ix + AROUND); j++) {
+                    if (bed[j][iz] > minY) {
+                        m = Math.min(m, bed[j][iz]);
+                    }
+                }
+                rows[ix][iz] = m;
+            }
+        }
+        int depth = 0;
+        int low = Integer.MAX_VALUE;
+        for (int ix = 0; ix < size; ix++) {
+            for (int iz = 0; iz < size; iz++) {
+                if (bed[ix][iz] <= minY) {
+                    continue;  // no floor here
+                }
+                int m = none;
+                for (int j = Math.max(0, iz - AROUND); j <= Math.min(size - 1, iz + AROUND); j++) {
+                    m = Math.min(m, rows[ix][j]);
+                }
+                depth = Math.max(depth, m - lowest[ix][iz] + 1);
+                low = Math.min(low, lowest[ix][iz]);
+            }
+        }
+        return String.format(" ground-depth %d lowest %d", depth, low == Integer.MAX_VALUE ? minY : low);
+    }
+
+    /** The first solid block from a floor down (the floor itself, or the bed under a fluid), or the world's bottom. */
+    private static int bed(World world, Block floor) {
+        for (int y = floor.getY(); y > world.getMinHeight(); y--) {
+            if (world.getBlockAt(floor.getX(), y, floor.getZ()).getType().isSolid()) {
+                return y;
+            }
+        }
+        return world.getMinHeight();
+    }
+
+    /** The lowest block of a column (below the top), or the top itself. */
+    private static int lowest(World world, int x, int z, int top) {
+        for (int y = world.getMinHeight(); y < top; y++) {
+            if (!world.getBlockAt(x, y, z).getType().isAir()) {
+                return y;
+            }
+        }
+        return top;
     }
 
     /** In a world with a roof: the first floor below open space, looking down from the middle of the world. */

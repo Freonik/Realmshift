@@ -18,8 +18,8 @@ import java.util.Random;
  * Finishes the generated chunks. Takes out the lava the terrain generator puts into air where it shouldn't. Minecraft fills every open space below
  * y -54 with lava, and in the nether every open space below its lava sea (y 32): without this the Void would have
  * a lava sea at its bottom and the Underworld would be full of lava. Runs once per chunk, while it is generated.
- * The Underworld keeps lava only in the Fire, as lava lakes on its floor (up to
- * y -329).
+ * The Underworld keeps lava only in the Fire, as lava lakes on its floor (up to y -330): not above them, and not in
+ * the void under its ground either.
  */
 final class Drain extends BlockPopulator {
 
@@ -34,8 +34,9 @@ final class Drain extends BlockPopulator {
     private static final int VOID_ISLAND_CHUNKS = 50;
     /** In the Chunks, this share of chunks is missing. */
     private static final int MISSING_CHUNKS_PERCENT = 40;
-    /** The Underworld keeps its lava below this y. */
+    /** The Underworld keeps its lava below this y (nowhere: it is the bottom of the world)... */
     private static final int UNDERWORLD_LAVA_LAKES = -368;
+    /** ... and the Fire below this y, on its ground (the lakes' lava top is one block below). */
     private static final int FIRE_LAVA_LAKES = -329;
     private static final NamespacedKey FIRE = new NamespacedKey("realmshift", "underworld_fire");
     private static final NamespacedKey FROST = new NamespacedKey("realmshift", "underworld_frost");
@@ -88,11 +89,11 @@ final class Drain extends BlockPopulator {
         }
         for (int x = x0; x < x0 + 16; x++) {
             for (int z = z0; z < z0 + 16; z++) {
-                int start = from;
                 if (nether && region.getBiome(x, FIRE_LAVA_LAKES, z).getKey().equals(FIRE)) {
-                    start = FIRE_LAVA_LAKES;
+                    fire(region, x, z, from, to);
+                    continue;
                 }
-                for (int y = start; y <= to; y++) {
+                for (int y = from; y <= to; y++) {
                     if (region.getType(x, y, z) == Material.LAVA) {
                         region.setBlockData(x, y, z, AIR);
                     }
@@ -104,6 +105,23 @@ final class Drain extends BlockPopulator {
             decorate(random, x0, z0, region);
         } else {
             farRings(info, chunkX, chunkZ, region);
+        }
+    }
+
+    /**
+     * A column of the Fire: its lava lakes lie on its ground, which is only a few blocks thick. Only the lava on the
+     * ground and below FIRE_LAVA_LAKES stays; the lava above that and under the ground (in the void below the
+     * Underworld) goes.
+     */
+    private static void fire(LimitedRegion region, int x, int z, int from, int to) {
+        boolean ground = false;
+        for (int y = to; y >= from; y--) {
+            Material m = region.getType(x, y, z);
+            if (m.isSolid()) {
+                ground = true;
+            } else if (m == Material.LAVA && (ground || y >= FIRE_LAVA_LAKES)) {
+                region.setBlockData(x, y, z, AIR);
+            }
         }
     }
 
