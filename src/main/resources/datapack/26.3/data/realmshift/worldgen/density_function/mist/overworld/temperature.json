@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:noise",
-  "noise": "realmshift:mist/temperature",
-  "shift_x": "realmshift:mist/shift_x",
-  "shift_z": "realmshift:mist/shift_z",
-  "xz_scale": 0.25,
-  "y_scale": 0.0
-}

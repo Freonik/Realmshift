@@ -1,12 +1,14 @@
 package cz.realmshift;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
 /**
  * The corrupted rings of the overworld, by the distance from 0,0 where each one starts. Must match RINGS and ZONES
- * in tools/gen_datapack.py (the smoke test checks the biomes at these distances).
+ * in tools/gen_datapack.py: tools/check_datapack.py compares the numbers and names here with the generator's (and the
+ * smoke test checks the biomes at these distances).
  */
 final class Zones {
 
@@ -19,21 +21,22 @@ final class Zones {
     static final int GAP = 2000;
     /** the Decay alone is this wide */
     static final int DECAY = 10000;
+    /** the rings behind the Far Lands, from the inside out */
+    private static final List<String> FAR = List.of("flowery_plains", "red_plains", "wavy_lands", "midnight_forest",
+            "rainbow_forest", "ravager_desert", "spikes", "floating", "sand", "chunks", "fabric", "decay", "furtherlands",
+            "voidlands");
 
     static {
         START.put("amplified", 10000);
         START.put("mist", 17000);
         START.put("great_sea", 17000);
         START.put("classic", 27000);
-        String[] far = {"flowery_plains", "red_plains", "wavy_lands", "midnight_forest", "rainbow_forest",
-                "ravager_desert", "spikes", "floating", "sand", "chunks", "fabric", "decay", "furtherlands",
-                "voidlands"};
         int at = 37000;
-        for (int k = 0; k < far.length; k++) {
+        for (int k = 0; k < FAR.size(); k++) {
             if (k > 0) {
-                at += (far[k - 1].equals("decay") ? DECAY : RING) + (hasGapBefore(far[k]) ? GAP : 0);
+                at += (FAR.get(k - 1).equals("decay") ? DECAY : RING) + (hasGapBefore(FAR.get(k)) ? GAP : 0);
             }
-            START.put(far[k], at);
+            START.put(FAR.get(k), at);
         }
     }
 
@@ -66,11 +69,9 @@ final class Zones {
                 zone = e.getKey();
             }
         }
-        Integer start = START.get(zone);
-        if (start != null && start >= START.get("flowery_plains") && d >= start + RING
-                && !zone.equals("voidlands") && !zone.equals("decay") && !zone.equals("furtherlands")
-                && !zone.equals("fabric")) {
-            return "classic"; // the Far Lands between two far rings
+        int k = FAR.indexOf(zone);
+        if (k >= 0 && k + 1 < FAR.size() && hasGapBefore(FAR.get(k + 1)) && d >= START.get(zone) + RING) {
+            return "classic"; // the Far Lands between this far ring and the next
         }
         if (zone.equals("mist") || zone.equals("great_sea")) {
             return z < 0 ? "mist" : "great_sea";

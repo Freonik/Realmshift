@@ -338,14 +338,16 @@ def great_sea_terrain():
     along = clamp01(mul(sub(250.0, absf(sub(distance(), middle))), 1.0 / 100))
     peaks = mul(mx(0.0, sub(noise(new_noise(g, 'islands', -8, (1.0,)), 1.0, 0.0), 0.72)), along)
     island = mn(SEA_LEVEL + 3.0, add(GREAT_SEA_FLOOR, mul(peaks, 2600.0)))
-    put(df_file(g, 'height'), {'type': 'minecraft:cache', 'input': mx(floor, island)})
+    put(df_file(g, 'height'), {'type': 'minecraft:cache', 'input': column(mx(floor, island))})
     return mul(sub(df(g, 'height'), y_value()), 0.02)
 
 
 def distance():
     """The distance from 0,0 in blocks (the zones are rings around the centre), moved in and out a little by a slow
     noise so the borders between the rings wobble - up to the Far Lands: from SQUARE_FROM on the rings are squares
-    with straight sides (the bigger of |x| and |z|), like the original Far Lands; cached per column."""
+    with straight sides (the bigger of |x| and |z|), like the original Far Lands. Every part of it is the same at
+    every height; the slice at y 0 says so, so it is computed once per column and cached (it is read for every
+    block of the terrain and the biomes)."""
     path = f'data/{NS}/worldgen/density_function/zones/distance.json'
     if path not in files:
         warp = new_noise('zones', 'border_warp', -7, (1.0, 0.5))
@@ -356,8 +358,14 @@ def distance():
         # from the middle of the vanilla ring before the Far Lands on: squares (the bigger of |x| and |z|), so the
         # Far Lands and every ring after them have straight walls along x and z, like the original
         square = mx(SQUARE_FROM, mx(absf(coordinate('x')), absf(coordinate('z'))))
-        put(path, {'type': 'minecraft:cache', 'input': range_choice(exact, 0.0, SQUARE_FROM, wobbly, square)})
+        put(path, {'type': 'minecraft:cache', 'input': column(range_choice(exact, 0.0, SQUARE_FROM, wobbly, square))})
     return f'{NS}:zones/distance'
+
+
+def column(f):
+    """f taken at y 0: for a function the same at every height (noises with y_scale 0, x and z) this changes no value,
+    and it lets the cache keep one value per column instead of one per block."""
+    return {'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0, 'input': f}
 
 
 def zone_select(rings, functions):
@@ -381,6 +389,76 @@ def zone_blend(rings, functions):
         parts += [add(mul(functions[k], rest), mul(functions[k + 1], t)), functions[k + 1]]
     return {'type': 'minecraft:interval_select', 'input': distance(), 'thresholds': thresholds,
             'functions': parts}
+
+
+# How far past the end of its blend with the next ring a ring's interpolated terrain is still computed. The
+# interpolation reads a block's value from the corners of its cell (4 blocks wide), and the borders wobble by a slow
+# noise: across a cell the distance changes by far less than this, so every corner of every cell where a ring's
+# terrain is used still gets its true value.
+CELL_MARGIN = 256.0
+
+
+def zone_spans(zones):
+    """[(from, to), ...]: the distances where those rings are, merged where they touch (to None: on forever)."""
+    starts, spans = [0] + RINGS, []
+    for k, z in enumerate(ZONES):
+        if z in zones:
+            end = RINGS[k] if k < len(RINGS) else None
+            if spans and spans[-1][1] == starts[k]:
+                spans[-1] = (spans[-1][0], end)
+            else:
+                spans.append((starts[k], end))
+    return spans
+
+
+def only_in(spans, f):
+    """f within the spans (plus the blend with the next ring and CELL_MARGIN), 0 elsewhere: a function that is only
+    used there is then not computed anywhere else."""
+    pad = TRANSITION / 2 + CELL_MARGIN
+    thresholds, inside = [], []
+    for a, b in spans:
+        if a > 0:
+            thresholds.append(a - pad)
+            inside.append(0.0)
+        inside.append(1.0)
+        if b is not None:
+            thresholds.append(b + pad)
+    if len(inside) == len(thresholds):
+        inside.append(0.0)
+    assert thresholds == sorted(thresholds) and len(set(thresholds)) == len(thresholds), thresholds
+    there = {'type': 'minecraft:interval_select', 'input': distance(), 'thresholds': thresholds, 'functions': inside}
+    return range_choice(there, 0.5, 1.5, f, 0.0)
+
+
+def gate_interpolated(f, gate, copy_name):
+    """f with the input of every interpolation in it (also in the vanilla functions it uses) put through gate.
+
+    The interpolation is computed at the corners of every cell of every chunk, wherever its value is used; the
+    gate makes it a constant where it isn't. The vanilla functions with an interpolation inside get a gated copy
+    named realmshift:<copy_name>/<path> (the same noises, so the same values)."""
+    def has_interpolation(o):
+        if isinstance(o, dict):
+            return o.get('type') == 'minecraft:interpolated' or any(
+                has_interpolation(v) for k, v in o.items() if k != 'noise')
+        if isinstance(o, list):
+            return any(has_interpolation(v) for v in o)
+        p = df_path(o)
+        return bool(p) and has_interpolation(vload('worldgen', 'density_function', p + '.json'))
+
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get('type') == 'minecraft:interpolated':
+                return dict(o, input=gate(walk(o['input'])))
+            return {k: (v if k == 'noise' else walk(v)) for k, v in o.items()}
+        if isinstance(o, list):
+            return [walk(v) for v in o]
+        p = df_path(o)
+        if p and has_interpolation(o):
+            if df_file(copy_name, p) not in files:
+                put(df_file(copy_name, p), walk(vload('worldgen', 'density_function', p + '.json')))
+            return df(copy_name, p)
+        return o
+    return walk(f)
 
 
 def walls(g):
@@ -657,9 +735,7 @@ def overworld():
     reshape('mist', 'overworld/continents', 0.7, 0.25)        # mostly land, a few frozen seas
     sea = rewire('overworld', 'great_sea')
     # (the Great Sea keeps only the climate of its copy: its sea floor and islands are its own, below)
-    far = rewire('overworld', 'farlands')
-    reshape('farlands', 'overworld/continents', 0.6, 0.35)
-    copies = {'amplified': amp, 'mist': mist, 'great_sea': sea, 'classic': far}
+    copies = {'amplified': amp, 'mist': mist, 'great_sea': sea}
 
     def final(c):
         return without_beardifier(files[df_file(c, 'overworld_amplified/final_density' if c == 'amplified'
@@ -673,8 +749,16 @@ def overworld():
         return range_choice(z_axis, -big, 0.0, north, south)
 
     side = clamp01(mul(add(z_axis, TRANSITION / 2), 1.0 / TRANSITION))  # 0 north .. 1 south, over 50 blocks
+    put(df_file('mist', 'terrain'), final('mist'))
+    mist_terrain, sea_terrain = df('mist', 'terrain'), great_sea_terrain()
+    # the Mist and the Great Sea blend across the 50 blocks around z 0; north of them side is exactly 0 and the blend
+    # exactly the Mist's terrain, south of them side is 1 and the blend the Great Sea's, so there only that one is
+    # computed (the Mist's is a whole vanilla terrain, caves and all)
+    half = TRANSITION / 2
     terrain = {'amplified': final('amplified'),
-               'split': add(mul(final('mist'), sub(1.0, side)), mul(great_sea_terrain(), side))}
+               'split': range_choice(z_axis, -big, -half, mist_terrain, range_choice(
+                   z_axis, half + 1.0, big, sea_terrain,
+                   add(mul(mist_terrain, sub(1.0, side)), mul(sea_terrain, side))))}
     terrain.update(far_terrain('farlands'))
 
     # The corrupted terrain, interpolated as a whole: where the terrain is vanilla it is a constant and costs nothing.
@@ -701,9 +785,15 @@ def overworld():
         interp({'type': 'minecraft:interval_select', 'input': distance(), 'thresholds': thresholds,
                 'functions': parts}))
     corrupted = f'{NS}:zones/corrupted'
+    # The vanilla terrain, computed only in the vanilla rings (and next to them): its interpolated parts would
+    # otherwise be computed in every chunk of the world, the far rings too, and then thrown away.
+    put(df_file('zones', 'vanilla'),
+        gate_interpolated(v_final, lambda f: only_in(zone_spans(VANILLA_ZONES), f), 'zones/vanilla'))
     kind_borders = [border for k, border in enumerate(RINGS)
                     if (ZONES[k] in VANILLA_ZONES) != (ZONES[k + 1] in VANILLA_ZONES)]
-    kinds = [v_final if (i % 2 == 0) else corrupted for i in range(len(kind_borders) + 1)]
+    assert zone_spans(VANILLA_ZONES) == [(0, kind_borders[0])] + list(zip(kind_borders[1::2], kind_borders[2::2])), \
+        'the vanilla terrain is used outside the vanilla rings'
+    kinds = [df('zones', 'vanilla') if (i % 2 == 0) else corrupted for i in range(len(kind_borders) + 1)]
     final_density = add(zone_blend(kind_borders, kinds), BEARDIFIER)
 
     def zone_value(z, key):
@@ -831,6 +921,8 @@ LANDS_OUT = 14000.0
 PLAIN_END = 15000.0   # the maze ends here; from here the plain breaks apart ...
 VOID_START = 20000.0  # ... until only the void is left
 STRIP = 150.0         # the maze between the quadrants: this far either side of the x and z axes
+CELL_ROWS = 16.0      # two cells of the interpolation (8 blocks high): the nether's and the Underworld's terrain
+                      # are each computed this far past the border between them
 MAZE_WALLS = 75.0     # how high the maze walls are, above the floor
 UNDERWORLD_FOG = '#2a6b68'  # a teal fog
 
@@ -920,7 +1012,9 @@ def nether():
     crust = mul(sub(y_value(), sub(height, add(6.0, mul(sub(1.0, decay), 80.0)))), k)  # the slabs get thinner
     crumble = range_choice(d, PLAIN_END, big, mn(opened, crust), 1000.0)
     crumble = range_choice(d, VOID_START, big, -1.0, crumble)
-    put(df_file(g, 'final_density'), interp(mn(mx(floor, maze), crumble)))
+    # (interpolated over the Underworld only, see split: above it, the nether's terrain is used)
+    put(df_file(g, 'final_density'), interp(range_choice(y_value(), -big, UNDERWORLD_TOP + CELL_ROWS,
+                                                         mn(mx(floor, maze), crumble), 0.0)))
     # the biome source: the part of the Underworld by a temperature code (the nether's own noise above y 0)
     zone = range_choice(d, MAZE_IN, PLAIN_END,
                         add(-0.8, mul(lands, add(-0.8, mul(sub(1.0, same_sign), 3.2)))),  # maze -0.8, Frost -1.6, Fire 1.6
@@ -929,6 +1023,12 @@ def nether():
 
     def split(underworld, nether_):
         return range_choice(y_value(), below[0], below[1], underworld, nether_)
+
+    # The two terrains are interpolated, computed at the corners of every cell from the bottom of the world to the
+    # top: each only where it is used (and a cell or two beyond, for the cells across the border), so the nether's is
+    # no longer computed all the way down through the Underworld (nearly four times its own height).
+    v_final = gate_interpolated(v_final, lambda f: range_choice(y_value(), UNDERWORLD_TOP - CELL_ROWS, big, f, 0.0),
+                                'nether')
 
     s = copy.deepcopy(vanilla)
     s['noise']['min_y'] = NETHER_MIN_Y
@@ -1134,6 +1234,35 @@ def sort_features(order):
 
 # ---------------------------------------------------------------- main
 
+def drop_unused():
+    """Leaves out our density functions and noises that nothing uses (the parts of the vanilla copies the rings
+    don't need: their caves when only their climate is used, their aquifers, ...)."""
+    kinds = {f'data/{NS}/worldgen/density_function/', f'data/{NS}/worldgen/noise/'}
+
+    def own(path):
+        return next((k for k in kinds if path.startswith(k)), None)
+    used = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str) and o.startswith(NS + ':'):
+            for k in kinds:
+                path = k + o[len(NS) + 1:] + '.json'
+                if path in files and path not in used:
+                    used.add(path)
+                    walk(files[path])
+    for path, data in files.items():
+        if not own(path):
+            walk(data)
+    for path in [p for p in files if own(p) and p not in used]:
+        del files[path]
+
+
 # The far rings' biomes: no animals at all (and the Far Lands' own: no mobs at all). Everywhere else in the overworld: a tenth of the herds new chunks
 # come with (the mob cap keeps the ones spawning later down to a few).
 FAR_BIOMES = ('far_lands', 'flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'rainbow_forest',
@@ -1187,6 +1316,7 @@ def main():
     nether()
     fewer_animals()
     sort_features(feature_order())
+    drop_unused()
     put('pack.mcmeta', {'pack': {'description': f'Realmshift: the corrupted rings and the Underworld ({V})',
                                  'pack_format': PACK[0], 'min_format': [PACK[0], PACK[1]],
                                  'max_format': [PACK[0], PACK[1]]}})

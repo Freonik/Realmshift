@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks that every id the Realmshift datapacks refer to exists (in the pack or in that version's vanilla data),
-and that no dimension has a feature order cycle (Minecraft refuses to load one).
+that no dimension has a feature order cycle (Minecraft refuses to load one), and that the plugin (Zones.java,
+Underworld.java, Drain.java) has the same rings and Underworld heights as tools/gen_datapack.py.
 
 Usage: python3 tools/check_datapack.py <vanilla-data-dir> [<vanilla-data-dir> ...]
   One vanilla checkout per version (26.3, 26.2); each is checked against src/main/resources/datapack/<version>.
@@ -70,6 +71,64 @@ def check_density(file, data):
             problems.append(f'{file}: density function {s} does not exist')
 
 
+def java_constant(source, name):
+    m = re.search(r'static final int ' + name + r' = (-?[0-9]+);', source)
+    return int(m.group(1)) if m else None
+
+
+def check_java():
+    """The plugin knows the rings and the Underworld's heights too (Zones.java, Underworld.java, Drain.java): its
+    numbers and names must be the generator's."""
+    import gen_datapack as gen
+    src = os.path.join(ROOT, 'src', 'main', 'java', 'cz', 'realmshift')
+
+    def read(name):
+        with open(os.path.join(src, name)) as f:
+            return f.read()
+    zones = read('Zones.java')
+
+    def differ(what, java, python):
+        if java != python:
+            problems.append(f'Zones.java and gen_datapack.py disagree on {what}: {java} (Java) vs {python} (Python)')
+    starts = dict(zip(gen.ZONES, [0] + gen.RINGS))
+    far = re.search(r'FAR = List\.of\(([^)]*)\)', zones)
+    far = re.findall(r'"([a-z_]+)"', far.group(1)) if far else None
+    differ('the far rings', far, gen.FAR)
+    differ('the far rings\' width', java_constant(zones, 'RING'), gen.RING_WIDTH)
+    differ('the Far Lands between the far rings', java_constant(zones, 'GAP'), gen.FAR_GAP)
+    differ('the Decay\'s width', java_constant(zones, 'DECAY'), gen.DECAY_WIDTH)
+    differ('where the rings turn square', java_constant(zones, 'SQUARE_FROM'), gen.SQUARE_FROM)
+    gapless = re.search(r'boolean hasGapBefore\(String zone\) \{([^}]*)\}', zones)
+    differ('the far rings with no Far Lands before them',
+           sorted(re.findall(r'"([a-z_]+)"', gapless.group(1))) if gapless else None, sorted(gen.NO_GAP_BEFORE))
+    put = {k: int(v) for k, v in re.findall(r'START\.put\("([a-z_]+)", (-?[0-9]+)\)', zones)}
+    first_far = re.search(r'int at = ([0-9]+);', zones)
+    differ('the starts of the inner rings', put, {'amplified': starts['amplified'], 'mist': starts['split'],
+                                                   'great_sea': starts['split'], 'classic': starts['classic']})
+    differ('the start of the far rings', int(first_far.group(1)) if first_far else None, starts[gen.FAR[0]])
+    vanilla = [[int(a), int(b)] for a, b in re.findall(r'\{([0-9]+), ([0-9]+)\}', zones)]
+    differ('the vanilla rings', vanilla, [[a, b] for a, b in gen.zone_spans(('vanilla_2', 'vanilla_3'))])
+    # the far rings' starts as the plugin works them out (the static block of Zones.java), and its Far Lands strips
+    if far and None not in (java_constant(zones, 'RING'), java_constant(zones, 'GAP'), java_constant(zones, 'DECAY')):
+        at, java_starts = int(first_far.group(1)), {}
+        for k, z in enumerate(far):
+            if k > 0:
+                at += (java_constant(zones, 'DECAY') if far[k - 1] == 'decay' else java_constant(zones, 'RING')) \
+                      + (java_constant(zones, 'GAP') if z not in gen.NO_GAP_BEFORE else 0)
+            java_starts[z] = at
+        differ('the starts of the far rings', java_starts, {z: starts[z] for z in gen.FAR})
+    # the Underworld
+    differ('the top of the Underworld (Underworld.TOP)', java_constant(read('Underworld.java'), 'TOP'),
+           gen.UNDERWORLD_TOP)
+    drain = read('Drain.java')
+    differ('the bottom of the Underworld (Drain.UNDERWORLD_LAVA_LAKES)', java_constant(drain, 'UNDERWORLD_LAVA_LAKES'),
+           gen.NETHER_MIN_Y)
+    search = java_constant(drain, 'FLOOR_SEARCH')
+    if search is None or not (search > gen.FLOOR_Y + gen.HILLS and search - 50 < gen.FLOOR_Y - gen.HILLS):
+        problems.append(f'Drain.FLOOR_SEARCH ({search}) must search the Underworld\'s whole floor (y {gen.FLOOR_Y} '
+                        f'+-{gen.HILLS}, from FLOOR_SEARCH down 50 blocks)')
+
+
 def main():
     global VANILLA, PACK, OLD
     for vanilla in sys.argv[1:]:
@@ -90,6 +149,10 @@ def main():
             print(f'{version}: datapack OK')
         else:
             problems.insert(before, f'--- {version}')
+    before = len(problems)
+    check_java()
+    if len(problems) == before:
+        print('The plugin agrees with the generator on the rings and the Underworld')
     if problems:
         print('\n'.join(problems))
         sys.exit(1)

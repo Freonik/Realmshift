@@ -118,36 +118,50 @@
             "cell_size_xz": 4,
             "cell_size_y": 8,
             "input": {
-              "type": "minecraft:mul",
-              "left": {
-                "type": "minecraft:blend_density",
-                "input": {
-                  "type": "minecraft:lerp",
-                  "alpha": {
-                    "type": "minecraft:gradient",
-                    "axis": "y",
-                    "from_coordinate": -8,
-                    "from_value": 0.0,
-                    "to_coordinate": 24,
-                    "to_value": 1.0
-                  },
-                  "first": 2.5,
-                  "second": {
+              "type": "minecraft:range_choice",
+              "input": {
+                "type": "minecraft:gradient",
+                "axis": "y",
+                "from_coordinate": -1024,
+                "from_value": -1024.0,
+                "to_coordinate": 1024,
+                "to_value": 1024.0
+              },
+              "min_inclusive": -16.0,
+              "max_exclusive": 1000000.0,
+              "when_in_range": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:blend_density",
+                  "input": {
                     "type": "minecraft:lerp",
                     "alpha": {
                       "type": "minecraft:gradient",
                       "axis": "y",
-                      "from_coordinate": 104,
-                      "from_value": 1.0,
-                      "to_coordinate": 128,
-                      "to_value": 0.0
+                      "from_coordinate": -8,
+                      "from_value": 0.0,
+                      "to_coordinate": 24,
+                      "to_value": 1.0
                     },
-                    "first": 0.9375,
-                    "second": "minecraft:nether/base_3d_noise"
+                    "first": 2.5,
+                    "second": {
+                      "type": "minecraft:lerp",
+                      "alpha": {
+                        "type": "minecraft:gradient",
+                        "axis": "y",
+                        "from_coordinate": 104,
+                        "from_value": 1.0,
+                        "to_coordinate": 128,
+                        "to_value": 0.0
+                      },
+                      "first": 0.9375,
+                      "second": "minecraft:nether/base_3d_noise"
+                    }
                   }
-                }
+                },
+                "right": 0.64
               },
-              "right": 0.64
+              "when_out_of_range": 0.0
             }
           }
         }
