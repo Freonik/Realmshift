@@ -27,8 +27,8 @@ final class Ruins {
     private static final String ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+/";
     private static final StructureRotation[] TURNS = {StructureRotation.NONE, StructureRotation.CLOCKWISE_90,
             StructureRotation.CLOCKWISE_180, StructureRotation.COUNTERCLOCKWISE_90};
-    /** how far ground is built down under a ruin to the floor below it, at most (the Underworld's ground is 10 blocks
-     * thick: a deeper drop is a ravine or the edge of the void) */
+    /** how far ground is built down under a ruin to the floor below it, at most (the Underworld's ground is at most
+     * 10 blocks thick: a deeper drop is a ravine or the edge of the void) */
     private static final int FOUNDATION = 10;
 
     private record Ruin(String name, int sx, int sy, int sz, BlockData[] palette, byte[] blocks) {
