@@ -157,6 +157,7 @@ if ! wait_for 'Done (' 900; then
 else
   grep -q '\[Realmshift\] Corrupted rings from 10000 blocks, the Void from 127000; the Underworld below the nether (y -368 to 0)' "$LOG" \
     || fail "Realmshift didn't report the rings and the Underworld"
+  grep -q 'F3 coordinates hidden in the Far Lands and the Underworld: ready' "$LOG" || fail "the F3 coordinates can't be hidden on this server"
   wait_for 'Mob caps in force: world 5/2' 20 || fail "the mob caps weren't applied after the server loaded"
   grep -q 'Underworld ruins: 35 loaded, 0 unknown blocks' "$LOG" || fail "the Underworld's ruins didn't all load"
   cmd "datapack list enabled"

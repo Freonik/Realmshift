@@ -19,6 +19,10 @@ far-lands-without-animals: true
 # in the Ravager Desert ravagers keep coming (by day too) until a player has this many within 64 blocks (0: off)
 ravager-desert-ravagers: 6
 
+# no coordinates on the F3 screen in the Far Lands (and everything past them) and in the Underworld (the player's
+# client gets reduced debug info there, like the reduced_debug_info game rule)
+hide-coordinates: true
+
 # from this far out (the bigger of |x| and |z|; 37,000 = past the first Far Lands) firework rockets don't boost an
 # elytra (0: off)
 no-elytra-rockets-from: 37000

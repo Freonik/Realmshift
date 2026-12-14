@@ -53,6 +53,9 @@ public final class Realmshift extends JavaPlugin implements Listener {
                 event.registrar().register(adminCommand().build(), "Realmshift administration", List.of()));
         new Ambience(this).start();
         new Rockets(this).start();
+        HiddenCoords coords = new HiddenCoords(this);
+        coords.start();
+        getLogger().info("F3 coordinates hidden in the Far Lands and the Underworld: " + (coords.ready() ? "ready" : "not possible on this server"));
         smp = new SmpRules(this);
         smp.start();
         underworld = new Underworld(this);

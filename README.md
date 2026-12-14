@@ -39,7 +39,7 @@ From the spawn outwards, in every direction. Up to the Mist and the Great Sea th
 | 122 000 | 127 000 | **The Furtherlands**: like the Unstable SMP's - a broken landscape of separate columns of land rising from a much lower floor (about y 5) up to y 80-300, with steep islands floating between them |
 | 127 000 | | **The Void**: forever; in about one chunk in 50 a small floating island with a tree |
 
-Neighbouring rings blend into each other over about 50 blocks, along borders that wobble; from the end of the Far Lands on every ring is cut off sheer, straight down. From the Far Lands outwards there are no animals at all; everywhere else new chunks come with a tenth of the usual herds. Past the first Far Lands (37 000) and in the Underworld firework rockets no longer boost an elytra.
+Neighbouring rings blend into each other over about 50 blocks, along borders that wobble; from the end of the Far Lands on every ring is cut off sheer, straight down. From the Far Lands outwards there are no animals at all; everywhere else new chunks come with a tenth of the usual herds. Past the first Far Lands (37 000) and in the Underworld firework rockets no longer boost an elytra. In the Far Lands (and everything past them) and in the Underworld the F3 screen shows no coordinates.
 
 ## The Underworld
 
