@@ -312,19 +312,29 @@ else
   check_biome minecraft:the_nether 0 64 0 '#minecraft:is_nether' nether || fail "no nether biome above the Underworld"
   cmd "execute in minecraft:the_nether if block 0 0 0 minecraft:bedrock if block 0 -60 0 minecraft:air if block 0 -200 0 minecraft:air run say BEDROCK_OK"
   wait_for 'BEDROCK_OK' 20 || fail "the nether's bedrock floor, the air below it or the Underworld's open bottom is wrong"
-  # the Underworld can't be changed: a powered piston doesn't push, water put there by a command doesn't flow
+  # the Underworld can't be changed (all in chunk 0 0): a powered piston doesn't push, water put there by a command doesn't flow
   cmd "execute in minecraft:the_nether run forceload add 0 0"
   sleep 3
-  cmd "execute in minecraft:the_nether run fill 0 -62 -2 8 -58 2 minecraft:air"
+  cmd "execute in minecraft:the_nether run fill 0 -62 0 8 -58 2 minecraft:air"
   cmd "execute in minecraft:the_nether run setblock 0 -60 0 minecraft:piston[facing=east]"
   cmd "execute in minecraft:the_nether run setblock 1 -60 0 minecraft:stone"
   cmd "execute in minecraft:the_nether run setblock 0 -60 1 minecraft:redstone_block"
   cmd "execute in minecraft:the_nether run setblock 6 -60 0 minecraft:water"
+  # (and the same up in the nether, where both work: the test itself works)
+  cmd "execute in minecraft:the_nether run fill 0 98 0 8 102 2 minecraft:air"
+  cmd "execute in minecraft:the_nether run setblock 0 100 0 minecraft:piston[facing=east]"
+  cmd "execute in minecraft:the_nether run setblock 1 100 0 minecraft:stone"
+  cmd "execute in minecraft:the_nether run setblock 0 100 1 minecraft:redstone_block"
+  cmd "execute in minecraft:the_nether run setblock 6 100 0 minecraft:water"
   sleep 4
   cmd "execute in minecraft:the_nether if block 1 -60 0 minecraft:stone if block 2 -60 0 minecraft:air if block 0 -60 0 minecraft:piston[extended=false] run say PISTON_LOCKED"
   cmd "execute in minecraft:the_nether if block 6 -61 0 minecraft:air if block 7 -60 0 minecraft:air if block 5 -60 0 minecraft:air run say WATER_LOCKED"
+  cmd "execute in minecraft:the_nether if block 2 100 0 minecraft:stone if block 0 100 0 minecraft:piston[extended=true] run say PISTON_WORKS"
+  cmd "execute in minecraft:the_nether if block 6 99 0 minecraft:water run say WATER_WORKS"
   wait_for 'PISTON_LOCKED' 20 || fail "a piston pushed blocks in the Underworld"
   wait_for 'WATER_LOCKED' 20 || fail "water flowed in the Underworld"
+  wait_for 'PISTON_WORKS' 20 || fail "the piston test is broken: a piston didn't push in the nether above the Underworld"
+  wait_for 'WATER_WORKS' 20 || fail "the water test is broken: water didn't flow in the nether above the Underworld"
   cmd "execute in minecraft:the_nether run forceload remove 0 0"
   if grep -q "Tried to load a.*block entity" "$LOG"; then fail "features placed block entities outside the world"; fi
 
