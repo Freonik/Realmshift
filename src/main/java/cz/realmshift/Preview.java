@@ -12,7 +12,9 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -167,14 +169,20 @@ final class Preview {
         return new Result(topFile, sideFile, stats);
     }
 
-    /** How far around a column the ground's surface is looked for (what stands on it, like walls, is narrower). */
+    /** How far around a column the ground's surface is looked for (what stands on it is narrower). */
     private static final int AROUND = 8;
+    /**
+     * The blocks of the Underworld's maze walls (walls_mix in tools/gen_datapack.py): they stand on the ground, which
+     * has none of them - but the Rift's ground has deepslate bricks.
+     */
+    private static final Set<Material> WALLS = EnumSet.of(Material.CRACKED_DEEPSLATE_BRICKS,
+            Material.DEEPSLATE_BRICKS, Material.DEEPSLATE_TILES, Material.POLISHED_BLACKSTONE_BRICKS);
 
     /**
      * The ground under the floor: " ground-depth D lowest L". D is the most blocks from the ground's surface down to
      * the lowest block of a column, for every column with a floor; the ground's surface there is the lowest floor
-     * (under fluids: their bed) within AROUND blocks, so walls, trees, ruins and crystals standing on the ground don't
-     * count. L is the lowest block of all of them.
+     * (under fluids and walls: their bed) within AROUND blocks, so trees, ruins and crystals standing on the ground
+     * don't count. L is the lowest block of all of them.
      */
     private static String ground(int[][] bed, int[][] lowest, int minY) {
         int size = bed.length;
@@ -193,6 +201,8 @@ final class Preview {
         }
         int depth = 0;
         int low = Integer.MAX_VALUE;
+        int deepX = 0;
+        int deepZ = 0;
         for (int ix = 0; ix < size; ix++) {
             for (int iz = 0; iz < size; iz++) {
                 if (bed[ix][iz] <= minY) {
@@ -202,17 +212,28 @@ final class Preview {
                 for (int j = Math.max(0, iz - AROUND); j <= Math.min(size - 1, iz + AROUND); j++) {
                     m = Math.min(m, rows[ix][j]);
                 }
-                depth = Math.max(depth, m - lowest[ix][iz] + 1);
+                if (m - lowest[ix][iz] + 1 > depth) {
+                    depth = m - lowest[ix][iz] + 1;
+                    deepX = ix;
+                    deepZ = iz;
+                }
                 low = Math.min(low, lowest[ix][iz]);
             }
         }
-        return String.format(" ground-depth %d lowest %d", depth, low == Integer.MAX_VALUE ? minY : low);
+        return String.format(" ground-depth %d lowest %d (deepest %d %d into the picture)", depth,
+                low == Integer.MAX_VALUE ? minY : low, deepX, deepZ);
     }
 
-    /** The first solid block from a floor down (the floor itself, or the bed under a fluid), or the world's bottom. */
+    /**
+     * The first solid block from a floor down that isn't a wall (the floor itself, or the bed under a fluid or a maze
+     * wall), or the world's bottom.
+     */
     private static int bed(World world, Block floor) {
+        boolean rift = world.getBiome(floor.getX(), floor.getY(), floor.getZ()).getKey().getKey()
+                .startsWith("underworld_rift");
         for (int y = floor.getY(); y > world.getMinHeight(); y--) {
-            if (world.getBlockAt(floor.getX(), y, floor.getZ()).getType().isSolid()) {
+            Material m = world.getBlockAt(floor.getX(), y, floor.getZ()).getType();
+            if (m.isSolid() && (rift || !WALLS.contains(m))) {
                 return y;
             }
         }
