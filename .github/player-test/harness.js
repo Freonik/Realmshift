@@ -465,7 +465,9 @@ async function livesAndBan () {
   const banLine = last.tester.map(t => t.match(eliminated)).find(Boolean)
   m.lastDeath = { died: last.died, testerTold: !!banLine, hours: banLine ? Number(banLine[1]) : null,
     nearTold: last.near.some(t => eliminated.test(t)), farTold: last.far.some(t => eliminated.test(t)),
-    nearHeardDeath: last.near.some(t => t.includes(T.name)), farHeardDeath: last.far.some(t => t.includes(T.name)) }
+    // (the join and quit lines reach everyone: only what else Far got about the Tester counts)
+    nearHeardDeath: last.near.some(t => t.includes(T.name) && !eliminated.test(t)),
+    farHeardDeath: last.far.filter(t => t.includes(T.name) && !/joined the game|left the game/.test(t)) }
   await waitFor(() => T.kicked, 8000)
   m.kicked = T.kicked
   m.consoleLogged = await waitLine(new RegExp(`${T.name} ran out of lives, banned for ${rules.banHours} h`), 2000, from) >= 0
@@ -485,7 +487,7 @@ async function livesAndBan () {
   return {
     metrics: m,
     ok: JSON.stringify(m.livesLeft) === JSON.stringify(expectedLeft) && m.lastDeath.died && m.lastDeath.testerTold &&
-      m.lastDeath.hours === rules.banHours && m.lastDeath.nearTold && !m.lastDeath.farTold &&
+      m.lastDeath.hours === rules.banHours && m.lastDeath.nearTold && !m.lastDeath.farTold && m.lastDeath.farHeardDeath.length === 0 &&
       /ran out of lives/i.test(m.kicked || '') && !m.rejoinWhileBanned.spawned && m.consoleLogged &&
       m.unbanned && m.rejoinAfterUnban && m.livesAfterUnban === rules.lives
   }
