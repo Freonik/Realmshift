@@ -3,7 +3,7 @@ version: '${project.version}'
 main: cz.realmshift.Realmshift
 bootstrapper: cz.realmshift.RealmshiftBootstrap
 api-version: '26.3'
-description: The overworld corrupts from 75,000 blocks on (Amplified, Mist, Great Sea, Far Lands, ... the Void) and the Underworld lies below the nether
+description: The overworld corrupts from 10,000 blocks on (Amplified, Mist, Great Sea, Far Lands, ... the Void) and the Underworld lies below the nether
 authors: [ filip ]
 load: STARTUP
 
