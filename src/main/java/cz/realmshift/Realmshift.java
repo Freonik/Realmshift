@@ -258,8 +258,11 @@ public final class Realmshift extends JavaPlugin implements Listener {
         send(sender, "preview-started", Placeholder.unparsed("world", what),
                 Placeholder.unparsed("radius", String.valueOf(radius)));
         String where = x == 0 && z == 0 ? "" : " at " + x + " " + z;
+        long started = System.nanoTime();
         preview.render(world, what, radius, x, z, caveStart, result -> {
-            getLogger().info("Preview of " + what + where + " written: " + result.stats());
+            // (how long the chunks took to generate and the images to draw: the build compares it between versions)
+            getLogger().info("Preview of " + what + where + " written: " + result.stats()
+                    + String.format(Locale.ROOT, " (%.1f s)", (System.nanoTime() - started) / 1e9));
             send(sender, "preview-done", Placeholder.unparsed("world", what),
                     Placeholder.unparsed("file", result.top().getPath()));
         }, problem -> {

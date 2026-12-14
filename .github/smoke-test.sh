@@ -70,19 +70,22 @@ cmd() { echo "$1" >&3; }
 
 # preview <world> <radius> <x> <z> -> renders it and waits; the numbers are read with st
 preview() {
+  local t0=$SECONDS
   cmd "realmshift preview $1 $2 $3 $4"
   local line="Preview of $1 written"
   { [ "$3" = 0 ] && [ "$4" = 0 ]; } || line="Preview of $1 at $3 $4 written"
   wait_for "$line" 900 || fail "the preview of the $1 at $3 $4 wasn't written"
+  echo "TIME: preview of the $1 at $3 $4 (radius $2): $((SECONDS - t0)) s" | tee -a "$ROOT/times"
 }
 # previews <world> <radius> "<x> <z>"...: renders them all at once (the server generates their chunks side by side)
 previews() {
-  local world=$1 radius=$2 p
+  local world=$1 radius=$2 p t0=$SECONDS
   shift 2
   for p in "$@"; do cmd "realmshift preview $world $radius $p"; done
   for p in "$@"; do
     wait_for "Preview of $world at $p written" 900 || fail "the preview of the $world at $p wasn't written"
   done
+  echo "TIME: $# previews of the $world at once (radius $radius, from $1): $((SECONDS - t0)) s" | tee -a "$ROOT/times"
 }
 # st <world> <x> <z> <name> -> the number after "<name> " in that preview's line
 st() {
@@ -339,6 +342,11 @@ done
 cp "$DIR"/plugins/Realmshift/previews/*.png "$OUT/" 2>/dev/null || true
 [ -f "$LOG" ] && cp "$LOG" "$OUT/console-$PART.log"
 
+echo "----- how long the previews took (generating their chunks and drawing them) -----"
+cat "$ROOT/times" 2>/dev/null || true
+for f in "$EXISTING/console.log" "$LOG"; do
+  if [ -f "$f" ]; then grep -oE 'Preview of [a-z]+( at -?[0-9]+ -?[0-9]+)? written: .*' "$f" || true; fi
+done
 echo "----- Realmshift lines -----"
 [ -f "$LOG" ] && { grep -n 'Realmshift\|realmshift' "$LOG" | head -80 || true; }
 [ -f "$ROOT/failed" ] && FAILED=1
