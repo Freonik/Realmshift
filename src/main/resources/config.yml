@@ -49,6 +49,9 @@ smp:
     radius: 52
   # death messages, bans and the wither sound only reach players within that radius
   proximity-deaths: true
+  # "joined / left the game" only reaches players within this many blocks (224 = 14 chunks, the server's view
+  # distance); 0: everyone
+  proximity-join-quit: 224
   # advancements are not announced in chat
   hide-advancements: true
   # no private messages (players with realmshift.msg.bypass, operators by default, can still use them)

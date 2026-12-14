@@ -177,19 +177,60 @@ final class SmpRules implements Listener {
 
     /** To the console, and to the players near a spot (everyone, when proximity is off). */
     private void nearby(Location at, Component message) {
+        ConfigurationSection c = cfg();
+        nearby(at, message, c.getBoolean("proximity-deaths", true) ? c.getDouble("proximity-chat.radius", 52) : 0);
+    }
+
+    /** To the console, and to the players within radius blocks of a spot (everyone, when radius is 0 or less). */
+    private void nearby(Location at, Component message, double radius) {
         if (message == null) {
             return;
         }
         Bukkit.getConsoleSender().sendMessage(message);
-        ConfigurationSection c = cfg();
-        boolean everywhere = !c.getBoolean("proximity-deaths", true);
-        double radius = c.getDouble("proximity-chat.radius", 52);
+        boolean everywhere = radius <= 0;
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (everywhere || p.hasPermission("realmshift.chat.spy") || (p.getWorld().equals(at.getWorld())
                     && p.getLocation().distanceSquared(at) <= radius * radius)) {
                 p.sendMessage(message);
             }
         }
+    }
+
+    /** "X joined the game" reaches only the players within the server's view distance of where they appear. */
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onJoinMessage(org.bukkit.event.player.PlayerJoinEvent event) {
+        double radius = joinQuitRadius();
+        if (radius > 0) {
+            Component message = event.joinMessage();
+            event.joinMessage(null);
+            nearby(event.getPlayer().getLocation(), message, radius);
+        }
+    }
+
+    /** ... and "X left the game" only those near where they left. */
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onQuitMessage(org.bukkit.event.player.PlayerQuitEvent event) {
+        double radius = joinQuitRadius();
+        if (radius > 0) {
+            Component message = event.quitMessage();
+            event.quitMessage(null);
+            Player leaving = event.getPlayer();
+            Location at = leaving.getLocation();
+            if (message != null) {
+                Bukkit.getConsoleSender().sendMessage(message);
+                for (Player p : Bukkit.getOnlinePlayers()) {
+                    if (p != leaving && (p.hasPermission("realmshift.chat.spy") || (p.getWorld().equals(at.getWorld())
+                            && p.getLocation().distanceSquared(at) <= radius * radius))) {
+                        p.sendMessage(message);
+                    }
+                }
+            }
+        }
+    }
+
+    private double joinQuitRadius() {
+        ConfigurationSection c = cfg();
+        return c.getBoolean("enabled", true) ? c.getDouble("proximity-join-quit", 224) : 0;
     }
 
     /** Death messages reach only the players nearby (the dead player too: they stand at the spot). */

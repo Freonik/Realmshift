@@ -59,7 +59,7 @@ Set in the `smp` section of `config.yml`:
 - **Deaths are heard:** players within 52 blocks hear the wither when someone dies.
 - **Few mobs:** mob caps of 5 monsters and 2 animals per player (vanilla: 70 and 10).
 - **No vaults:** trial chambers lose their vaults when their chunks load.
-- **Proximity chat:** only players within 52 blocks in the same world read what you write (`realmshift.chat.spy` reads everything). Death messages reach only that far too.
+- **Proximity chat:** only players within 52 blocks in the same world read what you write (`realmshift.chat.spy` reads everything). Death messages reach only that far too. "Joined / left the game" reaches only players within 224 blocks (14 chunks, the view distance) of where it happened.
 - **Hidden advancements:** nobody is told what others achieved.
 - **No private messages:** `/msg`, `/tell` and `/w` (also as `minecraft:...`) are blocked; operators can still use them.
 
