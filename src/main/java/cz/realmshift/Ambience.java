@@ -47,7 +47,8 @@ final class Ambience {
             NamespacedKey biome = biome(p);
             boolean ours = biome.getNamespace().equals("realmshift");
             boolean inMist = ours && biome.getKey().startsWith("mist_");
-            if (inMist && snowing.add(p.getUniqueId())) {
+            // (asked each time: a player who logs out and back in within the second comes back without it)
+            if (inMist && (snowing.add(p.getUniqueId()) || p.getPlayerWeather() != WeatherType.DOWNFALL)) {
                 p.setPlayerWeather(WeatherType.DOWNFALL);
             } else if (!inMist && snowing.remove(p.getUniqueId())) {
                 p.resetPlayerWeather();

@@ -4,6 +4,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.TreeType;
 import org.bukkit.block.CreatureSpawner;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.EntityType;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
@@ -40,6 +41,12 @@ final class Drain extends BlockPopulator {
     private static final NamespacedKey FROST = new NamespacedKey("realmshift", "underworld_frost");
     /** The Underworld's floor lies below this. */
     private static final int FLOOR_SEARCH = -295;
+    /**
+     * The blocks the loops below set by the ten thousand per chunk, made once: setType would make a new BlockData for
+     * every block. Never changed, so the world generation threads can share them.
+     */
+    private static final BlockData AIR = Material.AIR.createBlockData();
+    private static final BlockData WATER = Material.WATER.createBlockData();
 
     private final boolean nether;
 
@@ -87,7 +94,7 @@ final class Drain extends BlockPopulator {
                 }
                 for (int y = start; y <= to; y++) {
                     if (region.getType(x, y, z) == Material.LAVA) {
-                        region.setType(x, y, z, Material.AIR);
+                        region.setBlockData(x, y, z, AIR);
                     }
                 }
             }
@@ -100,10 +107,6 @@ final class Drain extends BlockPopulator {
         }
     }
 
-    /**
-     * What a density function can't do, because it needs whole chunks: the Chunks lose whole chunks down to the
-     * void and the Decay falls apart block by block.
-     */
     /** The Great Sea's islands (south half, along the middle of its ring): very rarely a tree. */
     private static void islandTree(Random random, int x0, int z0, LimitedRegion region) {
         double d = Math.hypot(x0 + 8, z0 + 8);
@@ -127,6 +130,10 @@ final class Drain extends BlockPopulator {
         }
     }
 
+    /**
+     * What a density function can't do, because it needs whole chunks: the Chunks lose whole chunks down to the
+     * void and the Decay falls apart block by block.
+     */
     private static void farRings(WorldInfo info, int chunkX, int chunkZ, LimitedRegion region) {
         int x0 = chunkX << 4;
         int z0 = chunkZ << 4;
@@ -140,7 +147,7 @@ final class Drain extends BlockPopulator {
                     for (int y = minY; y < maxY; y++) {
                         Material m = region.getType(x, y, z);
                         if (m == Material.WATER || m == Material.LAVA) {
-                            region.setType(x, y, z, Material.AIR);
+                            region.setBlockData(x, y, z, AIR);
                         }
                     }
                 }
@@ -217,10 +224,10 @@ final class Drain extends BlockPopulator {
                     if (m.isAir()) {
                         below = false;
                     } else if (!m.isSolid() && !below && m != Material.OAK_LEAVES) {
-                        region.setType(x, y, z, Material.AIR);  // a plant whose ground is gone
+                        region.setBlockData(x, y, z, AIR);  // a plant whose ground is gone
                         below = false;
                     } else if (random.nextDouble() < gone) {
-                        region.setType(x, y, z, Material.AIR);
+                        region.setBlockData(x, y, z, AIR);
                         below = false;
                     } else {
                         below = true;
@@ -274,7 +281,7 @@ final class Drain extends BlockPopulator {
             for (int z = z0; z < z0 + 16; z++) {
                 for (int y = minY; y < minY + SEA_DEPTH; y++) {
                     if (region.getType(x, y, z).isAir()) {
-                        region.setType(x, y, z, Material.WATER);
+                        region.setBlockData(x, y, z, WATER);
                     }
                 }
             }
@@ -352,7 +359,7 @@ final class Drain extends BlockPopulator {
                 }
                 for (int y = minY; y < maxY; y++) {
                     if (!region.getType(x, y, z).isAir()) {
-                        region.setType(x, y, z, Material.AIR);
+                        region.setBlockData(x, y, z, AIR);
                     }
                 }
             }
