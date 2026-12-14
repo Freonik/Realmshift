@@ -1,7 +1,7 @@
 // Plays Realmshift's server rules with real (scripted) players: starts the Paper server prepared by run.sh (this
 // process owns its console, so it types the commands and reads the answers), connects three mineflayer clients -
-// Tester, who does everything, Near, who stands within the chat range, and Far, who stands outside it - and runs
-// the scenarios. Each scenario prints one "METRICS {...}" JSON line and asserts with wide margins; a failed scenario
+// Tester, who does everything, Near, who stands within the chat range, and Far, who stands outside it and outside
+// the join/quit range - and runs the scenarios. Each scenario prints one "METRICS {...}" JSON line and asserts with wide margins; a failed scenario
 // is tried once more from a clean state before it counts as failed. Any exception from the plugin fails the run.
 'use strict'
 
@@ -109,6 +109,7 @@ function readConfig () {
   rules.lives = num(/^\s+lives: (\d+)/m, 2)
   rules.banHours = num(/^\s+ban-hours: (\d+)/m, 48)
   rules.chatRadius = num(/^\s+radius: (\d+)/m, 52)
+  rules.joinQuitRadius = num(/^\s+proximity-join-quit: (\d+)/m, 224)
   rules.monsters = num(/^\s+monsters: (-?\d+)/m, 5)
   rules.animals = num(/^\s+animals: (-?\d+)/m, 2)
   rules.noRocketsFrom = num(/^no-elytra-rockets-from: (\d+)/m, 37000)
@@ -178,9 +179,9 @@ async function tp (c, dim, x, y, z, yaw = 0) {
   await sleep(500)
 }
 
-/** Near stands within the chat range of the Tester's platform, Far outside it. */
+/** Near stands within the chat range of the Tester's platform, Far outside it and outside the join/quit range. */
 const NEAR_X = 20
-const FAR_X = () => rules.chatRadius + 48
+const FAR_X = () => Math.max(rules.chatRadius, rules.joinQuitRadius) + 76
 
 /** A fresh start: survival, nothing in the inventory, full health and lives, everyone on their platform. */
 async function reset () {
@@ -465,9 +466,9 @@ async function livesAndBan () {
   const banLine = last.tester.map(t => t.match(eliminated)).find(Boolean)
   m.lastDeath = { died: last.died, testerTold: !!banLine, hours: banLine ? Number(banLine[1]) : null,
     nearTold: last.near.some(t => eliminated.test(t)), farTold: last.far.some(t => eliminated.test(t)),
-    // (the join and quit lines reach everyone: only what else Far got about the Tester counts)
+    // (Far stands outside the join/quit range too: it hears nothing of the Tester, not even the kick's quit line)
     nearHeardDeath: last.near.some(t => t.includes(T.name) && !eliminated.test(t)),
-    farHeardDeath: last.far.filter(t => t.includes(T.name) && !/joined the game|left the game/.test(t)) }
+    farHeardDeath: last.far.filter(t => t.includes(T.name)) }
   await waitFor(() => T.kicked, 8000)
   m.kicked = T.kicked
   m.consoleLogged = await waitLine(new RegExp(`${T.name} ran out of lives, banned for ${rules.banHours} h`), 2000, from) >= 0
@@ -490,6 +491,74 @@ async function livesAndBan () {
       m.lastDeath.hours === rules.banHours && m.lastDeath.nearTold && !m.lastDeath.farTold && m.lastDeath.farHeardDeath.length === 0 &&
       /ran out of lives/i.test(m.kicked || '') && !m.rejoinWhileBanned.spawned && m.consoleLogged &&
       m.unbanned && m.rejoinAfterUnban && m.livesAfterUnban === rules.lives
+  }
+}
+
+/**
+ * (8) "joined / left the game" reach the players within the join/quit range only (Near at 100 blocks, Far beyond
+ * the range); the console logs both.
+ */
+async function joinQuit () {
+  if (!T.spawned || T.kicked || !T.bot.entity || T.bot._client.ended) T = await join('Tester') // a failed first try
+  await reset()
+  const nearAt = 100
+  await platform(OVERWORLD, nearAt, HIGH, 0)
+  await tp(N, OVERWORLD, nearAt, HIGH, 0)
+  let since = Date.now()
+  let from = lines.length
+  T.bot.quit()
+  await sleep(2500)
+  const left = new RegExp(`${T.name} left the game`)
+  const quit = { nearGot: said(N, since).some(t => left.test(t)), farGot: said(F, since).some(t => left.test(t)),
+    consoleLogged: await waitLine(left, 1000, from) >= 0 }
+  since = Date.now()
+  from = lines.length
+  T = await join('Tester') // back where they left, at 0 0
+  await sleep(2500)
+  const joined = new RegExp(`${T.name} joined the game`)
+  const joinM = { spawned: T.spawned, nearGot: said(N, since).some(t => joined.test(t)),
+    farGot: said(F, since).some(t => joined.test(t)), consoleLogged: await waitLine(joined, 1000, from) >= 0 }
+  return {
+    metrics: { radius: rules.joinQuitRadius, nearAt, farAt: FAR_X(), quit, join: joinM },
+    ok: quit.nearGot && !quit.farGot && quit.consoleLogged && joinM.spawned && joinM.nearGot && !joinM.farGot &&
+      joinM.consoleLogged
+  }
+}
+
+/** (9) Players can still hurt each other in the Underworld (only its blocks are locked). */
+async function underworldPvp () {
+  await reset()
+  cmd(`give ${T.name} minecraft:iron_sword`)
+  await waitFor(() => T.bot.inventory.items().some(i => i.name === 'iron_sword'), 5000)
+  await platform(NETHER, 0, UNDER, 0)
+  await tp(T, NETHER, 0, UNDER, 0)
+  await tp(N, NETHER, 2, UNDER, 0)
+  await sleep(1000)
+  const sword = T.bot.inventory.items().find(i => i.name === 'iron_sword')
+  await T.bot.equip(sword, 'hand')
+  const healthBefore = N.bot.health
+  let hits = 0
+  let hurt = false
+  const onHurt = e => { if (e && N.bot.entity && e.id === N.bot.entity.id) hurt = true }
+  N.bot.on('entityHurt', onHurt)
+  for (let i = 0; i < 5 && !hurt; i++) {
+    const target = T.bot.players[N.name] && T.bot.players[N.name].entity
+    if (target) {
+      await T.bot.lookAt(target.position.offset(0, 1.5, 0), true)
+      T.bot.attack(target)
+      hits++
+    }
+    await waitFor(() => hurt || N.bot.health < healthBefore, 800)
+  }
+  N.bot.removeListener('entityHurt', onHurt)
+  await sleep(300)
+  const healthAfter = N.bot.health
+  const inUnderworld = N.bot.entity.position.y < 0 && T.bot.entity.position.y < 0
+  await tp(T, OVERWORLD, 0, HIGH, 0)
+  await tp(N, OVERWORLD, NEAR_X, HIGH, 0)
+  return {
+    metrics: { y: UNDER, swings: hits, hurtSeen: hurt, healthBefore, healthAfter, inUnderworld },
+    ok: inUnderworld && healthAfter < healthBefore
   }
 }
 
@@ -542,6 +611,8 @@ async function main () {
     ['4', 'no F3 coordinates at x 40000 and in the Underworld, back at x 0', hiddenCoords],
     ['5', 'no elytra rocket boost at x 40000, works at x 0', elytraRockets],
     ['6', 'no breaking or placing in the Underworld', underworldLocked],
+    ['9', 'PvP works in the Underworld', underworldPvp],
+    ['8', 'join and quit lines only within range, logged', joinQuit],
     ['1', 'lives run out: banned, back after unban', livesAndBan],
     ['7', 'mob caps in force, nothing breaks with players online', mobCaps]
   ]

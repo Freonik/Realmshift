@@ -95,8 +95,8 @@ jobs:
           path: target/previews
 
   # scripted players (mineflayer, via ViaVersion + ViaBackwards on the test server only) against the server rules:
-  # lives and bans, no private messages, the chat range, the hidden F3 coordinates, no elytra rockets, the locked
-  # Underworld, the mob caps - what the smoke test can't check without a player
+  # lives and bans, no private messages, the chat and join/quit ranges, the hidden F3 coordinates, no elytra rockets,
+  # the locked Underworld (PvP still on there), the mob caps - what the smoke test can't check without a player
   player-test:
     needs: build
     runs-on: ubuntu-latest
