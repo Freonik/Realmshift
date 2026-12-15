@@ -129,7 +129,7 @@ final class Drain extends BlockPopulator {
     /** The Great Sea's islands (south half, along the middle of its ring): very rarely a tree. */
     private static void islandTree(Random random, int x0, int z0, LimitedRegion region) {
         double d = Math.hypot(x0 + 8, z0 + 8);
-        double middle = Zones.START.get("great_sea") + 2500;
+        double middle = Zones.splitMiddle();
         if (z0 < 0 || Math.abs(d - middle) > 400 || random.nextInt(30) != 0) {
             return;
         }

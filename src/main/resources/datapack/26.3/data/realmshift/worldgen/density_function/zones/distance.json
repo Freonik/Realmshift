@@ -21,7 +21,7 @@
         }
       },
       "min_inclusive": 0.0,
-      "max_exclusive": 24500,
+      "max_exclusive": 85000,
       "when_in_range": {
         "type": "minecraft:add",
         "left": {
@@ -54,7 +54,7 @@
                 "type": "minecraft:mul",
                 "left": {
                   "type": "minecraft:sub",
-                  "left": 24000.0,
+                  "left": 84500.0,
                   "right": {
                     "type": "minecraft:slice",
                     "axis": "y",
@@ -81,7 +81,7 @@
       },
       "when_out_of_range": {
         "type": "minecraft:max",
-        "left": 24500,
+        "left": 85000,
         "right": {
           "type": "minecraft:max",
           "left": {

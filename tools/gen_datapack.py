@@ -8,9 +8,9 @@ Usage: python3 tools/gen_datapack.py <vanilla-data-dir>
 
 The pack changes the normal worlds instead of adding new ones:
 
-The overworld stays vanilla up to 10,000 blocks from 0,0. Then the Amplified, vanilla again, the Mist (north half) and
+The overworld stays vanilla up to 30,000 blocks from 0,0. Then the Amplified, vanilla again, the Mist (north half) and
 the Great Sea (south half), vanilla again, the Far Lands, the strange lands (Flowery Plains, Red Plains, ...) and
-finally the Void from 127,000 on (the Decay alone is 10,000 blocks wide); between the far rings up to the Fabric stand 2,000 blocks of Far Lands. Neighbouring rings blend into each other over 50 blocks.
+finally the Void from 200,000 on (the Decay alone is 10,000 blocks wide); between the far rings up to the Fabric stand 2,000 blocks of Far Lands. Neighbouring rings blend into each other over 50 blocks.
 
 The Nether gets the Underworld below its bedrock floor: the world goes down to y -368 and under the nether's floor
 (y 0-4) lies the Underworld, a hilly floor 325 blocks down - at most 10 blocks of ground over the void.
@@ -278,9 +278,9 @@ def clamp01(x):
 # ends. The Void goes on forever.
 FAR = ['flowery_plains', 'red_plains', 'wavy_lands', 'midnight_forest', 'rainbow_forest', 'ravager_desert',
        'spikes', 'floating', 'sand', 'chunks', 'fabric', 'decay', 'furtherlands', 'voidlands']
-# From the spawn outwards: vanilla up to 10,000, the Amplified (5,000), vanilla again (2,000), the Mist in the north
-# half and the Great Sea in the south half (5,000), vanilla again (5,000), the Far Lands (10,000), then the far rings,
-# 5,000 each with 2,000 blocks of Far Lands ('gap') between each two, and the Void.
+# From the spawn outwards: vanilla up to 30,000, the Amplified (10,000), vanilla again (20,000), the Mist in the
+# north half and the Great Sea in the south half (10,000), vanilla again (30,000), the Far Lands (10,000), then the
+# far rings, 5,000 each with 2,000 blocks of Far Lands ('gap') between each two, and the Void.
 # (the Decay is Far Lands itself, breaking apart: no Far Lands before it, and none after it)
 FAR_GAP = 2000
 NO_GAP_BEFORE = ('decay', 'furtherlands', 'voidlands')
@@ -288,11 +288,11 @@ ZONES = ['vanilla', 'amplified', 'vanilla_2', 'split', 'vanilla_3', 'classic', F
 for _z in FAR[1:]:
     ZONES += ([] if _z in NO_GAP_BEFORE else ['gap']) + [_z]
 VANILLA_ZONES = ('vanilla', 'vanilla_2', 'vanilla_3')
-CORRUPTION_START = 10000
+CORRUPTION_START = 30000
 RING_WIDTH = 5000
 DECAY_WIDTH = 10000  # the Decay takes its time
-RINGS = [10000, 15000, 17000, 22000, 27000, 37000]
-_at = 37000
+RINGS = [30000, 40000, 60000, 70000, 100000, 110000]
+_at = 110000
 for _prev, _z in zip(ZONES[6:], ZONES[7:]):
     _at += FAR_GAP if _prev == 'gap' else DECAY_WIDTH if _prev == 'decay' else RING_WIDTH
     RINGS.append(_at)
@@ -303,7 +303,10 @@ FAR_LANDS_END = RINGS[ZONES.index('classic')]
 SHARP_BORDERS = {b: 2.0 for b in RINGS if b >= FAR_LANDS_START}  # from the Far Lands on: sheer cuts, 90 degrees
 # the borders are not perfect circles: a slow noise moves them in and out by up to ~this many blocks (corrupted)
 BORDER_WARP = 40.0
-SQUARE_FROM = 24500  # from here on (the middle of the vanilla ring before the Far Lands) the rings are squares
+# from here on (the middle of the vanilla ring before the Far Lands) the rings are squares; the borders' wobble fades
+# out over WARP_FADE before it, so the Mist's and the Great Sea's outer border still wobbles in full
+SQUARE_FROM = 85000
+WARP_FADE = (SQUARE_FROM - 1500.0, SQUARE_FROM - 500.0)
 assert len(RINGS) == len(ZONES) - 1
 
 # How the biome source tells the rings apart: every ring with biomes of its own has a temperature outside the
@@ -344,8 +347,8 @@ def great_sea_terrain():
 
 def distance():
     """The distance from 0,0 in blocks (the zones are rings around the centre), moved in and out a little by a slow
-    noise so the borders between the rings wobble - up to the Far Lands: from SQUARE_FROM on the rings are squares
-    with straight sides (the bigger of |x| and |z|), like the original Far Lands. Every part of it is the same at
+    noise so the borders between the rings wobble - out to the Mist and the Great Sea: from SQUARE_FROM on the rings
+    are squares with straight sides (the bigger of |x| and |z|), like the original Far Lands. Every part of it is the same at
     every height; the slice at y 0 says so, so it is computed once per column and cached (it is read for every
     block of the terrain and the biomes)."""
     path = f'data/{NS}/worldgen/density_function/zones/distance.json'
@@ -353,7 +356,7 @@ def distance():
         warp = new_noise('zones', 'border_warp', -7, (1.0, 0.5))
         exact = {'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0,
                  'input': {'type': 'minecraft:distance_to_point', 'metric': 'euclidean', 'point': [0, 0, 0]}}
-        fade = clamp01(mul(sub(SQUARE_FROM - 500.0, exact), 1.0 / 1000))
+        fade = clamp01(mul(sub(WARP_FADE[1], exact), 1.0 / (WARP_FADE[1] - WARP_FADE[0])))
         wobbly = add(exact, mul(mul(noise(warp, 1.0, 0.0), fade), BORDER_WARP * 2))
         # from the middle of the vanilla ring before the Far Lands on: squares (the bigger of |x| and |z|), so the
         # Far Lands and every ring after them have straight walls along x and z, like the original
@@ -722,7 +725,7 @@ def vanilla_biome_parameters(dimension):
 # ---------------------------------------------------------------- the overworld
 
 def overworld():
-    """The vanilla overworld, corrupting ring by ring from 10,000 blocks on."""
+    """The vanilla overworld, corrupting ring by ring from 30,000 blocks on."""
     vanilla = vload('worldgen', 'noise_settings', 'overworld.json')
     vr = vanilla['noise_router']
     v_final = without_beardifier(vload('worldgen', 'density_function', 'overworld', 'final_density.json'))

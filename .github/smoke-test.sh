@@ -118,11 +118,11 @@ if wait_for 'Done (' 900; then
   if wait_for 'Done (' 900; then
     sleep 2
     R1=no; R2=no
-    check_biome minecraft:overworld 46500 100 0 realmshift:red_plains existing_red && R1=yes
+    check_biome minecraft:overworld 119500 100 0 realmshift:red_plains existing_red && R1=yes
     check_biome minecraft:the_nether 0 -60 0 '#realmshift:underworld' existing_under && R2=yes
-    preview overworld 32 129500 0
-    echo "EXISTING WORLD: overworld biomes $R1, underworld biome $R2, void ring $(st overworld 129500 0 void)% void $(st overworld 129500 0 water)% water"
-    echo "::notice::Existing world: corrupted biomes $R1, Underworld $R2, Void ring $(st overworld 129500 0 void)% empty"
+    preview overworld 32 202500 0
+    echo "EXISTING WORLD: overworld biomes $R1, underworld biome $R2, void ring $(st overworld 202500 0 void)% void $(st overworld 202500 0 water)% water"
+    echo "::notice::Existing world: corrupted biomes $R1, Underworld $R2, Void ring $(st overworld 202500 0 void)% empty"
     grep -n 'Realmshift\|realmshift' "$LOG" | tail -20 || true
   else
     fail "the existing world didn't start with Realmshift"
@@ -147,10 +147,10 @@ start_server "$DIR"
 # middle of every ring (x, at z 0)
 # where each ring is tested: x (and z: the Mist lies north, the Great Sea south of 0 0)
 declare -A MID=(
-  [amplified]=12500 [mist]=0 [great_sea]=0 [classic]=32000 [flowery_plains]=39500 [red_plains]=46500
-  [wavy_lands]=53500 [midnight_forest]=60500 [rainbow_forest]=67500 [ravager_desert]=74500 [spikes]=81500 [floating]=88500
-  [sand]=95500 [chunks]=102500 [fabric]=109500 [decay]=117000 [furtherlands]=124500 [voidlands]=129500)
-declare -A ZP=([mist]=-19500 [great_sea]=19500)
+  [amplified]=35000 [mist]=0 [great_sea]=0 [classic]=105000 [flowery_plains]=112500 [red_plains]=119500
+  [wavy_lands]=126500 [midnight_forest]=133500 [rainbow_forest]=140500 [ravager_desert]=147500 [spikes]=154500 [floating]=161500
+  [sand]=168500 [chunks]=175500 [fabric]=182500 [decay]=190000 [furtherlands]=197500 [voidlands]=202500)
+declare -A ZP=([mist]=-65000 [great_sea]=65000)
 NEAR="amplified mist great_sea classic flowery_plains red_plains wavy_lands midnight_forest rainbow_forest"
 FAR="ravager_desert spikes floating sand chunks fabric decay furtherlands voidlands"
 r() { st overworld "${MID[$1]}" "${ZP[$1]:-0}" "$2"; }
@@ -158,7 +158,7 @@ r() { st overworld "${MID[$1]}" "${ZP[$1]:-0}" "$2"; }
 if ! wait_for 'Done (' 900; then
   fail "The server didn't start"
 else
-  grep -q '\[Realmshift\] Corrupted rings from 10000 blocks, the Void from 127000; the Underworld below the nether (y -368 to 0)' "$LOG" \
+  grep -q '\[Realmshift\] Corrupted rings from 30000 blocks, the Void from 200000; the Underworld below the nether (y -368 to 0)' "$LOG" \
     || fail "Realmshift didn't report the rings and the Underworld"
   grep -q 'F3 coordinates hidden in the Far Lands and the Underworld: ready' "$LOG" || fail "the F3 coordinates can't be hidden on this server"
   wait_for 'Mob caps in force: world 5/2' 20 || fail "the mob caps weren't applied after the server loaded"
@@ -171,7 +171,7 @@ else
   # the normal world around the spawn
   preview overworld 64 0 0
   [ $(( $(st overworld 0 0 land) + $(st overworld 0 0 water) )) -ge 90 ] || fail "the world around 0 0 isn't normal land and sea"
-  for v in 9000 16000 24500; do
+  for v in 25000 50000 85000; do
     check_biome minecraft:overworld $v 70 0 '#minecraft:is_overworld' vanilla_$v || fail "not vanilla at $v"
   done
 
@@ -184,15 +184,15 @@ else
   [ "$(r amplified water)" -le 45 ] || fail "the Amplified is mostly water ($(r amplified water)%)"
   [ "$(r mist snow)" -ge 50 ] || fail "the Mist isn't snowy ($(r mist snow)% snow and ice)"
   # the Great Sea, a bigger piece: deep water, only small sandy islands
-  preview overworld 128 0 19500
+  preview overworld 128 0 65000
   [ "$(r great_sea water)" -ge 95 ] || fail "the Great Sea isn't sea ($(r great_sea water)% water)"
   [ "$(r great_sea max)" -le 70 ] || fail "the Great Sea has high islands (max $(r great_sea max))"
-  echo "GREAT SEA: $(grep -o 'Preview of overworld at 0 19500 written: .*' "$LOG" | tail -1)"
-  cmd "execute in minecraft:overworld run forceload add -64 19436 64 19564"
+  echo "GREAT SEA: $(grep -o 'Preview of overworld at 0 65000 written: .*' "$LOG" | tail -1)"
+  cmd "execute in minecraft:overworld run forceload add -64 64936 64 65064"
   sleep 5
   for o in "0 0" "60 60" "-60 -60" "60 -60" "-60 60"; do
     read -r ox oz <<< "$o"
-    cmd "execute in minecraft:overworld if block $ox 0 $((19500 + oz)) minecraft:water run say DEEP_SEA_OK"
+    cmd "execute in minecraft:overworld if block $ox 0 $((65000 + oz)) minecraft:water run say DEEP_SEA_OK"
   done
   wait_for 'DEEP_SEA_OK' 30 || fail "the Great Sea isn't deep (no water at y 0)"
   [ "$(r classic max)" -ge 300 ] || fail "the Far Lands wall doesn't reach the top (max $(r classic max))"
@@ -200,37 +200,38 @@ else
     for z in classic flowery_plains red_plains wavy_lands; do
       [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"
     done
-    check_biome minecraft:overworld 12500 100 0 '#minecraft:is_overworld' amplified || fail "no vanilla biome in the Amplified"
-    check_biome minecraft:overworld 0 100 -19500 '#realmshift:mist' mist || fail "no Mist biome in the Mist (north)"
-    check_biome minecraft:overworld 0 40 19500 '#minecraft:is_overworld' great_sea || fail "no vanilla biome in the Great Sea (south)"
-    check_biome minecraft:overworld 19500 40 -3000 '#realmshift:mist' mist_east || fail "no Mist north of the axis in the east"
-    check_biome minecraft:overworld 32000 100 0 realmshift:far_lands classic || fail "no Far Lands biome in the Far Lands"
+    check_biome minecraft:overworld 35000 100 0 '#minecraft:is_overworld' amplified || fail "no vanilla biome in the Amplified"
+    check_biome minecraft:overworld 0 100 -65000 '#realmshift:mist' mist || fail "no Mist biome in the Mist (north)"
+    check_biome minecraft:overworld 0 40 65000 '#minecraft:is_overworld' great_sea || fail "no vanilla biome in the Great Sea (south)"
+    check_biome minecraft:overworld 65000 40 -3000 '#realmshift:mist' mist_east || fail "no Mist north of the axis in the east"
+    check_biome minecraft:overworld 105000 100 0 realmshift:far_lands classic || fail "no Far Lands biome in the Far Lands"
     for z in flowery_plains red_plains wavy_lands midnight_forest rainbow_forest; do
       check_biome minecraft:overworld "${MID[$z]}" 100 0 "realmshift:$z" "$z" || fail "no $z at ${MID[$z]}"
     done
   fi
 
   if part rings-far; then
-    pts=("43000 0"); for z in $FAR; do pts+=("${MID[$z]} ${ZP[$z]:-0}"); done
+    pts=("116000 0"); for z in $FAR; do pts+=("${MID[$z]} ${ZP[$z]:-0}"); done
     previews overworld 48 "${pts[@]}"
-    previews overworld 32 "27100 0" "112400 0" "121800 0"
+    previews overworld 32 "100100 0" "185400 0" "194800 0"
   # the Far Lands between two far rings
-  [ "$(st overworld 43000 0 max)" -ge 300 ] || fail "no Far Lands between the Flowery and the Red Plains (max $(st overworld 43000 0 max))"
-  check_biome minecraft:overworld 43000 100 0 realmshift:far_lands gap_far_lands || fail "no Far Lands biome at 43000"
-  # from the Far Lands on the rings are squares: Far Lands on the diagonal at 27,500 x and z, vanilla at 20,000
-  check_biome minecraft:overworld 27500 100 27500 realmshift:far_lands square_far_lands || fail "the Far Lands aren't a square (none at 27500 27500)"
-  check_biome minecraft:overworld 20000 70 20000 '#minecraft:is_overworld' square_vanilla || fail "not vanilla at 20000 20000"
+  [ "$(st overworld 116000 0 max)" -ge 300 ] || fail "no Far Lands between the Flowery and the Red Plains (max $(st overworld 116000 0 max))"
+  check_biome minecraft:overworld 116000 100 0 realmshift:far_lands gap_far_lands || fail "no Far Lands biome at 116000"
+  # from the Far Lands on the rings are squares: Far Lands on the diagonal at 100,500 x and z, vanilla at 75,000
+  # (further than 100,000 from 0 0, but inside the square)
+  check_biome minecraft:overworld 100500 100 100500 realmshift:far_lands square_far_lands || fail "the Far Lands aren't a square (none at 100500 100500)"
+  check_biome minecraft:overworld 75000 70 75000 '#minecraft:is_overworld' square_vanilla || fail "not vanilla at 75000 75000"
   # the rings' biomes hold at every height and spot (no vanilla biome - trees, animals - leaking in)
-  for p in "32000 -50 0" "32000 60 1500" "32000 200 -2500" "32000 300 700" "30500 -20 3300" "27200 120 -900"; do
+  for p in "105000 -50 0" "105000 60 1500" "105000 200 -2500" "105000 300 700" "103500 -20 3300" "100200 120 -900"; do
     read -r bx by bz <<< "$p"
     check_biome minecraft:overworld $bx $by $bz realmshift:far_lands "fl_${bx}_${by}_${bz}" || fail "not the Far Lands biome at $p"
   done
-  for p in "39500 -50 0" "39500 250 2100" "39500 100 -3700"; do
+  for p in "112500 -50 0" "112500 250 2100" "112500 100 -3700"; do
     read -r bx by bz <<< "$p"
     check_biome minecraft:overworld $bx $by $bz realmshift:flowery_plains "fp_${bx}_${by}_${bz}" || fail "not the Flowery Plains biome at $p"
   done
   # no shore: the wall stands right at the Far Lands' border
-  [ "$(st overworld 27100 0 max)" -ge 300 ] || fail "the Far Lands wall doesn't rise right at 27000 (max $(st overworld 27100 0 max))"
+  [ "$(st overworld 100100 0 max)" -ge 300 ] || fail "the Far Lands wall doesn't rise right at 100000 (max $(st overworld 100100 0 max))"
   [ "$(r spikes max)" -ge 240 ] || fail "the Spikes don't rise (max $(r spikes max))"
   [ "$(r spikes snow)" -ge 30 ] || fail "no snow on the Spikes ($(r spikes snow)%)"
   [ "$(r floating max)" -ge 140 ] || fail "no floating islands (max $(r floating max))"
@@ -240,27 +241,27 @@ else
   [ "$(r decay land)" -ge 30 ] || fail "the Decay is gone in its middle ($(r decay land)% land)"
   [ "$(r decay max)" -ge 200 ] || fail "the Decay isn't Far Lands (max $(r decay max))"
   # like the Unstable SMP's: whole Far Lands wall at its start, half gone in the middle
-  [ "$(st overworld 112400 0 max)" -ge 300 ] || fail "the Decay doesn't start as the Far Lands wall (max $(st overworld 112400 0 max))"
-  [ "$(st overworld 112400 0 solid-in-cut)" -ge 40 ] || fail "the Decay falls apart right at its start ($(st overworld 112400 0 solid-in-cut)% solid)"
-  [ "$(st overworld 117000 0 solid-in-cut)" -le 45 ] || fail "the Decay is still whole in its middle ($(st overworld 117000 0 solid-in-cut)% solid)"
+  [ "$(st overworld 185400 0 max)" -ge 300 ] || fail "the Decay doesn't start as the Far Lands wall (max $(st overworld 185400 0 max))"
+  [ "$(st overworld 185400 0 solid-in-cut)" -ge 40 ] || fail "the Decay falls apart right at its start ($(st overworld 185400 0 solid-in-cut)% solid)"
+  [ "$(st overworld 190000 0 solid-in-cut)" -le 45 ] || fail "the Decay is still whole in its middle ($(st overworld 190000 0 solid-in-cut)% solid)"
   # near its end: only the shallow sea at the bottom of the world and nothing above it
-  [ "$(st overworld 121800 0 solid-in-cut)" -le 36 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 121800 0 solid-in-cut)% solid)"
-  [ "$(st overworld 121800 0 water)" -ge 90 ] || fail "no sea under the end of the Decay ($(st overworld 121800 0 water)% water)"
+  [ "$(st overworld 194800 0 solid-in-cut)" -le 36 ] || fail "the Decay doesn't fall apart near its end ($(st overworld 194800 0 solid-in-cut)% solid)"
+  [ "$(st overworld 194800 0 water)" -ge 90 ] || fail "no sea under the end of the Decay ($(st overworld 194800 0 water)% water)"
   [ "$(r furtherlands max)" -ge 180 ] || fail "no high columns in the Furtherlands (max $(r furtherlands max))"
   [ "$(r furtherlands min)" -le 30 ] || fail "the Furtherlands have no low floor between their columns (min $(r furtherlands min))"
   [ "$(r furtherlands avg)" -le 110 ] || fail "the Furtherlands' columns stand too close (avg height $(r furtherlands avg))"
   [ "$(r furtherlands void)" -le 5 ] || fail "the Furtherlands' floor has holes into the void ($(r furtherlands void)% void)"
   [ "$(r voidlands void)" -ge 85 ] || fail "the Void isn't empty ($(r voidlands void)% void)"
-  [ "$(st overworld 129500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 129500 0 lava)%)"
+  [ "$(st overworld 202500 0 lava)" -le 1 ] || fail "lava at the bottom of the Void ($(st overworld 202500 0 lava)%)"
     for z in chunks fabric decay furtherlands voidlands; do
       [ "$(r $z water)" -le 3 ] || fail "the $z ring is flooded ($(r $z water)% water)"
     done
     # the Floating Islands carry vanilla's land biomes (not one of ours, no ocean), dry
-    for p in "88500 150 0" "88500 150 2500" "88500 150 -2500" "87000 150 1200"; do
+    for p in "161500 150 0" "161500 150 2500" "161500 150 -2500" "160000 150 1200"; do
       read -r bx by bz <<< "$p"
       check_biome minecraft:overworld $bx $by $bz '#minecraft:is_overworld' "fi_${bx}_${bz}" || fail "no vanilla biome on the Floating Islands at $p"
     done
-    cmd "execute in minecraft:overworld if biome 88500 150 0 #minecraft:is_ocean run say FLOATING_OCEAN"
+    cmd "execute in minecraft:overworld if biome 161500 150 0 #minecraft:is_ocean run say FLOATING_OCEAN"
     sleep 2
     grep -q FLOATING_OCEAN "$LOG" && fail "an ocean biome on the Floating Islands"
     [ "$(r floating water)" -le 1 ] || fail "water on the Floating Islands ($(r floating water)%)"
@@ -271,7 +272,7 @@ else
 
   if part nether; then
   # the first border: vanilla blending into the Amplified
-  preview overworld 64 10000 0
+  preview overworld 64 30000 0
 
   # trial chambers lose their vaults when their chunks load
   cmd "execute in minecraft:overworld run locate structure minecraft:trial_chambers"

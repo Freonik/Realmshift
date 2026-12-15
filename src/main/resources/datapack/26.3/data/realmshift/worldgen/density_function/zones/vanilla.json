@@ -12,11 +12,11 @@
           "type": "minecraft:interval_select",
           "input": "realmshift:zones/distance",
           "thresholds": [
-            10281.0,
-            14719.0,
-            17281.0,
-            21719.0,
-            27281.0
+            30281.0,
+            39719.0,
+            60281.0,
+            69719.0,
+            100281.0
           ],
           "functions": [
             1.0,

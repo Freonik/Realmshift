@@ -6,59 +6,59 @@
     "type": "minecraft:interval_select",
     "input": "realmshift:zones/distance",
     "thresholds": [
-      9950.0,
-      15050.0,
-      16950.0,
-      22050.0,
-      26950.0,
-      36999.0,
-      37001.0,
-      41999.0,
-      42001.0,
-      43999.0,
-      44001.0,
-      48999.0,
-      49001.0,
-      50999.0,
-      51001.0,
-      55999.0,
-      56001.0,
-      57999.0,
-      58001.0,
-      62999.0,
-      63001.0,
-      64999.0,
-      65001.0,
-      69999.0,
-      70001.0,
-      71999.0,
-      72001.0,
-      76999.0,
-      77001.0,
-      78999.0,
-      79001.0,
-      83999.0,
-      84001.0,
-      85999.0,
-      86001.0,
-      90999.0,
-      91001.0,
-      92999.0,
-      93001.0,
-      97999.0,
-      98001.0,
-      99999.0,
-      100001.0,
-      104999.0,
-      105001.0,
-      106999.0,
-      107001.0,
-      111999.0,
-      112001.0,
+      29950.0,
+      40050.0,
+      59950.0,
+      70050.0,
+      99950.0,
+      109999.0,
+      110001.0,
+      114999.0,
+      115001.0,
+      116999.0,
+      117001.0,
       121999.0,
       122001.0,
-      126999.0,
-      127001.0
+      123999.0,
+      124001.0,
+      128999.0,
+      129001.0,
+      130999.0,
+      131001.0,
+      135999.0,
+      136001.0,
+      137999.0,
+      138001.0,
+      142999.0,
+      143001.0,
+      144999.0,
+      145001.0,
+      149999.0,
+      150001.0,
+      151999.0,
+      152001.0,
+      156999.0,
+      157001.0,
+      158999.0,
+      159001.0,
+      163999.0,
+      164001.0,
+      165999.0,
+      166001.0,
+      170999.0,
+      171001.0,
+      172999.0,
+      173001.0,
+      177999.0,
+      178001.0,
+      179999.0,
+      180001.0,
+      184999.0,
+      185001.0,
+      194999.0,
+      195001.0,
+      199999.0,
+      200001.0
     ],
     "functions": [
       0.0,
@@ -315,7 +315,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 37001.0,
+                "left": 110001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -334,7 +334,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 36999.0
+                "right": 109999.0
               },
               "right": 0.5
             },
@@ -355,7 +355,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 42001.0,
+                "left": 115001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -374,7 +374,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 41999.0
+                "right": 114999.0
               },
               "right": 0.5
             },
@@ -395,7 +395,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 44001.0,
+                "left": 117001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -414,7 +414,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 43999.0
+                "right": 116999.0
               },
               "right": 0.5
             },
@@ -435,7 +435,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 49001.0,
+                "left": 122001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -454,7 +454,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 48999.0
+                "right": 121999.0
               },
               "right": 0.5
             },
@@ -475,7 +475,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 51001.0,
+                "left": 124001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -494,7 +494,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 50999.0
+                "right": 123999.0
               },
               "right": 0.5
             },
@@ -515,7 +515,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 56001.0,
+                "left": 129001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -534,7 +534,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 55999.0
+                "right": 128999.0
               },
               "right": 0.5
             },
@@ -555,7 +555,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 58001.0,
+                "left": 131001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -574,7 +574,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 57999.0
+                "right": 130999.0
               },
               "right": 0.5
             },
@@ -595,7 +595,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 63001.0,
+                "left": 136001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -614,7 +614,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 62999.0
+                "right": 135999.0
               },
               "right": 0.5
             },
@@ -635,7 +635,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 65001.0,
+                "left": 138001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -654,7 +654,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 64999.0
+                "right": 137999.0
               },
               "right": 0.5
             },
@@ -675,7 +675,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 70001.0,
+                "left": 143001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -694,7 +694,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 69999.0
+                "right": 142999.0
               },
               "right": 0.5
             },
@@ -715,7 +715,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 72001.0,
+                "left": 145001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -734,7 +734,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 71999.0
+                "right": 144999.0
               },
               "right": 0.5
             },
@@ -755,7 +755,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 77001.0,
+                "left": 150001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -774,7 +774,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 76999.0
+                "right": 149999.0
               },
               "right": 0.5
             },
@@ -795,7 +795,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 79001.0,
+                "left": 152001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -814,7 +814,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 78999.0
+                "right": 151999.0
               },
               "right": 0.5
             },
@@ -835,7 +835,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 84001.0,
+                "left": 157001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -854,7 +854,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 83999.0
+                "right": 156999.0
               },
               "right": 0.5
             },
@@ -875,7 +875,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 86001.0,
+                "left": 159001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -894,7 +894,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 85999.0
+                "right": 158999.0
               },
               "right": 0.5
             },
@@ -915,7 +915,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 91001.0,
+                "left": 164001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -934,7 +934,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 90999.0
+                "right": 163999.0
               },
               "right": 0.5
             },
@@ -955,7 +955,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 93001.0,
+                "left": 166001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -974,7 +974,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 92999.0
+                "right": 165999.0
               },
               "right": 0.5
             },
@@ -995,7 +995,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 98001.0,
+                "left": 171001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1014,7 +1014,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 97999.0
+                "right": 170999.0
               },
               "right": 0.5
             },
@@ -1035,7 +1035,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 100001.0,
+                "left": 173001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1054,7 +1054,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 99999.0
+                "right": 172999.0
               },
               "right": 0.5
             },
@@ -1075,7 +1075,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 105001.0,
+                "left": 178001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1094,7 +1094,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 104999.0
+                "right": 177999.0
               },
               "right": 0.5
             },
@@ -1115,7 +1115,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 107001.0,
+                "left": 180001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1134,7 +1134,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 106999.0
+                "right": 179999.0
               },
               "right": 0.5
             },
@@ -1155,7 +1155,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 112001.0,
+                "left": 185001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1174,7 +1174,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 111999.0
+                "right": 184999.0
               },
               "right": 0.5
             },
@@ -1195,7 +1195,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 122001.0,
+                "left": 195001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1214,7 +1214,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 121999.0
+                "right": 194999.0
               },
               "right": 0.5
             },
@@ -1235,7 +1235,7 @@
               "type": "minecraft:mul",
               "left": {
                 "type": "minecraft:sub",
-                "left": 127001.0,
+                "left": 200001.0,
                 "right": "realmshift:zones/distance"
               },
               "right": 0.5
@@ -1254,7 +1254,7 @@
               "left": {
                 "type": "minecraft:sub",
                 "left": "realmshift:zones/distance",
-                "right": 126999.0
+                "right": 199999.0
               },
               "right": 0.5
             },

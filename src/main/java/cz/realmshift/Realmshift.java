@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Realmshift: the overworld corrupts ring by ring from 10,000 blocks on (the Amplified, the Mist, the Great Sea,
+ * Realmshift: the overworld corrupts ring by ring from 30,000 blocks on (the Amplified, the Mist, the Great Sea,
  * the Far Lands and what lies behind them), and the Underworld lies below the nether's bedrock floor. The terrain
  * comes from the bundled datapack (see {@link RealmshiftBootstrap}); this class adds what a datapack can't do and
  * the server rules.

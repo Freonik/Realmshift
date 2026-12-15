@@ -117,6 +117,20 @@ def check_java():
                       + (java_constant(zones, 'GAP') if z not in gen.NO_GAP_BEFORE else 0)
             java_starts[z] = at
         differ('the starts of the far rings', java_starts, {z: starts[z] for z in gen.FAR})
+    # the squares start between the Mist / Great Sea ring and the Far Lands: the Mist's and the Great Sea's outer
+    # border still wobbles in full, the wobble is gone before the squares, and the Far Lands' wall is straight
+    split_end = starts['vanilla_3']
+    if not (split_end + gen.BORDER_WARP <= gen.WARP_FADE[0] < gen.WARP_FADE[1] <= gen.SQUARE_FROM
+            < gen.FAR_LANDS_START):
+        problems.append(f'SQUARE_FROM ({gen.SQUARE_FROM}, the wobble fading out over {gen.WARP_FADE}) must lie between '
+                        f'the end of the Mist and the Great Sea ({split_end}, +{gen.BORDER_WARP} wobble) and the Far '
+                        f'Lands ({gen.FAR_LANDS_START})')
+    # by default no elytra rockets from the first far ring on (past the first Far Lands)
+    with open(os.path.join(ROOT, 'src', 'main', 'resources', 'config.yml')) as f:
+        rockets = re.search(r'^no-elytra-rockets-from: ([0-9]+)', f.read(), re.M)
+    if not rockets or int(rockets.group(1)) != starts[gen.FAR[0]]:
+        problems.append(f'config.yml: no-elytra-rockets-from ({rockets and rockets.group(1)}) must be where the first '
+                        f'far ring starts ({starts[gen.FAR[0]]})')
     # the Underworld
     differ('the top of the Underworld (Underworld.TOP)', java_constant(read('Underworld.java'), 'TOP'),
            gen.UNDERWORLD_TOP)

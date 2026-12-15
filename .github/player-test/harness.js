@@ -112,7 +112,7 @@ function readConfig () {
   rules.joinQuitRadius = num(/^\s+proximity-join-quit: (\d+)/m, 224)
   rules.monsters = num(/^\s+monsters: (-?\d+)/m, 5)
   rules.animals = num(/^\s+animals: (-?\d+)/m, 2)
-  rules.noRocketsFrom = num(/^no-elytra-rockets-from: (\d+)/m, 37000)
+  rules.noRocketsFrom = num(/^no-elytra-rockets-from: (\d+)/m, 110000)
   console.log('rules from config.yml: ' + JSON.stringify(rules))
 }
 
@@ -265,16 +265,16 @@ async function f3 (want, ms = 10_000) {
 }
 
 /**
- * (4) No F3 coordinates at x 40,000 (the far rings) and in the Underworld (nether, y -300); back at x 0, above the
+ * (4) No F3 coordinates at x 105,000 (the Far Lands) and in the Underworld (nether, y -300); back at x 0, above the
  * nether's floor, after going from the Underworld straight to the overworld, and after a death in the far rings.
  */
 async function hiddenCoords () {
   await reset()
   const steps = {}
   steps.atZero = await f3(false, 3000)
-  await platform(OVERWORLD, 40000, HIGH, 0)
-  await tp(T, OVERWORLD, 40000, HIGH, 0)
-  steps.at40000 = await f3(true)
+  await platform(OVERWORLD, 105000, HIGH, 0)
+  await tp(T, OVERWORLD, 105000, HIGH, 0)
+  steps.at105000 = await f3(true)
   await tp(T, OVERWORLD, 0, HIGH, 0)
   steps.backAtZero = await f3(false)
   await platform(NETHER, 0, UNDER, 0)
@@ -287,8 +287,8 @@ async function hiddenCoords () {
   steps.underworldAgain = await f3(true)
   await tp(T, OVERWORLD, 0, HIGH, 0)
   steps.underworldToOverworld = await f3(false)
-  await tp(T, OVERWORLD, 40000, HIGH, 0)
-  steps.at40000Again = await f3(true)
+  await tp(T, OVERWORLD, 105000, HIGH, 0)
+  steps.at105000Again = await f3(true)
   if (rules.lives >= 2) { // (with one life the death would ban the Tester)
     const deaths = T.deaths
     cmd(`kill ${T.name}`)
@@ -363,15 +363,42 @@ async function rocketAt (x) {
     boostSeenByClient: boosted, speedBefore, speedAfter }
 }
 
-/** (5) An elytra boost with a firework rocket is cancelled at x 40,000 (the rocket stays) and works at x 0. */
+/** (5) An elytra boost with a firework rocket is cancelled at x 112,500 (past the first Far Lands: the rocket stays) and works at x 0. */
 async function elytraRockets () {
-  const far = await rocketAt(40000)
+  const far = await rocketAt(112500)
   const near = await rocketAt(0)
   return {
     metrics: { noRocketsFrom: rules.noRocketsFrom, far, near },
     ok: far.glided && near.glided && far.rocketsAfter === far.rocketsBefore && far.fireworkEntities === 0 &&
       near.rocketsAfter === near.rocketsBefore - 1 && near.fireworkEntities >= 1
   }
+}
+
+/**
+ * (10) /realmshift goto takes an admin 300 blocks into a ring: east of 0 0 for the far rings, south for the Great Sea
+ * (the Tester is an operator just for this).
+ */
+async function gotoRings () {
+  await reset()
+  cmd(`op ${T.name}`)
+  await sleep(1500)
+  const trips = {}
+  try {
+    for (const [zone, x, z, name] of [['flowery_plains', 110300, 0, 'Flowery plains'], ['great_sea', 0, 60300, 'Great sea']]) {
+      const since = Date.now()
+      T.bot.chat(`/realmshift goto ${zone}`)
+      const arrived = await waitFor(() => T.bot.entity && Math.abs(T.bot.entity.position.x - (x + 0.5)) < 1.5 &&
+        Math.abs(T.bot.entity.position.z - (z + 0.5)) < 1.5, 60_000)
+      await sleep(1000)
+      trips[zone] = { arrived, told: said(T, since).some(t => t.includes(`You are in ${name}`)),
+        at: T.bot.entity && [Math.round(T.bot.entity.position.x), Math.round(T.bot.entity.position.z)] }
+    }
+  } finally {
+    cmd(`deop ${T.name}`)
+    await sleep(1000)
+    await tp(T, OVERWORLD, 0, HIGH, 0)
+  }
+  return { metrics: trips, ok: Object.values(trips).every(t => t.arrived && t.told) }
 }
 
 /** Digs the block (or gives up after 10 s). */
@@ -608,8 +635,9 @@ async function main () {
   const scenarios = [
     ['2', '/msg, /tell, /w blocked', privateMessages],
     ['3', 'chat reaches only the players in range', chatRange],
-    ['4', 'no F3 coordinates at x 40000 and in the Underworld, back at x 0', hiddenCoords],
-    ['5', 'no elytra rocket boost at x 40000, works at x 0', elytraRockets],
+    ['4', 'no F3 coordinates at x 105000 and in the Underworld, back at x 0', hiddenCoords],
+    ['5', 'no elytra rocket boost at x 112500, works at x 0', elytraRockets],
+    ['10', '/realmshift goto takes an admin into the rings', gotoRings],
     ['6', 'no breaking or placing in the Underworld', underworldLocked],
     ['9', 'PvP works in the Underworld', underworldPvp],
     ['8', 'join and quit lines only within range, logged', joinQuit],

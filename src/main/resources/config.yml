@@ -1,4 +1,4 @@
-# Realmshift - the overworld corrupts in rings from 10,000 blocks on, and the Underworld lies below the nether.
+# Realmshift - the overworld corrupts in rings from 30,000 blocks on, and the Underworld lies below the nether.
 #
 # The terrain comes with the plugin (a datapack it enables by itself); nothing here changes it.
 # Admins: /realmshift zone (which ring am I in), /realmshift goto <ring>, /realmshift preview <world> ...
@@ -12,7 +12,7 @@ underworld:
   # firework rockets don't boost an elytra in the Underworld
   no-elytra-rockets: true
 
-# no animals spawn by themselves from the Far Lands (27,000 blocks) outwards, and no monsters in the Far Lands
+# no animals spawn by themselves from the Far Lands (100,000 blocks) outwards, and no monsters in the Far Lands
 # themselves (the wall and its strips between the rings)
 far-lands-without-animals: true
 
@@ -23,9 +23,9 @@ ravager-desert-ravagers: 6
 # client gets reduced debug info there, like the reduced_debug_info game rule)
 hide-coordinates: true
 
-# from this far out (the bigger of |x| and |z|; 37,000 = past the first Far Lands) firework rockets don't boost an
+# from this far out (the bigger of |x| and |z|; 110,000 = past the first Far Lands) firework rockets don't boost an
 # elytra (0: off)
-no-elytra-rockets-from: 37000
+no-elytra-rockets-from: 110000
 
 # The server rules, Unstable SMP style.
 smp:

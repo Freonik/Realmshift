@@ -15,7 +15,7 @@ final class Zones {
     /** zone id -> distance where it starts. The Mist and the Great Sea share their ring: north and south half. */
     static final Map<String, Integer> START = new LinkedHashMap<>();
     /** where the vanilla terrain comes back: start -> end */
-    private static final int[][] VANILLA = {{15000, 17000}, {22000, 27000}};
+    private static final int[][] VANILLA = {{40000, 60000}, {70000, 100000}};
     /** the far rings are this wide, with this much Far Lands between each two */
     static final int RING = 5000;
     static final int GAP = 2000;
@@ -27,11 +27,11 @@ final class Zones {
             "voidlands");
 
     static {
-        START.put("amplified", 10000);
-        START.put("mist", 17000);
-        START.put("great_sea", 17000);
-        START.put("classic", 27000);
-        int at = 37000;
+        START.put("amplified", 30000);
+        START.put("mist", 60000);
+        START.put("great_sea", 60000);
+        START.put("classic", 100000);
+        int at = 110000;
         for (int k = 0; k < FAR.size(); k++) {
             if (k > 0) {
                 at += (FAR.get(k - 1).equals("decay") ? DECAY : RING) + (hasGapBefore(FAR.get(k)) ? GAP : 0);
@@ -40,14 +40,19 @@ final class Zones {
         }
     }
 
+    /** The middle of the Mist's and the Great Sea's ring (it ends where the second vanilla ring there starts). */
+    static double splitMiddle() {
+        return (START.get("great_sea") + VANILLA[1][0]) / 2.0;
+    }
+
     /** Far Lands stand before each far ring but these (the Decay is Far Lands itself, falling apart). */
     static boolean hasGapBefore(String zone) {
         return !zone.equals("decay") && !zone.equals("furtherlands") && !zone.equals("voidlands");
     }
 
-    /** Up to the middle of the vanilla ring before the Far Lands the rings are circles; from there on squares, like
-     * the original Far Lands (whose walls are straight lines at x and z = 12,550,821). */
-    static final int SQUARE_FROM = 24500;
+    /** Up to the middle of the vanilla ring before the Far Lands the rings are circles; from there on squares, like the
+     * original Far Lands (whose walls are straight lines at x and z = 12,550,821). */
+    static final int SQUARE_FROM = 85000;
 
     /** How far x z is in the rings' terms: the distance from 0,0 inside, the bigger of |x| and |z| outside. */
     static double distance(double x, double z) {

@@ -8,38 +8,38 @@ From the spawn outwards, in every direction. Up to the Mist and the Great Sea th
 
 | From | To | |
 |---|---|---|
-| 0 | 10 000 | the normal world |
-| 10 000 | 15 000 | **The Amplified**: mountains up to the build limit and deep valleys |
-| 15 000 | 17 000 | the normal world |
-| 17 000 | 22 000 | north half (z < 0): **The Mist**, frozen land under a thick white fog, and it always snows; south half (z > 0): **The Great Sea**, an ocean about 90 blocks deep; only along the middle of the ring, far apart, a small round island of sand and a bit of grass, rarely with a tree |
-| 22 000 | 27 000 | the normal world |
-| 27 000 | 37 000 | **The Far Lands**: the iconic wall, rising sheer right at the border: from the bottom of the world to the top, full of holes and ledges; no water, lava, ores, plants, trees or structures |
-| 37 000 | 42 000 | **The Flowery Plains** |
-| 42 000 | 44 000 | Far Lands |
-| 44 000 | 49 000 | **The Red Plains**: bright red grass under a forest of tall white trees |
-| 49 000 | 51 000 | Far Lands |
-| 51 000 | 56 000 | **The Wavy Lands**: waves of grass and dirt from the top of the world down to the void |
-| 56 000 | 58 000 | Far Lands |
-| 58 000 | 63 000 | **The Midnight Forest**: a black fog, you see only a few blocks |
-| 63 000 | 65 000 | Far Lands |
-| 65 000 | 70 000 | **The Rainbow Forest** |
-| 70 000 | 72 000 | Far Lands |
-| 72 000 | 77 000 | **The Ravager Desert**: big trees, and ravagers |
-| 77 000 | 79 000 | Far Lands |
-| 79 000 | 84 000 | **The Spikes**: thin stone spikes up to the top of the world, snow |
-| 84 000 | 86 000 | Far Lands |
-| 86 000 | 91 000 | **The Floating islands**: from the top of the world down to the void, carrying every vanilla land biome (no oceans, no water or lava) |
-| 91 000 | 93 000 | Far Lands |
-| 93 000 | 98 000 | **The Sand Far Lands** |
-| 98 000 | 100 000 | Far Lands |
-| 100 000 | 105 000 | **The Chunks**: whole chunks missing, down to the void |
-| 105 000 | 107 000 | Far Lands |
-| 107 000 | 112 000 | **The Fabric**: a black fog, you see only a few blocks |
-| 112 000 | 122 000 | **The Decay**: like the Unstable SMP's - the Far Lands' bare stone wall, the same chunk after chunk along the way out, falling apart block by block: ever more blocks gone, until single blocks hang over a shallow sea (4 blocks, among the bedrock at the bottom of the world) in its outer part (bare stone; in every third row a dungeon with a spawner and chests, in one row in 500 a huge old tree on top - both repeating along their row) |
-| 122 000 | 127 000 | **The Furtherlands**: like the Unstable SMP's - a broken landscape of separate columns of land rising from a much lower floor (about y 5) up to y 80-300, with steep islands floating between them |
-| 127 000 | | **The Void**: forever; in about one chunk in 50 a small floating island with a tree |
+| 0 | 30 000 | the normal world |
+| 30 000 | 40 000 | **The Amplified**: mountains up to the build limit and deep valleys |
+| 40 000 | 60 000 | the normal world |
+| 60 000 | 70 000 | north half (z < 0): **The Mist**, frozen land under a thick white fog, and it always snows; south half (z > 0): **The Great Sea**, an ocean about 90 blocks deep; only along the middle of the ring, far apart, a small round island of sand and a bit of grass, rarely with a tree |
+| 70 000 | 100 000 | the normal world |
+| 100 000 | 110 000 | **The Far Lands**: the iconic wall, rising sheer right at the border: from the bottom of the world to the top, full of holes and ledges; no water, lava, ores, plants, trees or structures |
+| 110 000 | 115 000 | **The Flowery Plains** |
+| 115 000 | 117 000 | Far Lands |
+| 117 000 | 122 000 | **The Red Plains**: bright red grass under a forest of tall white trees |
+| 122 000 | 124 000 | Far Lands |
+| 124 000 | 129 000 | **The Wavy Lands**: waves of grass and dirt from the top of the world down to the void |
+| 129 000 | 131 000 | Far Lands |
+| 131 000 | 136 000 | **The Midnight Forest**: a black fog, you see only a few blocks |
+| 136 000 | 138 000 | Far Lands |
+| 138 000 | 143 000 | **The Rainbow Forest** |
+| 143 000 | 145 000 | Far Lands |
+| 145 000 | 150 000 | **The Ravager Desert**: big trees, and ravagers |
+| 150 000 | 152 000 | Far Lands |
+| 152 000 | 157 000 | **The Spikes**: thin stone spikes up to the top of the world, snow |
+| 157 000 | 159 000 | Far Lands |
+| 159 000 | 164 000 | **The Floating islands**: from the top of the world down to the void, carrying every vanilla land biome (no oceans, no water or lava) |
+| 164 000 | 166 000 | Far Lands |
+| 166 000 | 171 000 | **The Sand Far Lands** |
+| 171 000 | 173 000 | Far Lands |
+| 173 000 | 178 000 | **The Chunks**: whole chunks missing, down to the void |
+| 178 000 | 180 000 | Far Lands |
+| 180 000 | 185 000 | **The Fabric**: a black fog, you see only a few blocks |
+| 185 000 | 195 000 | **The Decay**: like the Unstable SMP's - the Far Lands' bare stone wall, the same chunk after chunk along the way out, falling apart block by block: ever more blocks gone, until single blocks hang over a shallow sea (4 blocks, among the bedrock at the bottom of the world) in its outer part (bare stone; in every third row a dungeon with a spawner and chests, in one row in 500 a huge old tree on top - both repeating along their row) |
+| 195 000 | 200 000 | **The Furtherlands**: like the Unstable SMP's - a broken landscape of separate columns of land rising from a much lower floor (about y 5) up to y 80-300, with steep islands floating between them |
+| 200 000 | | **The Void**: forever; in about one chunk in 50 a small floating island with a tree |
 
-Neighbouring rings blend into each other over about 50 blocks, along borders that wobble; from the end of the Far Lands on every ring is cut off sheer, straight down. From the Far Lands outwards there are no animals at all; everywhere else new chunks come with a tenth of the usual herds. Past the first Far Lands (37 000) and in the Underworld firework rockets no longer boost an elytra. In the Far Lands (and everything past them) and in the Underworld the F3 screen shows no coordinates.
+Neighbouring rings blend into each other over about 50 blocks, along borders that wobble; from the end of the Far Lands on every ring is cut off sheer, straight down. From the Far Lands outwards there are no animals at all; everywhere else new chunks come with a tenth of the usual herds. Past the first Far Lands (110 000) and in the Underworld firework rockets no longer boost an elytra. In the Far Lands (and everything past them) and in the Underworld the F3 screen shows no coordinates.
 
 ## The Underworld
 
