@@ -58,7 +58,7 @@ const JUMPS = [
   ['far_lands', 25000, -25000]
 ]
 
-const results = { gen: {}, phases: {}, logs: {} }
+const results = { gen: {}, phases: {}, logs: {}, stalls: [] }
 const phaseLines = []
 
 function startServer (kind) {
@@ -77,6 +77,17 @@ function startServer (kind) {
     partial = parts.pop()
     for (const l of parts) {
       const line = l.replace(/\x1b\[[0-9;]*m/g, '').replace(/\r$/, '')
+      // a stall dump of the probe: its own list, not one of the log's exceptions
+      if (/PERF STALL/.test(line)) {
+        s.stall = [line.replace(/.*PERF STALL /, '')]
+        results.stalls.push({ server: kind, lines: s.stall })
+        continue
+      }
+      if (s.stall && /^\s+at /.test(line)) {
+        s.stall.push(line.trim())
+        continue
+      }
+      s.stall = null
       s.lines.push(line)
       const m = line.match(/PERF PHASE (.*)$/)
       if (m) {
@@ -270,14 +281,6 @@ async function main () {
     await phase(s, 'idle-player-far-lands', 15000)
     bot.quit()
   })
-  // Realmshift alone (no AI plugin): which of the two plugins it is
-  await runServer('realmshift-noai', async s => {
-    await gen(s, 'warmup', 'overworld', -3000, -3000, 5)
-    await gen(s, 'vanilla', 'overworld', 5000, 0)
-    const bot = await join(s, 'Flyer')
-    await fly(s, bot, 'vanilla', ...FLIGHTS[0].slice(1))
-    bot.quit()
-  })
 }
 
 function summary () {
@@ -313,6 +316,16 @@ function summary () {
     out.push('')
     out.push(`AI fight: ${results.ai.bots}`)
     for (const l of results.ai.results) out.push(`- ${l}`)
+  }
+  out.push('')
+  out.push(`### Stalls (a tick over 1 s: where the main thread was) - ${results.stalls.length} in all, the first of each server`)
+  for (const kind of [...new Set(results.stalls.map(x => x.server))]) {
+    const st = results.stalls.filter(x => x.server === kind)
+    out.push('')
+    out.push(`**${kind}**: ${st.length} stalls; the first:`)
+    out.push('```')
+    for (const x of st[0].lines.slice(0, 45)) out.push(x)
+    out.push('```')
   }
   out.push('')
   out.push('### Server logs')

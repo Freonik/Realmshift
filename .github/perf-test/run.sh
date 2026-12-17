@@ -75,7 +75,6 @@ P
 server vanilla minecraft\\:normal
 server amplified minecraft\\:amplified
 server realmshift minecraft\\:normal "$PWD/target/Realmshift.jar" "$OUT/cache/AI.jar"
-server realmshift-noai minecraft\\:normal "$PWD/target/Realmshift.jar"
 
 cd "$HERE/../player-test"
 npm ci --no-audit --no-fund --loglevel=error

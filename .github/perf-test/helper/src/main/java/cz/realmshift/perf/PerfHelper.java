@@ -32,17 +32,48 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public final class PerfHelper extends JavaPlugin implements Listener {
 
-    private String phase;
+    private volatile String phase;
     private long phaseStart;
     private final List<Double> ticks = new ArrayList<>();
     private int newChunks;
     /** wall time between two tick ends: also counts what blocks the main thread outside a tick */
-    private long lastTickEnd, maxGap;
+    private volatile long lastTickEnd;
+    private long maxGap;
     private int stalls;
 
     @Override
     public void onEnable() {
         getServer().getPluginManager().registerEvents(this, this);
+        watchMainThread(Thread.currentThread());
+    }
+
+    /**
+     * Like the server's watchdog, but after one second already: when a tick has been running that long, logs where the
+     * main thread is (once per stall), so a stall's cause shows in the log.
+     */
+    private void watchMainThread(Thread main) {
+        Thread watcher = new Thread(() -> {
+            long reported = 0;
+            while (isEnabled()) {
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                long since = lastTickEnd;
+                if (phase != null && since != 0 && since != reported && System.nanoTime() - since > 1_000_000_000L) {
+                    reported = since;
+                    StringBuilder sb = new StringBuilder("PERF STALL in " + phase + ", the main thread:");
+                    StackTraceElement[] stack = main.getStackTrace();
+                    for (int i = 0; i < Math.min(60, stack.length); i++) {
+                        sb.append("\n    at ").append(stack[i]);
+                    }
+                    getLogger().warning(sb.toString());
+                }
+            }
+        }, "PerfHelper watcher");
+        watcher.setDaemon(true);
+        watcher.start();
     }
 
     @EventHandler
