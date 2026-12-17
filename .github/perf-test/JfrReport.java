@@ -29,10 +29,12 @@ public final class JfrReport {
     record Sample(long ms, boolean main, String thread, List<String> frames) {
     }
 
+    /** what the inclusive column counts: the plugins and the world generation (the thread pools around them not) */
     private static final Pattern INTERESTING = Pattern.compile(
             "^(cz\\.realmshift|cz\\.ai|net\\.minecraft\\.world\\.level\\.levelgen|net\\.minecraft\\.world\\.level\\.chunk\\.status"
-                    + "|net\\.minecraft\\.world\\.level\\.lighting|net\\.minecraft\\.world\\.level\\.levelgen\\.feature"
-                    + "|org\\.bukkit\\.craftbukkit\\.generator|ca\\.spottedleaf).*");
+                    + "|net\\.minecraft\\.world\\.level\\.lighting|net\\.minecraft\\.world\\.level\\.biome"
+                    + "|net\\.minecraft\\.world\\.level\\.chunk\\.(Proto|Level)Chunk|net\\.minecraft\\.server\\.level\\.WorldGenRegion"
+                    + "|org\\.bukkit\\.craftbukkit|ca\\.spottedleaf\\.moonrise\\.patches\\.(starlight|chunk_gen)).*");
 
     public static void main(String[] args) throws Exception {
         List<Sample> samples = new ArrayList<>();
@@ -127,7 +129,7 @@ public final class JfrReport {
                 out.println("| self (top of stack) | % | inclusive (plugins, world generation) | % |");
                 out.println("|---|---:|---|---:|");
                 List<Map.Entry<String, Integer>> s1 = sorted(self), s2 = sorted(incl);
-                int rows = ph.getKey().equals("whole run") ? 25 : 12;
+                int rows = ph.getKey().equals("whole run") ? 40 : 20;
                 for (int i = 0; i < rows && (i < s1.size() || i < s2.size()); i++) {
                     out.println("| " + cell(s1, i, group.size()) + " | " + cell(s2, i, group.size()) + " |");
                 }
