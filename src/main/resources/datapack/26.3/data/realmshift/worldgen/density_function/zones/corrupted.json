@@ -303,12 +303,12 @@
         }
       },
       0.0,
-      "realmshift:farlands/zone/classic",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/classic",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -366,7 +366,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -383,12 +383,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -446,7 +446,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -463,12 +463,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -526,7 +526,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -543,12 +543,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -606,7 +606,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -623,12 +623,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -686,7 +686,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -703,12 +703,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -766,7 +766,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -783,12 +783,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -846,7 +846,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -863,12 +863,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -926,7 +926,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -943,12 +943,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -966,7 +966,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/sand",
+          "left": "realmshift:farlands/sand_far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -983,12 +983,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/sand",
+      "realmshift:farlands/sand_far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/sand",
+          "left": "realmshift:farlands/sand_far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -1006,7 +1006,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -1023,12 +1023,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -1086,7 +1086,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -1103,12 +1103,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/gap",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/gap",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -1166,7 +1166,7 @@
         },
         "right": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/decay",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {
@@ -1183,12 +1183,12 @@
           }
         }
       },
-      "realmshift:farlands/zone/decay",
+      "realmshift:farlands/far_lands_wall",
       {
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:mul",
-          "left": "realmshift:farlands/zone/decay",
+          "left": "realmshift:farlands/far_lands_wall",
           "right": {
             "type": "minecraft:clamp",
             "input": {

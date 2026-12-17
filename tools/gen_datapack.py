@@ -485,20 +485,39 @@ def coordinate(axis):
             'to_coordinate': 1000000, 'to_value': 1000000.0}
 
 
+WALLS = {}  # the Far Lands walls made so far: id -> (bias, top)
+
+
 def far_lands_wall(g, name='far_lands', bias=0.04, top=318):
     """The real Far Lands: a wall of stone from the bottom to the top of the world, full of holes and ledges, that runs on and on
     outwards. Like in old Minecraft, its pattern only changes across the way out and up, never along it: where x is
-    the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners)."""
-    n = new_noise(g, name, -4, (1.0, 0.8, 0.6, 0.4))
+    the bigger coordinate it is stretched along x, elsewhere along z (where they meet, the corners).
 
-    def stretched(across, along):
-        # sized after a re-run of Beta 1.7.3's terrain generator at the edge (a little more stone: ~60:40); holes
-        # some 6-12 blocks wide and 1.5-2 times as tall, rough, with the straight edges the 4x8 cells give them
-        return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 1.0, 'shift_x': mul(across, 3.4),
-                'shift_z': mul(along, FAR_LANDS_STRETCH)}
+    One function per wall (realmshift:<g>/<name>_wall), cached, however many rings use it. The world generator
+    computes it in every chunk of the overworld, not only where it is used, and a noise moved by a shift is computed
+    point by point - the performance test found these walls to be most of the time a Realmshift chunk takes. So:
+    one noise per wall, whose shift picks the coordinate it runs across, instead of two noises (one stretched along
+    x, one along z) and a choice between them; at every point the noise is read at the same place as before, so the
+    walls are block for block the same."""
+    ident = df(g, f'{name}_wall')
+    if ident in WALLS:
+        assert WALLS[ident] == (bias, top), f'{name}: one wall, one shape'
+        return ident
+    WALLS[ident] = (bias, top)
+    n = new_noise(g, name, -4, (1.0, 0.8, 0.6, 0.4))
     x, z = coordinate('x'), coordinate('z')
-    pattern = range_choice(sub(absf(x), absf(z)), 0.0, 1000000.0, stretched(z, x), stretched(x, z))
-    return mn(add(pattern, bias), gradient(top - 6, 1.0, top, -1.0))  # a flat top at the top of the world
+    x_bigger = sub(absf(x), absf(z))   # >= 0: x is the bigger coordinate, the wall runs along x
+
+    def pick(when_x_bigger, otherwise):
+        return range_choice(x_bigger, 0.0, 1000000.0, when_x_bigger, otherwise)
+    # sized after a re-run of Beta 1.7.3's terrain generator at the edge (a little more stone: ~60:40); holes
+    # some 6-12 blocks wide and 1.5-2 times as tall, rough, with the straight edges the 4x8 cells give them
+    pattern = {'type': 'minecraft:noise', 'noise': n, 'xz_scale': 0.0, 'y_scale': 1.0,
+               'shift_x': mul(pick(z, x), 3.4),                    # across the way out
+               'shift_z': mul(pick(x, z), FAR_LANDS_STRETCH)}      # along it
+    put(df_file(g, f'{name}_wall'), {'type': 'minecraft:cache',
+                                      'input': mn(add(pattern, bias), gradient(top - 6, 1.0, top, -1.0))})  # flat top
+    return ident
 
 
 def far_terrain(g):
@@ -506,6 +525,9 @@ def far_terrain(g):
     t = {}
 
     def named(name, f):
+        if isinstance(f, str):  # already a function of its own (a Far Lands wall, shared by several rings)
+            t[name] = f
+            return
         put(df_file(g, 'zone/' + name), f)
         t[name] = df(g, 'zone/' + name)
 
