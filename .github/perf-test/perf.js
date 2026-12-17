@@ -16,7 +16,7 @@ const mineflayer = require('mineflayer')
 const OUT = process.env.OUT
 const PORT = 25599
 const CLIENT_VERSION = process.env.CLIENT_VERSION || '1.21.11'
-const RADIUS = Number(process.env.GEN_RADIUS || 7) // (2r+1)^2 chunks per area
+const RADIUS = Number(process.env.GEN_RADIUS || 10) // (2r+1)^2 chunks per area
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 // where each ring is measured (block x z; nether: the nether, with the Underworld below it on Realmshift)

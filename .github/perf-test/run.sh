@@ -68,6 +68,8 @@ server-port=25599
 level-seed=20261129
 level-type=$type
 difficulty=normal
+white-list=false
+enforce-whitelist=false
 P
 }
 server vanilla minecraft\\:normal
