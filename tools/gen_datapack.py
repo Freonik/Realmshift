@@ -368,38 +368,11 @@ def column(f):
     return {'type': 'minecraft:slice', 'axis': 'y', 'coordinate': 0, 'input': f}
 
 
-# How far past its own interval a function picked by by_distance is still computed (see there).
-SELECT_MARGIN = 1.0
-
-
-def by_distance(thresholds, functions):
-    """functions[i] where thresholds[i-1] <= distance < thresholds[i] (an interval_select on the distance), each
-    function computed only within its own interval (and SELECT_MARGIN either side of it).
-
-    An interval_select computes every one of its functions for every point it is asked about, also the ones it then
-    doesn't pick (the performance test measured it: every chunk of the overworld paid for the terrain of every ring,
-    about 12 times what a vanilla chunk costs - the Void as much as the Amplified). A range_choice computes only the
-    branch it picks, so each function is put behind one on the same distance: where it is picked the gate is open and
-    its value the same as before; elsewhere it is a constant 0 that costs nothing."""
-    assert len(functions) == len(thresholds) + 1 and thresholds == sorted(thresholds)
-    big = 1000000.0  # (as far as a range_choice's bounds go; the distance goes further, up to the world border)
-    gated = []
-    for i, f in enumerate(functions):
-        if not isinstance(f, (int, float)):
-            if i == len(thresholds):  # the last one goes on forever: closed below only
-                f = range_choice(distance(), -big, thresholds[i - 1] - SELECT_MARGIN, 0.0, f)
-            else:
-                lo = thresholds[i - 1] - SELECT_MARGIN if i > 0 else -big
-                f = range_choice(distance(), lo, thresholds[i] + SELECT_MARGIN, f, 0.0)
-        gated.append(f)
-    return {'type': 'minecraft:interval_select', 'input': distance(), 'thresholds': list(thresholds),
-            'functions': gated}
-
-
 def zone_select(rings, functions):
     """One function per ring, switching sharply at the borders (used for the biomes)."""
     assert len(functions) == len(rings) + 1
-    return by_distance(list(rings), functions)
+    return {'type': 'minecraft:interval_select', 'input': distance(), 'thresholds': list(rings),
+            'functions': functions}
 
 
 def zone_blend(rings, functions):
@@ -414,7 +387,8 @@ def zone_blend(rings, functions):
         rest = clamp01(mul(sub(start + 2 * half, distance()), 1.0 / (2 * half)))  # 1 - t
         thresholds += [start, border + half]
         parts += [add(mul(functions[k], rest), mul(functions[k + 1], t)), functions[k + 1]]
-    return by_distance(thresholds, parts)
+    return {'type': 'minecraft:interval_select', 'input': distance(), 'thresholds': thresholds,
+            'functions': parts}
 
 
 # How far past the end of its blend with the next ring a ring's interpolated terrain is still computed. The
@@ -808,7 +782,8 @@ def overworld():
             thresholds += [start, border + half]
             parts += [add(mul(fa, rest), mul(fb, t)), fb]
     put(f'data/{NS}/worldgen/density_function/zones/corrupted.json',
-        interp(by_distance(thresholds, parts)))
+        interp({'type': 'minecraft:interval_select', 'input': distance(), 'thresholds': thresholds,
+                'functions': parts}))
     corrupted = f'{NS}:zones/corrupted'
     # The vanilla terrain, computed only in the vanilla rings (and next to them): its interpolated parts would
     # otherwise be computed in every chunk of the world, the far rings too, and then thrown away.

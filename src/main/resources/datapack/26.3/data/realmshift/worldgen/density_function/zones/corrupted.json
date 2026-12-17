@@ -63,143 +63,144 @@
     "functions": [
       0.0,
       {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 9949.0,
-        "max_exclusive": 15051.0,
-        "when_in_range": {
-          "type": "minecraft:min",
-          "left": {
-            "type": "minecraft:squeeze",
-            "input": {
-              "type": "minecraft:mul",
-              "left": {
-                "type": "minecraft:blend_density",
-                "input": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:squeeze",
+          "input": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:blend_density",
+              "input": {
+                "type": "minecraft:lerp",
+                "alpha": {
+                  "type": "minecraft:gradient",
+                  "axis": "y",
+                  "from_coordinate": -64,
+                  "from_value": 0.0,
+                  "to_coordinate": -40,
+                  "to_value": 1.0
+                },
+                "first": 0.4,
+                "second": {
                   "type": "minecraft:lerp",
                   "alpha": {
                     "type": "minecraft:gradient",
                     "axis": "y",
-                    "from_coordinate": -64,
-                    "from_value": 0.0,
-                    "to_coordinate": -40,
-                    "to_value": 1.0
+                    "from_coordinate": 304,
+                    "from_value": 1.0,
+                    "to_coordinate": 320,
+                    "to_value": 0.0
                   },
-                  "first": 0.4,
+                  "first": -0.078125,
                   "second": {
-                    "type": "minecraft:lerp",
-                    "alpha": {
-                      "type": "minecraft:gradient",
-                      "axis": "y",
-                      "from_coordinate": 304,
-                      "from_value": 1.0,
-                      "to_coordinate": 320,
-                      "to_value": 0.0
+                    "type": "minecraft:range_choice",
+                    "input": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                    "max_exclusive": 1.5625,
+                    "min_inclusive": -1000000.0,
+                    "when_in_range": {
+                      "type": "minecraft:min",
+                      "left": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": "realmshift:amplified/overworld/caves/entrances",
+                        "right": 5.0
+                      }
                     },
-                    "first": -0.078125,
-                    "second": {
-                      "type": "minecraft:range_choice",
-                      "input": "realmshift:amplified/overworld_amplified/sloped_cheese",
-                      "max_exclusive": 1.5625,
-                      "min_inclusive": -1000000.0,
-                      "when_in_range": {
+                    "when_out_of_range": {
+                      "type": "minecraft:max",
+                      "left": {
                         "type": "minecraft:min",
-                        "left": "realmshift:amplified/overworld_amplified/sloped_cheese",
-                        "right": {
-                          "type": "minecraft:mul",
-                          "left": "realmshift:amplified/overworld/caves/entrances",
-                          "right": 5.0
-                        }
-                      },
-                      "when_out_of_range": {
-                        "type": "minecraft:max",
                         "left": {
                           "type": "minecraft:min",
                           "left": {
-                            "type": "minecraft:min",
+                            "type": "minecraft:add",
                             "left": {
+                              "type": "minecraft:mul",
+                              "left": {
+                                "type": "minecraft:square",
+                                "input": {
+                                  "type": "minecraft:noise",
+                                  "noise": "realmshift:amplified/cave_layer",
+                                  "xz_scale": 1.0,
+                                  "y_scale": 8.0
+                                }
+                              },
+                              "right": 4.0
+                            },
+                            "right": {
                               "type": "minecraft:add",
                               "left": {
-                                "type": "minecraft:mul",
-                                "left": {
-                                  "type": "minecraft:square",
-                                  "input": {
+                                "type": "minecraft:clamp",
+                                "input": {
+                                  "type": "minecraft:add",
+                                  "left": {
                                     "type": "minecraft:noise",
-                                    "noise": "realmshift:amplified/cave_layer",
+                                    "noise": "realmshift:amplified/cave_cheese",
                                     "xz_scale": 1.0,
-                                    "y_scale": 8.0
-                                  }
+                                    "y_scale": 0.6666666666666666
+                                  },
+                                  "right": 0.27
                                 },
-                                "right": 4.0
+                                "max": 1.0,
+                                "min": -1.0
                               },
                               "right": {
-                                "type": "minecraft:add",
-                                "left": {
-                                  "type": "minecraft:clamp",
-                                  "input": {
-                                    "type": "minecraft:add",
-                                    "left": {
-                                      "type": "minecraft:noise",
-                                      "noise": "realmshift:amplified/cave_cheese",
-                                      "xz_scale": 1.0,
-                                      "y_scale": 0.6666666666666666
-                                    },
-                                    "right": 0.27
+                                "type": "minecraft:clamp",
+                                "input": {
+                                  "type": "minecraft:add",
+                                  "left": {
+                                    "type": "minecraft:mul",
+                                    "left": "realmshift:amplified/overworld_amplified/sloped_cheese",
+                                    "right": -0.64
                                   },
-                                  "max": 1.0,
-                                  "min": -1.0
+                                  "right": 1.5
                                 },
-                                "right": {
-                                  "type": "minecraft:clamp",
-                                  "input": {
-                                    "type": "minecraft:add",
-                                    "left": {
-                                      "type": "minecraft:mul",
-                                      "left": "realmshift:amplified/overworld_amplified/sloped_cheese",
-                                      "right": -0.64
-                                    },
-                                    "right": 1.5
-                                  },
-                                  "max": 0.5,
-                                  "min": 0.0
-                                }
+                                "max": 0.5,
+                                "min": 0.0
                               }
-                            },
-                            "right": "realmshift:amplified/overworld/caves/entrances"
+                            }
                           },
-                          "right": {
-                            "type": "minecraft:add",
-                            "left": "realmshift:amplified/overworld/caves/spaghetti_2d",
-                            "right": "realmshift:amplified/overworld/caves/spaghetti_roughness_function"
-                          }
+                          "right": "realmshift:amplified/overworld/caves/entrances"
                         },
                         "right": {
-                          "type": "minecraft:range_choice",
-                          "input": "realmshift:amplified/overworld/caves/pillars",
-                          "max_exclusive": 0.03,
-                          "min_inclusive": -1000000.0,
-                          "when_in_range": -1000000.0,
-                          "when_out_of_range": "realmshift:amplified/overworld/caves/pillars"
+                          "type": "minecraft:add",
+                          "left": "realmshift:amplified/overworld/caves/spaghetti_2d",
+                          "right": "realmshift:amplified/overworld/caves/spaghetti_roughness_function"
                         }
+                      },
+                      "right": {
+                        "type": "minecraft:range_choice",
+                        "input": "realmshift:amplified/overworld/caves/pillars",
+                        "max_exclusive": 0.03,
+                        "min_inclusive": -1000000.0,
+                        "when_in_range": -1000000.0,
+                        "when_out_of_range": "realmshift:amplified/overworld/caves/pillars"
                       }
                     }
                   }
                 }
-              },
-              "right": 0.64
-            }
-          },
-          "right": "realmshift:amplified/overworld/caves/noodle"
+              }
+            },
+            "right": 0.64
+          }
         },
-        "when_out_of_range": 0.0
+        "right": "realmshift:amplified/overworld/caves/noodle"
       },
       0.0,
       {
         "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 16949.0,
-        "max_exclusive": 22051.0,
-        "when_in_range": {
+        "input": {
+          "type": "minecraft:gradient",
+          "axis": "z",
+          "from_coordinate": -1000000,
+          "from_value": -1000000.0,
+          "to_coordinate": 1000000,
+          "to_value": 1000000.0
+        },
+        "min_inclusive": -1000000.0,
+        "max_exclusive": -25.0,
+        "when_in_range": "realmshift:mist/terrain",
+        "when_out_of_range": {
           "type": "minecraft:range_choice",
           "input": {
             "type": "minecraft:gradient",
@@ -209,86 +210,32 @@
             "to_coordinate": 1000000,
             "to_value": 1000000.0
           },
-          "min_inclusive": -1000000.0,
-          "max_exclusive": -25.0,
-          "when_in_range": "realmshift:mist/terrain",
-          "when_out_of_range": {
-            "type": "minecraft:range_choice",
-            "input": {
-              "type": "minecraft:gradient",
-              "axis": "z",
-              "from_coordinate": -1000000,
-              "from_value": -1000000.0,
-              "to_coordinate": 1000000,
-              "to_value": 1000000.0
-            },
-            "min_inclusive": 26.0,
-            "max_exclusive": 1000000.0,
-            "when_in_range": {
-              "type": "minecraft:mul",
-              "left": {
-                "type": "minecraft:sub",
-                "left": "realmshift:great_sea/height",
-                "right": {
-                  "type": "minecraft:gradient",
-                  "axis": "y",
-                  "from_coordinate": -1024,
-                  "from_value": -1024.0,
-                  "to_coordinate": 1024,
-                  "to_value": 1024.0
-                }
-              },
-              "right": 0.02
-            },
-            "when_out_of_range": {
-              "type": "minecraft:add",
-              "left": {
-                "type": "minecraft:mul",
-                "left": "realmshift:mist/terrain",
-                "right": {
-                  "type": "minecraft:sub",
-                  "left": 1.0,
-                  "right": {
-                    "type": "minecraft:clamp",
-                    "input": {
-                      "type": "minecraft:mul",
-                      "left": {
-                        "type": "minecraft:add",
-                        "left": {
-                          "type": "minecraft:gradient",
-                          "axis": "z",
-                          "from_coordinate": -1000000,
-                          "from_value": -1000000.0,
-                          "to_coordinate": 1000000,
-                          "to_value": 1000000.0
-                        },
-                        "right": 25.0
-                      },
-                      "right": 0.02
-                    },
-                    "min": 0.0,
-                    "max": 1.0
-                  }
-                }
-              },
+          "min_inclusive": 26.0,
+          "max_exclusive": 1000000.0,
+          "when_in_range": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:sub",
+              "left": "realmshift:great_sea/height",
               "right": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:mul",
-                  "left": {
-                    "type": "minecraft:sub",
-                    "left": "realmshift:great_sea/height",
-                    "right": {
-                      "type": "minecraft:gradient",
-                      "axis": "y",
-                      "from_coordinate": -1024,
-                      "from_value": -1024.0,
-                      "to_coordinate": 1024,
-                      "to_value": 1024.0
-                    }
-                  },
-                  "right": 0.02
-                },
+                "type": "minecraft:gradient",
+                "axis": "y",
+                "from_coordinate": -1024,
+                "from_value": -1024.0,
+                "to_coordinate": 1024,
+                "to_value": 1024.0
+              }
+            },
+            "right": 0.02
+          },
+          "when_out_of_range": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "realmshift:mist/terrain",
+              "right": {
+                "type": "minecraft:sub",
+                "left": 1.0,
                 "right": {
                   "type": "minecraft:clamp",
                   "input": {
@@ -311,1316 +258,1012 @@
                   "max": 1.0
                 }
               }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:sub",
+                  "left": "realmshift:great_sea/height",
+                  "right": {
+                    "type": "minecraft:gradient",
+                    "axis": "y",
+                    "from_coordinate": -1024,
+                    "from_value": -1024.0,
+                    "to_coordinate": 1024,
+                    "to_value": 1024.0
+                  }
+                },
+                "right": 0.02
+              },
+              "right": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:gradient",
+                      "axis": "z",
+                      "from_coordinate": -1000000,
+                      "from_value": -1000000.0,
+                      "to_coordinate": 1000000,
+                      "to_value": 1000000.0
+                    },
+                    "right": 25.0
+                  },
+                  "right": 0.02
+                },
+                "min": 0.0,
+                "max": 1.0
+              }
             }
           }
-        },
-        "when_out_of_range": 0.0
+        }
       },
       0.0,
+      "realmshift:farlands/zone/classic",
       {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 26949.0,
-        "max_exclusive": 37000.0,
-        "when_in_range": "realmshift:farlands/zone/classic",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 36998.0,
-        "max_exclusive": 37002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/classic",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 37001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/classic",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/flowery_plains",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 36999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 37001.0,
+                "right": "realmshift:zones/distance"
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 37000.0,
-        "max_exclusive": 42000.0,
-        "when_in_range": "realmshift:farlands/zone/flowery_plains",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 41998.0,
-        "max_exclusive": 42002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/flowery_plains",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 42001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/flowery_plains",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 41999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 36999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/flowery_plains",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/flowery_plains",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 42001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 42000.0,
-        "max_exclusive": 44000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 43998.0,
-        "max_exclusive": 44002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 44001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/red_plains",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 43999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 41999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 44001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 44000.0,
-        "max_exclusive": 49000.0,
-        "when_in_range": "realmshift:farlands/zone/red_plains",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 48998.0,
-        "max_exclusive": 49002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/red_plains",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 49001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/red_plains",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 48999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 43999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/red_plains",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/red_plains",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 49001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 49000.0,
-        "max_exclusive": 51000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 50998.0,
-        "max_exclusive": 51002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 51001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/wavy_lands",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 50999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 48999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 51001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 51000.0,
-        "max_exclusive": 56000.0,
-        "when_in_range": "realmshift:farlands/zone/wavy_lands",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 55998.0,
-        "max_exclusive": 56002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/wavy_lands",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 56001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/wavy_lands",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 55999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 50999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/wavy_lands",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/wavy_lands",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 56001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 56000.0,
-        "max_exclusive": 58000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 57998.0,
-        "max_exclusive": 58002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 58001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/midnight_forest",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 57999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 55999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 58001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 58000.0,
-        "max_exclusive": 63000.0,
-        "when_in_range": "realmshift:farlands/zone/midnight_forest",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 62998.0,
-        "max_exclusive": 63002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/midnight_forest",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 63001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/midnight_forest",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 62999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 57999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/midnight_forest",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/midnight_forest",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 63001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 63000.0,
-        "max_exclusive": 65000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 64998.0,
-        "max_exclusive": 65002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 65001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/rainbow_forest",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 64999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 62999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 65001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 65000.0,
-        "max_exclusive": 70000.0,
-        "when_in_range": "realmshift:farlands/zone/rainbow_forest",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 69998.0,
-        "max_exclusive": 70002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/rainbow_forest",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 70001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/rainbow_forest",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 69999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 64999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/rainbow_forest",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/rainbow_forest",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 70001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 70000.0,
-        "max_exclusive": 72000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 71998.0,
-        "max_exclusive": 72002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 72001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/ravager_desert",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 71999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 69999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 72001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 72000.0,
-        "max_exclusive": 77000.0,
-        "when_in_range": "realmshift:farlands/zone/ravager_desert",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 76998.0,
-        "max_exclusive": 77002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/ravager_desert",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 77001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/ravager_desert",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 76999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 71999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/ravager_desert",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/ravager_desert",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 77001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 77000.0,
-        "max_exclusive": 79000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 78998.0,
-        "max_exclusive": 79002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 79001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/spikes",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 78999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 76999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 79001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 79000.0,
-        "max_exclusive": 84000.0,
-        "when_in_range": "realmshift:farlands/zone/spikes",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 83998.0,
-        "max_exclusive": 84002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/spikes",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 84001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/spikes",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 83999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 78999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/spikes",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/spikes",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 84001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 84000.0,
-        "max_exclusive": 86000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 85998.0,
-        "max_exclusive": 86002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 86001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/floating",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 85999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 83999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 86001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 86000.0,
-        "max_exclusive": 91000.0,
-        "when_in_range": "realmshift:farlands/zone/floating",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 90998.0,
-        "max_exclusive": 91002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/floating",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 91001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/floating",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 90999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 85999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/floating",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/floating",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 91001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 91000.0,
-        "max_exclusive": 93000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 92998.0,
-        "max_exclusive": 93002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 93001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/sand",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 92999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 90999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 93001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 93000.0,
-        "max_exclusive": 98000.0,
-        "when_in_range": "realmshift:farlands/zone/sand",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 97998.0,
-        "max_exclusive": 98002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/sand",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 98001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/sand",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 97999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 92999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/sand",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/sand",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 98001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 98000.0,
-        "max_exclusive": 100000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 99998.0,
-        "max_exclusive": 100002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 100001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/chunks",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 99999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 97999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 100001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 100000.0,
-        "max_exclusive": 105000.0,
-        "when_in_range": "realmshift:farlands/zone/chunks",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 104998.0,
-        "max_exclusive": 105002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/chunks",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 105001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/chunks",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 104999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 99999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/chunks",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/chunks",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 105001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 105000.0,
-        "max_exclusive": 107000.0,
-        "when_in_range": "realmshift:farlands/zone/gap",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 106998.0,
-        "max_exclusive": 107002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/gap",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 107001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/fabric",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 106999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 104999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/gap",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/gap",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 107001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 107000.0,
-        "max_exclusive": 112000.0,
-        "when_in_range": "realmshift:farlands/zone/fabric",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 111998.0,
-        "max_exclusive": 112002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/fabric",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 112001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/fabric",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/decay",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 111999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 106999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/fabric",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/fabric",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 112001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 112000.0,
-        "max_exclusive": 122000.0,
-        "when_in_range": "realmshift:farlands/zone/decay",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 121998.0,
-        "max_exclusive": 122002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/decay",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 122001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/decay",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/furtherlands",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 121999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 111999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/decay",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/decay",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 122001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 122000.0,
-        "max_exclusive": 127000.0,
-        "when_in_range": "realmshift:farlands/zone/furtherlands",
-        "when_out_of_range": 0.0
-      },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": 126998.0,
-        "max_exclusive": 127002.0,
-        "when_in_range": {
-          "type": "minecraft:add",
-          "left": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/furtherlands",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": 127001.0,
-                  "right": "realmshift:zones/distance"
-                },
-                "right": 0.5
-              },
-              "min": 0.0,
-              "max": 1.0
-            }
-          },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/furtherlands",
           "right": {
-            "type": "minecraft:mul",
-            "left": "realmshift:farlands/zone/voidlands",
-            "right": {
-              "type": "minecraft:clamp",
-              "input": {
-                "type": "minecraft:mul",
-                "left": {
-                  "type": "minecraft:sub",
-                  "left": "realmshift:zones/distance",
-                  "right": 126999.0
-                },
-                "right": 0.5
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 121999.0
               },
-              "min": 0.0,
-              "max": 1.0
-            }
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "realmshift:farlands/zone/furtherlands",
+      {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/furtherlands",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 127001.0,
+                "right": "realmshift:zones/distance"
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
           }
         },
-        "when_out_of_range": 0.0
+        "right": {
+          "type": "minecraft:mul",
+          "left": "realmshift:farlands/zone/voidlands",
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sub",
+                "left": "realmshift:zones/distance",
+                "right": 126999.0
+              },
+              "right": 0.5
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
       },
-      {
-        "type": "minecraft:range_choice",
-        "input": "realmshift:zones/distance",
-        "min_inclusive": -1000000.0,
-        "max_exclusive": 127000.0,
-        "when_in_range": 0.0,
-        "when_out_of_range": "realmshift:farlands/zone/voidlands"
-      }
+      "realmshift:farlands/zone/voidlands"
     ]
   }
 }
