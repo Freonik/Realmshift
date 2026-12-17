@@ -37,26 +37,14 @@ final class Ambience {
         Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 40L, 20L);
     }
 
-    /**
-     * The biome the player stands in, or null while their chunk isn't loaded (just after a teleport or a respawn far
-     * away): asking the world there would make the main thread wait until that chunk is generated - seconds, in new
-     * terrain (the user's watchdog dump: a teleport into the Amplified froze the server in ServerChunkCache.syncLoad
-     * at the "biomes" status).
-     */
     private static NamespacedKey biome(Player p) {
         Location l = p.getLocation();
-        if (!p.getWorld().isChunkLoaded(l.getBlockX() >> 4, l.getBlockZ() >> 4)) {
-            return null;
-        }
         return p.getWorld().getBiome(l.getBlockX(), l.getBlockY(), l.getBlockZ()).getKey();
     }
 
     private void tick() {
         for (Player p : Bukkit.getOnlinePlayers()) {
             NamespacedKey biome = biome(p);
-            if (biome == null) {
-                continue;  // asked again in a second, once the chunk is there
-            }
             boolean ours = biome.getNamespace().equals("realmshift");
             boolean inMist = ours && biome.getKey().startsWith("mist_");
             // (asked each time: a player who logs out and back in within the second comes back without it)
@@ -81,7 +69,7 @@ final class Ambience {
         }
         ThreadLocalRandom r = ThreadLocalRandom.current();
         for (Player p : Bukkit.getOnlinePlayers()) {
-            if (p.getGameMode() == GameMode.SPECTATOR || !RAVAGER_DESERT.equals(biome(p))) {
+            if (p.getGameMode() == GameMode.SPECTATOR || !biome(p).equals(RAVAGER_DESERT)) {
                 continue;
             }
             World w = p.getWorld();
