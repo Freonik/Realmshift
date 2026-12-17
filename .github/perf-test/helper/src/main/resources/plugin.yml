@@ -1,0 +1,12 @@
+name: PerfHelper
+version: '1'
+main: cz.realmshift.perf.PerfHelper
+api-version: '26.3'
+description: CI-only performance probe for the Realmshift perf test (never shipped)
+commands:
+  perf:
+    description: perf phase <name> | perf end | perf gen <overworld|nether> <x> <z> <radius> <label>
+    permission: perfhelper.use
+permissions:
+  perfhelper.use:
+    default: op

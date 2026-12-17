@@ -1,0 +1,70 @@
+name: Performance
+
+# How the server copes: real Paper 26.3 servers (plain vanilla, vanilla Amplified, Realmshift with the AI plugin's
+# latest release) measured side by side - tick times, chunk generation per ring, a player flying through new terrain,
+# AI bots fighting - and profiled (Java Flight Recorder). Report only: the numbers go to the job summary; it fails
+# only when a server or a scenario breaks. See .github/perf-test/.
+on:
+  push:
+    branches: [ main, 'agent/perf' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Vanilla 26.3 data
+        run: git clone -q --depth 1 --branch 26.3-data-json https://github.com/misode/mcmeta target/vanilla-26.3
+
+      - name: Build Realmshift (the datapack from the current generator) and the probe plugin
+        run: |
+          python3 tools/gen_datapack.py target/vanilla-26.3
+          mvn -B -q clean package
+          mvn -B -q -f .github/perf-test/helper/pom.xml package
+
+      - name: Run the servers and the scenarios
+        run: MC_VERSION=26.3 bash .github/perf-test/run.sh
+
+      - name: Report (job summary)
+        if: always()
+        shell: bash
+        run: |
+          [ -f target/perf/summary.md ] && cat target/perf/summary.md >> "$GITHUB_STEP_SUMMARY"
+          for kind in realmshift vanilla; do
+            [ -f "target/perf/$kind/rec.jfr" ] || continue
+            {
+              echo
+              echo "### Where the CPU went: $kind (Java Flight Recorder, 10 ms samples)"
+              echo
+              java .github/perf-test/JfrReport.java "target/perf/$kind/rec.jfr" target/perf/phases.txt "^$kind/.*"
+            } > "target/perf/profile-$kind.md" 2>&1 || true
+            cat "target/perf/profile-$kind.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload logs, results and recordings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf
+          path: |
+            target/perf/*.md
+            target/perf/*.json
+            target/perf/*.txt
+            target/perf/*/console.log
+            target/perf/*/rec.jfr
