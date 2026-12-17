@@ -126,6 +126,19 @@ public final class JfrReport {
                 out.println();
                 out.println("**" + (main ? "main thread" : "other threads") + "**, " + group.size() + " samples");
                 out.println();
+                // who calls the hottest method: the first frames below it outside its own class's package
+                String hottest = sorted(self).getFirst().getKey();
+                String pkg = hottest.substring(0, hottest.lastIndexOf('.', hottest.lastIndexOf('.') - 1) + 1);
+                Map<String, Integer> callers = new HashMap<>();
+                for (Sample s : group) {
+                    if (s.frames.getFirst().equals(hottest)) {
+                        List<String> below = s.frames.stream().filter(f -> !f.startsWith(pkg)).limit(3).toList();
+                        callers.merge(String.join(" <- ", below), 1, Integer::sum);
+                    }
+                }
+                out.println("Callers of `" + hottest + "`: " + String.join("; ", sorted(callers).stream().limit(5)
+                        .map(e -> e.getKey().replace("net.minecraft.world.level.levelgen.", "") + " (" + e.getValue() + ")").toList()));
+                out.println();
                 out.println("| self (top of stack) | % | inclusive (plugins, world generation) | % |");
                 out.println("|---|---:|---|---:|");
                 List<Map.Entry<String, Integer>> s1 = sorted(self), s2 = sorted(incl);
