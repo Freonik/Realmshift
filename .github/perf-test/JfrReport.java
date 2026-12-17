@@ -37,8 +37,32 @@ public final class JfrReport {
     public static void main(String[] args) throws Exception {
         List<Sample> samples = new ArrayList<>();
         Map<String, Integer> threads = new HashMap<>();
+        // the main thread waiting (parked, on a lock): total ms and count by where (the stack, plugin frames first)
+        Map<String, long[]> blocked = new HashMap<>();
         for (RecordedEvent e : RecordingFile.readAllEvents(Path.of(args[0]))) {
-            if (!e.getEventType().getName().equals("jdk.ExecutionSample")) {
+            String type = e.getEventType().getName();
+            if (type.equals("jdk.ThreadPark") || type.equals("jdk.JavaMonitorEnter") || type.equals("jdk.JavaMonitorWait")) {
+                RecordedThread t = e.getThread("eventThread");
+                long ms = e.getDuration().toMillis();
+                if (t != null && "Server thread".equals(t.getJavaName()) && ms >= 100 && e.getStackTrace() != null) {
+                    StringBuilder where = new StringBuilder();
+                    int n = 0;
+                    for (RecordedFrame f : e.getStackTrace().getFrames()) {
+                        if (f.isJavaFrame() && f.getMethod() != null && n < 40) {
+                            String m = f.getMethod().getType().getName() + "." + f.getMethod().getName();
+                            if (!m.startsWith("java.") && !m.startsWith("jdk.")) {
+                                where.append("\n    ").append(m).append(':').append(f.getLineNumber());
+                                n++;
+                            }
+                        }
+                    }
+                    long[] v = blocked.computeIfAbsent(type + where, k -> new long[2]);
+                    v[0] += ms;
+                    v[1]++;
+                }
+                continue;
+            }
+            if (!type.equals("jdk.ExecutionSample")) {
                 continue;
             }
             RecordedStackTrace st = e.getStackTrace();
@@ -70,6 +94,13 @@ public final class JfrReport {
         }
         PrintStream out = System.out;
         out.println("Samples by thread (all of the run): " + top(threads, 8));
+        out.println();
+        out.println("Main thread blocked (parked or waiting for a lock 100 ms or longer), by where - the 6 longest in total:");
+        out.println();
+        out.println("```");
+        blocked.entrySet().stream().sorted((x, y) -> Long.compare(y.getValue()[0], x.getValue()[0])).limit(6).forEach(en ->
+                out.println(en.getValue()[0] + " ms in " + en.getValue()[1] + " waits: " + en.getKey() + "\n"));
+        out.println("```");
         out.println();
         for (Map.Entry<String, long[]> ph : phases.entrySet()) {
             long a = ph.getValue()[0], b = ph.getValue()[1];

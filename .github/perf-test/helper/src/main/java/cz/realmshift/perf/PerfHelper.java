@@ -20,7 +20,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Test-only helper for the CI performance test (never shipped: it lives under .github and is built there). It measures
- * the server's tick times per named phase and how fast a fixed square of chunks is generated, and logs one "PERF ..."
+ * the server's tick times per named phase (and the longest wall time between two ticks, which also catches the main
+ * thread blocked outside a tick) and how fast a fixed square of chunks is generated, and logs one "PERF ..."
  * line per result for the test harness to read:
  * <ul>
  *   <li>{@code perf phase <name>}: ends the running phase (logs its numbers) and starts a new one;</li>
@@ -35,6 +36,9 @@ public final class PerfHelper extends JavaPlugin implements Listener {
     private long phaseStart;
     private final List<Double> ticks = new ArrayList<>();
     private int newChunks;
+    /** wall time between two tick ends: also counts what blocks the main thread outside a tick */
+    private long lastTickEnd, maxGap;
+    private int stalls;
 
     @Override
     public void onEnable() {
@@ -43,9 +47,16 @@ public final class PerfHelper extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onTick(ServerTickEndEvent e) {
+        long now = System.nanoTime();
         if (phase != null) {
             ticks.add(e.getTickDuration());
+            long gap = (now - lastTickEnd) / 1_000_000;
+            if (lastTickEnd != 0) {
+                maxGap = Math.max(maxGap, gap);
+                stalls += gap > 1000 ? 1 : 0;
+            }
         }
+        lastTickEnd = now;
     }
 
     @EventHandler
@@ -84,6 +95,8 @@ public final class PerfHelper extends JavaPlugin implements Listener {
         phaseStart = System.currentTimeMillis();
         ticks.clear();
         newChunks = 0;
+        maxGap = 0;
+        stalls = 0;
         getLogger().info("PERF START name=" + name + " at=" + phaseStart);
     }
 
@@ -97,10 +110,10 @@ public final class PerfHelper extends JavaPlugin implements Listener {
         double avg = Arrays.stream(t).average().orElse(0);
         double seconds = (now - phaseStart) / 1000.0;
         String line = String.format(Locale.ROOT,
-                "name=%s start=%d end=%d seconds=%.1f ticks=%d tps=%.2f avg=%.2f p50=%.2f p95=%.2f max=%.1f over50=%d newchunks=%d",
+                "name=%s start=%d end=%d seconds=%.1f ticks=%d tps=%.2f avg=%.2f p50=%.2f p95=%.2f max=%.1f over50=%d maxgap=%d stalls=%d newchunks=%d",
                 phase, phaseStart, now, seconds, t.length, Math.min(20, t.length / Math.max(0.001, seconds)), avg,
                 pct(t, 0.5), pct(t, 0.95), t.length == 0 ? 0 : t[t.length - 1],
-                Arrays.stream(t).filter(x -> x > 50).count(), newChunks);
+                Arrays.stream(t).filter(x -> x > 50).count(), maxGap, stalls, newChunks);
         getLogger().info("PERF PHASE " + line);
         phase = null;
         return line;

@@ -20,7 +20,7 @@ const RADIUS = Number(process.env.GEN_RADIUS || 10) // (2r+1)^2 chunks per area
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
 // where each ring is measured (block x z; nether: the nether, with the Underworld below it on Realmshift)
-const AREAS = [
+const ALL_AREAS = [
   ['vanilla', 'overworld', 5000, 0],
   ['amplified', 'overworld', 12500, 0],
   ['mist', 'overworld', 0, -19500],
@@ -40,6 +40,10 @@ const AREAS = [
   ['nether', 'nether', 3000, 0],
   ['underworld_maze', 'nether', 11500, 0]
 ]
+// (QUICK=1: a few areas only, while looking for a cause)
+const AREAS = process.env.QUICK === '1'
+  ? ALL_AREAS.filter(a => ['vanilla', 'amplified', 'far_lands', 'void', 'nether'].includes(a[0]))
+  : ALL_AREAS
 // a player flying on (48 blocks a second, about a fast elytra) through new terrain: from x z eastwards
 const FLIGHTS = [
   ['vanilla', 3000, 2000],
@@ -266,6 +270,14 @@ async function main () {
     await phase(s, 'idle-player-far-lands', 15000)
     bot.quit()
   })
+  // Realmshift alone (no AI plugin): which of the two plugins it is
+  await runServer('realmshift-noai', async s => {
+    await gen(s, 'warmup', 'overworld', -3000, -3000, 5)
+    await gen(s, 'vanilla', 'overworld', 5000, 0)
+    const bot = await join(s, 'Flyer')
+    await fly(s, bot, 'vanilla', ...FLIGHTS[0].slice(1))
+    bot.quit()
+  })
 }
 
 function summary () {
@@ -291,11 +303,11 @@ function summary () {
   out.push('Tick times by phase (fly: a player teleported 48 blocks on every second through new terrain, 30 times; ' +
     'jump: one teleport far into new terrain, then 20 s; ai: 20 AI bots and 8 husks fighting).')
   out.push('')
-  out.push('| server | phase | s | TPS | MSPT avg | p50 | p95 | max | ticks > 50 ms | new chunks |')
-  out.push('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|')
+  out.push('| server | phase | s | TPS | MSPT avg | p50 | p95 | max | ticks > 50 ms | longest gap between ticks (ms) | gaps > 1 s | new chunks |')
+  out.push('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
   for (const [k, p] of Object.entries(ph)) {
     if (p.name.startsWith('gen:')) continue
-    out.push(`| ${k.split('/')[0]} | ${p.name} | ${p.seconds} | ${p.tps} | ${p.avg} | ${p.p50} | ${p.p95} | ${p.max} | ${p.over50} | ${p.newchunks} |`)
+    out.push(`| ${k.split('/')[0]} | ${p.name} | ${p.seconds} | ${p.tps} | ${p.avg} | ${p.p50} | ${p.p95} | ${p.max} | ${p.over50} | ${p.maxgap} | ${p.stalls} | ${p.newchunks} |`)
   }
   if (results.ai) {
     out.push('')

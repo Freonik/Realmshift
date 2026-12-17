@@ -39,14 +39,14 @@ jobs:
           mvn -B -q -f .github/perf-test/helper/pom.xml package
 
       - name: Run the servers and the scenarios
-        run: MC_VERSION=26.3 bash .github/perf-test/run.sh
+        run: QUICK=1 MC_VERSION=26.3 bash .github/perf-test/run.sh
 
       - name: Report (job summary)
         if: always()
         shell: bash
         run: |
           [ -f target/perf/summary.md ] && cat target/perf/summary.md >> "$GITHUB_STEP_SUMMARY"
-          for kind in realmshift vanilla; do
+          for kind in realmshift realmshift-noai vanilla; do
             [ -f "target/perf/$kind/rec.jfr" ] || continue
             {
               echo
@@ -55,6 +55,7 @@ jobs:
               java .github/perf-test/JfrReport.java "target/perf/$kind/rec.jfr" target/perf/phases.txt "^$kind/.*"
             } > "target/perf/profile-$kind.md" 2>&1 || true
             cat "target/perf/profile-$kind.md" >> "$GITHUB_STEP_SUMMARY"
+            cat "target/perf/profile-$kind.md"
           done
 
       - name: Upload logs, results and recordings
